@@ -24,11 +24,15 @@ namespace
 
 	constexpr float STATUS_TEXT_LEFT = 20.f;
 	constexpr float STATUS_TEXT_TOP_MARGIN = 12.f;
-	constexpr float EXIT_BUTTON_MARGIN = 8.f;
-	const sf::Vector2f EXIT_BUTTON_SIZE(200.f, STATUS_BAR_HEIGHT - 2.f * EXIT_BUTTON_MARGIN);
+	constexpr float STATUS_BUTTON_MARGIN = 8.f;
+	const sf::Vector2f EXIT_BUTTON_SIZE(150.f, STATUS_BAR_HEIGHT - 2.f * STATUS_BUTTON_MARGIN);
 	const sf::Vector2f EXIT_BUTTON_POSITION(
-		BOARD_PIXELS - EXIT_BUTTON_SIZE.x - EXIT_BUTTON_MARGIN,
-		STATUS_BAR_TOP + EXIT_BUTTON_MARGIN);
+		BOARD_PIXELS - EXIT_BUTTON_SIZE.x - STATUS_BUTTON_MARGIN,
+		STATUS_BAR_TOP + STATUS_BUTTON_MARGIN);
+	const sf::Vector2f THEME_BUTTON_SIZE(140.f, STATUS_BAR_HEIGHT - 2.f * STATUS_BUTTON_MARGIN);
+	const sf::Vector2f THEME_BUTTON_POSITION(
+		EXIT_BUTTON_POSITION.x - THEME_BUTTON_SIZE.x - STATUS_BUTTON_MARGIN,
+		STATUS_BAR_TOP + STATUS_BUTTON_MARGIN);
 
 	// Room left for the taskbar and the title bar when the window is not fullscreen.
 	constexpr float DESKTOP_VERTICAL_MARGIN = 120.f;
@@ -37,7 +41,6 @@ namespace
 	constexpr unsigned int FRAMERATE_LIMIT = 60;
 
 	const char* WINDOW_TITLE = "Chess";
-	const sf::Color STATUS_BAR_COLOR(40, 40, 40);
 
 	// Both fonts ship with Windows. Segoe UI Symbol has the chess glyphs.
 	const char* SYMBOL_FONT_PATH = "C:/Windows/Fonts/seguisym.ttf";
@@ -75,20 +78,32 @@ App::App(IGamePtr game)
 	, m_promotionPicker(m_pieceRenderer, m_menuFont, sf::FloatRect({ 0.f, BOARD_TOP }, { BOARD_PIXELS, BOARD_PIXELS }))
 	, m_blackBar(m_menuFont, "Black", { 0.f, 0.f }, PLAYER_BAR_SIZE)
 	, m_whiteBar(m_menuFont, "White", { 0.f, WHITE_BAR_TOP }, PLAYER_BAR_SIZE)
-	, m_exitButton(m_menuFont, "Exit Game", EXIT_BUTTON_POSITION, EXIT_BUTTON_SIZE)
+	, m_themeButton(m_menuFont, "Themes", THEME_BUTTON_POSITION, THEME_BUTTON_SIZE)
+	, m_exitButton(m_menuFont, "Exit", EXIT_BUTTON_POSITION, EXIT_BUTTON_SIZE)
 	, m_mainMenu(
 		m_menuFont,
 		"Welcome to our chess game",
-		{ { "Play", EMenuAction::Play }, { "Settings", EMenuAction::Settings }, { "Exit", EMenuAction::Exit } },
+		{
+			{ "Play", EMenuAction::Play },
+			{ "Themes", EMenuAction::Themes },
+			{ "Settings", EMenuAction::Settings },
+			{ "Exit", EMenuAction::Exit }
+		},
 		sf::Vector2u(LOGICAL_SIZE))
 	, m_settingsMenu(
 		m_menuFont,
 		"Settings",
-		{ { "Fullscreen (F11)", EMenuAction::ToggleFullscreen }, { "Back", EMenuAction::Back } },
+		{
+			{ "Themes", EMenuAction::Themes },
+			{ "Fullscreen (F11)", EMenuAction::ToggleFullscreen },
+			{ "Back", EMenuAction::Back }
+		},
 		sf::Vector2u(LOGICAL_SIZE))
+	, m_themePicker(m_menuFont, m_symbolFont, sf::Vector2u(LOGICAL_SIZE))
 {
 	m_game->AddListener(m_listener);
 	OpenWindow();
+	ApplyTheme(m_theme);
 }
 
 void App::Run()
@@ -148,6 +163,35 @@ void App::ToggleFullscreen()
 	OpenWindow();
 }
 
+void App::ApplyTheme(ETheme theme)
+{
+	m_theme = theme;
+	const Theme& palette = GetTheme(theme);
+
+	m_pieceRenderer.LoadTextures(palette.pieceFolder);
+	m_boardView.SetTheme(palette);
+	m_promotionPicker.SetColors(palette.statusBar, palette.darkSquare, palette.lastMove);
+	m_background.SetPalette(palette.backgroundBase, palette.backgroundNoiseRange);
+	m_blackBar.SetColors(palette.playerBar, palette.turnMarker);
+	m_whiteBar.SetColors(palette.playerBar, palette.turnMarker);
+	m_themeButton.SetColors(palette.buttonFill, palette.buttonHoverFill, palette.buttonText, palette.buttonHoverText);
+	m_exitButton.SetColors(palette.buttonFill, palette.buttonHoverFill, palette.buttonText, palette.buttonHoverText);
+	m_mainMenu.SetTheme(palette);
+	m_settingsMenu.SetTheme(palette);
+	m_themePicker.SetActiveTheme(theme);
+}
+
+void App::CycleTheme()
+{
+	ApplyTheme(GetNextTheme(m_theme));
+}
+
+void App::OpenThemes(EScreen returnScreen)
+{
+	m_returnScreen = returnScreen;
+	m_screen = EScreen::Themes;
+}
+
 sf::Vector2i App::ToLogicalPoint(sf::Vector2i pixel) const
 {
 	const sf::Vector2f point = m_window.mapPixelToCoords(pixel);
@@ -178,9 +222,26 @@ void App::HandleEvents()
 
 void App::HandleLeftClick(sf::Vector2i point)
 {
+	if (m_screen == EScreen::Themes)
+	{
+		if (const std::optional<ETheme> clickedTheme = m_themePicker.GetClickedTheme(point))
+		{
+			ApplyTheme(*clickedTheme);
+		}
+		else if (m_themePicker.IsBackClicked(point))
+		{
+			m_screen = m_returnScreen;
+		}
+		return;
+	}
+
 	if (const MenuScreen* menu = GetActiveMenu())
 	{
 		ApplyMenuAction(menu->GetClickedAction(point));
+	}
+	else if (m_themeButton.Contains(point))
+	{
+		OpenThemes(EScreen::Playing);
 	}
 	else if (m_exitButton.Contains(point))
 	{
@@ -202,7 +263,14 @@ void App::HandleKeyPress(sf::Keyboard::Key key)
 
 	if (key == sf::Keyboard::Key::Escape)
 	{
-		ExitToMainMenu();
+		if (m_screen == EScreen::Themes)
+		{
+			m_screen = m_returnScreen;
+		}
+		else
+		{
+			ExitToMainMenu();
+		}
 		return;
 	}
 
@@ -218,6 +286,7 @@ MenuScreen* App::GetActiveMenu()
 	{
 	case EScreen::MainMenu: return &m_mainMenu;
 	case EScreen::Settings: return &m_settingsMenu;
+	case EScreen::Themes:
 	case EScreen::Playing:  return nullptr;
 	}
 	return nullptr;
@@ -229,6 +298,9 @@ void App::ApplyMenuAction(EMenuAction action)
 	{
 	case EMenuAction::Play:
 		StartGame();
+		break;
+	case EMenuAction::Themes:
+		OpenThemes(m_screen);
 		break;
 	case EMenuAction::Settings:
 		m_screen = EScreen::Settings;
@@ -313,6 +385,12 @@ void App::HandleGameKeyPress(sf::Keyboard::Key key)
 		return;
 	}
 
+	if (key == sf::Keyboard::Key::T && m_game->GetState() != EGameState::WaitingForPromotion)
+	{
+		CycleTheme();
+		return;
+	}
+
 	if (m_game->GetState() != EGameState::WaitingForPromotion)
 	{
 		return;
@@ -381,7 +459,12 @@ void App::Render()
 
 	const sf::Vector2i mousePoint = ToLogicalPoint(sf::Mouse::getPosition(m_window));
 
-	if (MenuScreen* menu = GetActiveMenu())
+	if (m_screen == EScreen::Themes)
+	{
+		m_themePicker.UpdateHover(mousePoint);
+		m_themePicker.Draw(m_window);
+	}
+	else if (MenuScreen* menu = GetActiveMenu())
 	{
 		menu->UpdateHover(mousePoint);
 		menu->Draw(m_window);
@@ -411,13 +494,15 @@ void App::RenderGame(sf::Vector2i mousePoint)
 	}
 
 	DrawStatusBar();
+	m_themeButton.UpdateHover(mousePoint);
+	m_themeButton.Draw(m_window);
 	m_exitButton.UpdateHover(mousePoint);
 	m_exitButton.Draw(m_window);
 }
 
 void App::DrawStatusBar()
 {
-	DrawRectangle(m_window, { 0.f, STATUS_BAR_TOP }, STATUS_BAR_SIZE, STATUS_BAR_COLOR);
+	DrawRectangle(m_window, { 0.f, STATUS_BAR_TOP }, STATUS_BAR_SIZE, GetTheme(m_theme).statusBar);
 
 	sf::Text text(m_symbolFont, BuildStatusText(), STATUS_FONT_SIZE);
 	text.setFillColor(sf::Color::White);

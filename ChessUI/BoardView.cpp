@@ -5,13 +5,6 @@ namespace
 {
 	constexpr int BOARD_SIZE = 8;
 	constexpr float MOVE_HINT_RADIUS = 14.f;
-
-	const sf::Color LIGHT_SQUARE_COLOR(240, 217, 181);
-	const sf::Color DARK_SQUARE_COLOR(181, 136, 99);
-	const sf::Color LAST_MOVE_COLOR(205, 210, 106);
-	const sf::Color SELECTED_COLOR(130, 151, 105);
-	const sf::Color CHECK_COLOR(220, 70, 70);
-	const sf::Color MOVE_HINT_COLOR(20, 85, 30, 130);
 }
 
 BoardView::BoardView(const PieceRenderer& pieceRenderer, sf::Vector2f origin)
@@ -31,6 +24,11 @@ void BoardView::SetLastMove(std::optional<std::pair<Position, Position>> lastMov
 	m_lastMove = lastMove;
 }
 
+void BoardView::SetTheme(const Theme& theme)
+{
+	m_theme = theme;
+}
+
 void BoardView::Draw(sf::RenderTarget& target, const IGame& game) const
 {
 	for (int row = 0; row < BOARD_SIZE; ++row)
@@ -38,19 +36,19 @@ void BoardView::Draw(sf::RenderTarget& target, const IGame& game) const
 		for (int col = 0; col < BOARD_SIZE; ++col)
 		{
 			const bool isLightSquare = (row + col) % 2 == 1;
-			DrawSquare(target, Position{ row, col }, isLightSquare ? LIGHT_SQUARE_COLOR : DARK_SQUARE_COLOR);
+			DrawSquare(target, Position{ row, col }, isLightSquare ? m_theme.lightSquare : m_theme.darkSquare);
 		}
 	}
 
 	if (m_lastMove)
 	{
-		DrawSquare(target, m_lastMove->first, LAST_MOVE_COLOR);
-		DrawSquare(target, m_lastMove->second, LAST_MOVE_COLOR);
+		DrawSquare(target, m_lastMove->first, m_theme.lastMove);
+		DrawSquare(target, m_lastMove->second, m_theme.lastMove);
 	}
 
 	if (m_selected)
 	{
-		DrawSquare(target, *m_selected, SELECTED_COLOR);
+		DrawSquare(target, *m_selected, m_theme.selectedSquare);
 	}
 
 	const EGameState state = game.GetState();
@@ -58,7 +56,7 @@ void BoardView::Draw(sf::RenderTarget& target, const IGame& game) const
 	{
 		if (const auto king = FindKing(game, game.GetCurrentPlayer()))
 		{
-			DrawSquare(target, *king, CHECK_COLOR);
+			DrawSquare(target, *king, m_theme.checkSquare);
 		}
 	}
 
@@ -122,7 +120,7 @@ void BoardView::DrawMoveHint(sf::RenderTarget& target, Position position) const
 	sf::CircleShape hint(MOVE_HINT_RADIUS);
 	hint.setOrigin({ MOVE_HINT_RADIUS, MOVE_HINT_RADIUS });
 	hint.setPosition(PositionToPixel(position) + sf::Vector2f(SQUARE_SIZE / 2.f, SQUARE_SIZE / 2.f));
-	hint.setFillColor(MOVE_HINT_COLOR);
+	hint.setFillColor(m_theme.moveHint);
 	target.draw(hint);
 }
 

@@ -18,6 +18,9 @@ class PieceRenderer
 public:
 	PieceRenderer(const sf::Font& glyphFont, const std::string& textureFolder);
 
+	// Reloads piece PNGs from `textureFolder`; any missing piece falls back to font glyphs.
+	void LoadTextures(const std::string& textureFolder);
+
 	// Draws the piece standing in the square of side `squareSize` centered on `squareCenter`.
 	void Draw(sf::RenderTarget& target, EPieceType type, EColor color, sf::Vector2f squareCenter, float squareSize) const;
 

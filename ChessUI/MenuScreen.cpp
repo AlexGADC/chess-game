@@ -40,6 +40,26 @@ void MenuScreen::UpdateHover(sf::Vector2i mousePosition)
 	}
 }
 
+void MenuScreen::SetItemLabel(EMenuAction action, std::string label)
+{
+	for (MenuItem& item : m_items)
+	{
+		if (item.action == action)
+		{
+			item.button.SetLabel(std::move(label));
+			return;
+		}
+	}
+}
+
+void MenuScreen::SetTheme(const Theme& theme)
+{
+	for (MenuItem& item : m_items)
+	{
+		item.button.SetColors(theme.buttonFill, theme.buttonHoverFill, theme.buttonText, theme.buttonHoverText);
+	}
+}
+
 EMenuAction MenuScreen::GetClickedAction(sf::Vector2i pixel) const
 {
 	for (const MenuItem& item : m_items)

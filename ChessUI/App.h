@@ -7,6 +7,8 @@
 #include "PieceRenderer.h"
 #include "PlayerBarView.h"
 #include "PromotionPickerView.h"
+#include "Theme.h"
+#include "ThemePickerScreen.h"
 #include "TiledBackground.h"
 #include "UIGameListener.h"
 
@@ -30,6 +32,7 @@ private:
 	{
 		MainMenu,
 		Settings,
+		Themes,
 		Playing
 	};
 
@@ -39,6 +42,9 @@ private:
 	// and makes the background fill whatever is left around it.
 	void ApplyLayoutView();
 	void ToggleFullscreen();
+	void ApplyTheme(ETheme theme);
+	void CycleTheme();
+	void OpenThemes(EScreen returnScreen);
 	// Converts a window pixel to a point in the logical layout that all screens are drawn in.
 	sf::Vector2i ToLogicalPoint(sf::Vector2i pixel) const;
 
@@ -78,11 +84,15 @@ private:
 	PromotionPickerView m_promotionPicker;
 	PlayerBarView m_blackBar;
 	PlayerBarView m_whiteBar;
+	Button m_themeButton;
 	Button m_exitButton;
 	MenuScreen m_mainMenu;
 	MenuScreen m_settingsMenu;
+	ThemePickerScreen m_themePicker;
 
 	EScreen m_screen = EScreen::MainMenu;
+	EScreen m_returnScreen = EScreen::MainMenu;
+	ETheme m_theme = ETheme::Minecraft;
 	bool m_isFullscreen = false;
 	std::optional<Position> m_selected;
 	PositionList m_possibleMoves;

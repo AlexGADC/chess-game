@@ -14,9 +14,7 @@ namespace
 
 	const char* TURN_MARKER_TEXT = "To move";
 
-	const sf::Color BAR_COLOR(30, 30, 30);
 	const sf::Color NAME_COLOR(255, 255, 255);
-	const sf::Color MARKER_COLOR(100, 150, 80);
 	const sf::Color MARKER_TEXT_COLOR(255, 255, 255);
 }
 
@@ -30,12 +28,18 @@ PlayerBarView::PlayerBarView(const sf::Font& font, std::string playerName, sf::V
 
 void PlayerBarView::Draw(sf::RenderTarget& target, bool isActive) const
 {
-	DrawRectangle(target, m_position, m_size, BAR_COLOR);
+	DrawRectangle(target, m_position, m_size, m_barColor);
 	DrawPlayerName(target);
 	if (isActive)
 	{
 		DrawTurnMarker(target);
 	}
+}
+
+void PlayerBarView::SetColors(sf::Color barColor, sf::Color turnMarkerColor)
+{
+	m_barColor = barColor;
+	m_turnMarkerColor = turnMarkerColor;
 }
 
 void PlayerBarView::DrawPlayerName(sf::RenderTarget& target) const
@@ -56,6 +60,6 @@ void PlayerBarView::DrawTurnMarker(sf::RenderTarget& target) const
 	const sf::Vector2f markerPosition =
 		m_position + sf::Vector2f(m_size.x - HORIZONTAL_PADDING - MARKER_WIDTH, MARKER_VERTICAL_MARGIN);
 
-	DrawRectangle(target, markerPosition, markerSize, MARKER_COLOR);
+	DrawRectangle(target, markerPosition, markerSize, m_turnMarkerColor);
 	DrawShadowedText(target, m_font, TURN_MARKER_TEXT, MARKER_FONT_SIZE, markerPosition + markerSize / 2.f, MARKER_TEXT_COLOR);
 }

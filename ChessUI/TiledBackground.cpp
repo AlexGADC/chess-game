@@ -1,5 +1,6 @@
 #include "TiledBackground.h"
 
+#include <algorithm>
 #include <cmath>
 #include <cstdint>
 #include <initializer_list>
@@ -10,21 +11,20 @@ namespace
 
 	constexpr unsigned int NOISE_COLUMN_FACTOR = 73856093u;
 	constexpr unsigned int NOISE_ROW_FACTOR = 19349663u;
-	constexpr unsigned int NOISE_RANGE = 24u;
-
-	constexpr unsigned int BASE_RED = 60;
-	constexpr unsigned int BASE_GREEN = 42;
-	constexpr unsigned int BASE_BLUE = 30;
 
 	// Deterministic pseudo-random brightness, so a tile looks the same on every run and in every window size.
-	sf::Color GetTileColor(int col, int row)
+	sf::Color GetTileColor(int col, int row, sf::Color baseColor, unsigned int noiseRange)
 	{
-		const unsigned int noise =
-			((static_cast<unsigned int>(col) * NOISE_COLUMN_FACTOR) ^ (static_cast<unsigned int>(row) * NOISE_ROW_FACTOR))
-			% NOISE_RANGE;
-		const auto channel = [noise](unsigned int base) { return static_cast<std::uint8_t>(base + noise); };
+		const unsigned int noise = noiseRange > 0u
+			? ((static_cast<unsigned int>(col) * NOISE_COLUMN_FACTOR) ^ (static_cast<unsigned int>(row) * NOISE_ROW_FACTOR))
+				% noiseRange
+			: 0u;
+		const auto channel = [noise](std::uint8_t base)
+		{
+			return static_cast<std::uint8_t>(std::min(255u, static_cast<unsigned int>(base) + noise));
+		};
 
-		return sf::Color(channel(BASE_RED), channel(BASE_GREEN), channel(BASE_BLUE));
+		return sf::Color(channel(baseColor.r), channel(baseColor.g), channel(baseColor.b));
 	}
 
 	void AppendTile(sf::VertexArray& vertices, sf::Vector2f position, sf::Color color)
@@ -53,7 +53,13 @@ TiledBackground::TiledBackground()
 
 void TiledBackground::Cover(sf::FloatRect area)
 {
+	m_lastArea = area;
 	m_tiles.clear();
+
+	if (area.size.x <= 0.f || area.size.y <= 0.f)
+	{
+		return;
+	}
 
 	// The area can start at negative coordinates, so the tile indices can be negative too.
 	const int firstCol = GetTileIndex(area.position.x);
@@ -65,9 +71,16 @@ void TiledBackground::Cover(sf::FloatRect area)
 	{
 		for (int col = firstCol; col <= lastCol; ++col)
 		{
-			AppendTile(m_tiles, { col * TILE_SIZE, row * TILE_SIZE }, GetTileColor(col, row));
+			AppendTile(m_tiles, { col * TILE_SIZE, row * TILE_SIZE }, GetTileColor(col, row, m_baseColor, m_noiseRange));
 		}
 	}
+}
+
+void TiledBackground::SetPalette(sf::Color baseColor, unsigned int noiseRange)
+{
+	m_baseColor = baseColor;
+	m_noiseRange = noiseRange;
+	Cover(m_lastArea);
 }
 
 void TiledBackground::Draw(sf::RenderTarget& target) const

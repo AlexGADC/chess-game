@@ -3,6 +3,7 @@
 
 #include "IGame.h"
 #include "PieceRenderer.h"
+#include "Theme.h"
 
 #include <SFML/Graphics.hpp>
 
@@ -21,6 +22,7 @@ public:
 
 	void SetSelection(std::optional<Position> selected, PositionList possibleMoves);
 	void SetLastMove(std::optional<std::pair<Position, Position>> lastMove);
+	void SetTheme(const Theme& theme);
 
 	void Draw(sf::RenderTarget& target, const IGame& game) const;
 
@@ -38,6 +40,7 @@ private:
 
 	const PieceRenderer& m_pieceRenderer;
 	sf::Vector2f m_origin;
+	Theme m_theme = GetTheme(ETheme::Minecraft);
 	std::optional<Position> m_selected;
 	PositionList m_possibleMoves;
 	std::optional<std::pair<Position, Position>> m_lastMove;

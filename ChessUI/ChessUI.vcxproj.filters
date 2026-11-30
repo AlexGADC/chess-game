@@ -10,6 +10,8 @@
     <ClCompile Include="PieceRenderer.cpp" />
     <ClCompile Include="PlayerBarView.cpp" />
     <ClCompile Include="PromotionPickerView.cpp" />
+    <ClCompile Include="Theme.cpp" />
+    <ClCompile Include="ThemePickerScreen.cpp" />
     <ClCompile Include="TiledBackground.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -23,6 +25,8 @@
     <ClInclude Include="PieceRenderer.h" />
     <ClInclude Include="PlayerBarView.h" />
     <ClInclude Include="PromotionPickerView.h" />
+    <ClInclude Include="Theme.h" />
+    <ClInclude Include="ThemePickerScreen.h" />
     <ClInclude Include="TiledBackground.h" />
   </ItemGroup>
   <ItemGroup>
