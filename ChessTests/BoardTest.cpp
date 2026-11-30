@@ -15,14 +15,6 @@ namespace
 	const EColor White = EColor::White;
 	const EColor Black = EColor::Black;
 
-	void ExpectPiece(const Board& board, const char* square, EPieceType type, EColor color)
-	{
-		const PiecePtr piece = board.GetPiece(At(square));
-		ASSERT_NE(piece, nullptr) << "no piece on " << square;
-		EXPECT_EQ(piece->GetType(), type) << "wrong type on " << square;
-		EXPECT_EQ(piece->GetColor(), color) << "wrong color on " << square;
-	}
-
 	Board MakeStartingBoard()
 	{
 		Board board;
@@ -171,6 +163,19 @@ TEST(BoardAccessTest, MovePiece_MovesThePieceAndEmptiesTheSource)
 
 	ExpectPiece(board, "f3", EPieceType::Knight, White);
 	EXPECT_TRUE(board.IsEmpty(At("g1")));
+}
+
+TEST(BoardAccessTest, MovePiece_FromEmptySquareOrOntoItself_ChangesNothing)
+{
+	Board board = MakeStartingBoard();
+	const std::string positionBefore = board.GetPositionKey();
+
+	board.MovePiece(At("e4"), At("e5"));
+	board.MovePiece(At("e2"), At("e2"));
+
+	EXPECT_EQ(board.GetPositionKey(), positionBefore);
+	// The pawn did not really move, so it still has its double step.
+	EXPECT_THAT(board.GetLegalMoves(At("e2")), UnorderedElementsAreArray(Squares({ "e3", "e4" })));
 }
 
 TEST(BoardAccessTest, MovePiece_OntoEnemyPiece_CapturesIt)

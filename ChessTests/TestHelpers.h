@@ -2,6 +2,8 @@
 
 #include "Board.h"
 
+#include <gtest/gtest.h>
+
 #include <initializer_list>
 #include <ostream>
 
@@ -33,6 +35,19 @@ struct PiecePlacement
 	EPieceType type;
 	EColor color;
 };
+
+// Checks that `piece` exists and has the given type and color. `square` only labels a failure.
+inline void ExpectPieceInfo(const IPieceInfoPtr& piece, const char* square, EPieceType type, EColor color)
+{
+	ASSERT_NE(piece, nullptr) << "no piece on " << square;
+	EXPECT_EQ(piece->GetType(), type) << "wrong type on " << square;
+	EXPECT_EQ(piece->GetColor(), color) << "wrong color on " << square;
+}
+
+inline void ExpectPiece(const Board& board, const char* square, EPieceType type, EColor color)
+{
+	ExpectPieceInfo(board.GetPiece(At(square)), square, type, color);
+}
 
 // Builds a board that contains only the given pieces.
 inline Board MakeBoard(std::initializer_list<PiecePlacement> placements)
