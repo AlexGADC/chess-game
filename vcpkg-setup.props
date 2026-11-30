@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  vcpkg settings shared by ChessTests and ChessUI. Import it after Microsoft.Cpp.Default.props
+  and before Microsoft.Cpp.props; import vcpkg-setup.targets at the end of the project.
+
+  Both projects use the same install folder and the same triplet on purpose: Visual Studio builds
+  them in parallel, and two vcpkg runs that read the registry at the same time can fail
+  ("sfml does not exist"). With one install folder, vcpkg locks it, so the second run waits for
+  the first and then has nothing left to do.
+
+  x64-windows-static-md: the libraries are linked into the exe (no DLLs to ship), with the
+  same C runtime DLL as our code. Test Explorer also needs GTest inside ChessTests.exe to find
+  the tests.
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Vcpkg">
+    <VcpkgEnabled>true</VcpkgEnabled>
+    <VcpkgEnableManifest>true</VcpkgEnableManifest>
+    <VcpkgManifestInstall>true</VcpkgManifestInstall>
+    <VcpkgManifestRoot>$(MSBuildThisFileDirectory)</VcpkgManifestRoot>
+    <VcpkgInstalledDir>$(MSBuildThisFileDirectory)vcpkg_installed\</VcpkgInstalledDir>
+    <VcpkgTriplet>x64-windows-static-md</VcpkgTriplet>
+    <VcpkgAutoLink>true</VcpkgAutoLink>
+    <BundledVcpkgDir>$(VsInstallRoot)\VC\vcpkg\scripts\buildsystems\msbuild\</BundledVcpkgDir>
+  </PropertyGroup>
+  <!-- The vcpkg that ships with Visual Studio, so "vcpkg integrate install" is not needed. -->
+  <Import Project="$(BundledVcpkgDir)vcpkg.props" Condition="'$(VcpkgPropsImported)' != 'true' and exists('$(BundledVcpkgDir)vcpkg.props')" />
+  <PropertyGroup>
+    <UseBundledVcpkgTargets Condition="'$(UseBundledVcpkgTargets)' == '' and exists('$(BundledVcpkgDir)vcpkg.targets')">true</UseBundledVcpkgTargets>
+  </PropertyGroup>
+</Project>

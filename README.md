@@ -55,9 +55,11 @@ API-ul se schimba doar cu acordul intregii echipe.
 ## Build
 
 - Se deschide `ChessGame.sln` in Visual Studio 2022 sau 2026 (x64). Nu trebuie instalat nimic separat.
-- Dependintele vin din vcpkg-ul inclus in Visual Studio, dupa `vcpkg.json`:
-  - `ChessTests` foloseste feature-ul `tests` (GTest + GMock, legat static, ca Test Explorer sa gaseasca testele);
-  - `ChessUI` foloseste feature-ul `ui` (SFML, ca DLL-uri copiate langa `ChessUI.exe`).
+- Dependintele (GTest + GMock, SFML) vin din vcpkg-ul inclus in Visual Studio, dupa `vcpkg.json`.
+  Setarile sunt in `vcpkg-setup.props`, comune pentru `ChessTests` si `ChessUI`.
+- Totul e legat static (`x64-windows-static-md`): `ChessUI.exe` nu are nevoie de DLL-uri, iar Test
+  Explorer gaseste testele pentru ca GTest e in `ChessTests.exe`.
 - Primul build descarca si compileaza dependintele (cateva minute pentru SFML), in `vcpkg_installed/`.
+  Dupa ce iei aceasta versiune, sterge o data folderul vechi `vcpkg_installed/`.
 - Pentru a porni jocul: click dreapta pe `ChessUI` > Set as Startup Project, apoi F5.
 

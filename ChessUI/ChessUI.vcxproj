@@ -74,25 +74,9 @@
     <UseDebugLibraries>false</UseDebugLibraries>
     <WholeProgramOptimization>true</WholeProgramOptimization>
   </PropertyGroup>
-  <!-- SFML comes from vcpkg (the "ui" feature of vcpkg.json in the solution folder).
-       It is downloaded and built on the first build; its DLLs are copied next to ChessUI.exe. -->
-  <PropertyGroup Label="Vcpkg">
-    <VcpkgEnabled>true</VcpkgEnabled>
-    <VcpkgEnableManifest>true</VcpkgEnableManifest>
-    <VcpkgManifestInstall>true</VcpkgManifestInstall>
-    <VcpkgManifestRoot>$(SolutionDir)</VcpkgManifestRoot>
-    <VcpkgInstalledDir>$(SolutionDir)vcpkg_installed\ui\</VcpkgInstalledDir>
-    <VcpkgAdditionalInstallOptions>--x-feature=ui</VcpkgAdditionalInstallOptions>
-    <VcpkgTriplet>x64-windows</VcpkgTriplet>
-    <VcpkgAutoLink>true</VcpkgAutoLink>
-    <VcpkgApplocalDeps>true</VcpkgApplocalDeps>
-    <BundledVcpkgDir>$(VsInstallRoot)\VC\vcpkg\scripts\buildsystems\msbuild\</BundledVcpkgDir>
-  </PropertyGroup>
-  <!-- Uses the vcpkg that ships with Visual Studio, so "vcpkg integrate install" is not needed. -->
-  <Import Project="$(BundledVcpkgDir)vcpkg.props" Condition="'$(VcpkgPropsImported)' != 'true' and exists('$(BundledVcpkgDir)vcpkg.props')" />
-  <PropertyGroup>
-    <UseBundledVcpkgTargets Condition="'$(UseBundledVcpkgTargets)' == '' and exists('$(BundledVcpkgDir)vcpkg.targets')">true</UseBundledVcpkgTargets>
-  </PropertyGroup>
+  <!-- SFML comes from vcpkg, linked statically into ChessUI.exe; the settings are shared with ChessTests.
+       It is downloaded and built on the first build. -->
+  <Import Project="..\vcpkg-setup.props" />
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="ExtensionSettings">
   </ImportGroup>
@@ -110,10 +94,14 @@
       <LanguageStandard>stdcpp17</LanguageStandard>
       <!-- Rule 2: the UI sees only the public API of the game logic. -->
       <AdditionalIncludeDirectories>$(SolutionDir)ChessLogic\API;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <!-- SFML is a static library here (see vcpkg-setup.props). -->
+      <PreprocessorDefinitions>SFML_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <!-- Windows libraries that static SFML needs (graphics and window modules). -->
+      <AdditionalDependencies>opengl32.lib;winmm.lib;gdi32.lib;user32.lib;advapi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
@@ -126,7 +114,7 @@
     </ClCompile>
   </ItemDefinitionGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
-  <Import Project="$(BundledVcpkgDir)vcpkg.targets" Condition="'$(UseBundledVcpkgTargets)' == 'true'" />
+  <Import Project="..\vcpkg-setup.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
 </Project>
