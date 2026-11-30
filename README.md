@@ -16,6 +16,33 @@ Joc de sah in C++, impartit in 3 proiecte:
 
 API-ul se schimba doar cu acordul intregii echipe.
 
+## Structura
+
+| Folder | Ce e acolo |
+|---|---|
+| `ChessLogic/API/` | `IGame` (cu `IGame::Produce()`), `IGameListener`, `IPieceInfo`, enum-urile, `Position`, exceptiile |
+| `ChessLogic/` | `Game` (ture, stari, Observer), `Board` (tabla si mutarile legale), `Piece` si cele 6 piese |
+| `ChessUI/` | `App` (ferestre si meniuri), `BoardView`, `PromotionPickerView`, `PlayerBarView`, `UIGameListener` |
+| `ChessTests/` | `GameTest`, `GameListenerTest` (cu `MockGameListener`), `BoardTest`, `PieceTest` |
+| `docs/UML.md` | Diagrama Use Case si diagrama de clase (API-ul evidentiat) |
+
+## Ce stie jocul
+
+- Toate mutarile, inclusiv rocada, en passant si promovarea (click pe piesa sau Q/R/B/N).
+- O mutare care si-ar lasa propriul rege in sah nu e permisa.
+- Final de partida: mat, pat si remiza prin material insuficient, repetitia aceleiasi pozitii de 3 ori
+  si regula celor 50 de mutari.
+- Taste: F5 partida noua, F11 fullscreen, Esc meniul principal.
+
+## Design
+
+- **Observer**: `Game` e subiectul, `IGameListener` observatorul. Toate notificarile trec prin
+  `Game::NotifyListeners()`; listenerii sunt tinuti ca `weak_ptr`.
+- **Factory**: `IGame::Produce()` si `Piece::Produce(type, color)`.
+- Interfata grafica nu contine reguli de sah: intreaba `IGame` ce mutari sunt posibile si ii trimite
+  click-urile jucatorului.
+- Erorile se semnaleaza cu exceptiile din `ChessExceptions.h`.
+
 ## Conventie coordonate
 
 `row 0` = linia 1 (randul de baza al albului), `col 0` = coloana a.
