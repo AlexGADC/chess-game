@@ -74,8 +74,9 @@ App::App(IGamePtr game)
 	, m_symbolFont(LoadFontOrThrow(SYMBOL_FONT_PATH))
 	, m_menuFont(LoadFontOrThrow(MENU_FONT_PATH))
 	, m_pieceRenderer(m_symbolFont, PIECE_TEXTURE_FOLDER)
-	, m_boardView(m_pieceRenderer, { 0.f, BOARD_TOP })
+	, m_boardView(m_pieceRenderer, m_menuFont, { 0.f, BOARD_TOP })
 	, m_promotionPicker(m_pieceRenderer, m_menuFont, sf::FloatRect({ 0.f, BOARD_TOP }, { BOARD_PIXELS, BOARD_PIXELS }))
+	, m_gameOverOverlay(m_menuFont, sf::FloatRect({ 0.f, BOARD_TOP }, { BOARD_PIXELS, BOARD_PIXELS }))
 	, m_blackBar(m_menuFont, "Black", { 0.f, 0.f }, PLAYER_BAR_SIZE)
 	, m_whiteBar(m_menuFont, "White", { 0.f, WHITE_BAR_TOP }, PLAYER_BAR_SIZE)
 	, m_themeButton(m_menuFont, "Themes", THEME_BUTTON_POSITION, THEME_BUTTON_SIZE)
@@ -174,6 +175,7 @@ void App::ApplyTheme(ETheme theme)
 	m_pieceRenderer.LoadTextures(palette.pieceFolder);
 	m_boardView.SetTheme(palette);
 	m_promotionPicker.SetColors(palette.statusBar, palette.darkSquare, palette.lastMove);
+	m_gameOverOverlay.SetTheme(palette);
 	m_background.SetPalette(palette.backgroundBase, palette.backgroundNoiseRange);
 	m_blackBar.SetColors(palette.playerBar, palette.turnMarker);
 	m_whiteBar.SetColors(palette.playerBar, palette.turnMarker);
@@ -350,6 +352,17 @@ void App::HandleBoardClick(sf::Vector2i point)
 
 	if (m_game->IsGameOver())
 	{
+		switch (m_gameOverOverlay.GetClickedAction(point))
+		{
+		case EGameOverAction::PlayAgain:
+			RestartGame();
+			break;
+		case EGameOverAction::MainMenu:
+			ExitToMainMenu();
+			break;
+		case EGameOverAction::None:
+			break;
+		}
 		return;
 	}
 
@@ -520,6 +533,11 @@ void App::RenderGame(sf::Vector2i mousePoint)
 	{
 		m_promotionPicker.UpdateHover(mousePoint);
 		m_promotionPicker.Draw(m_window, m_game->GetCurrentPlayer());
+	}
+	else if (m_game->IsGameOver())
+	{
+		m_gameOverOverlay.UpdateHover(mousePoint);
+		m_gameOverOverlay.Draw(m_window, m_game->GetState(), currentPlayer);
 	}
 
 	DrawStatusBar();

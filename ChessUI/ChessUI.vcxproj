@@ -14,6 +14,7 @@
     <ClCompile Include="App.cpp" />
     <ClCompile Include="BoardView.cpp" />
     <ClCompile Include="Button.cpp" />
+    <ClCompile Include="GameOverOverlay.cpp" />
     <ClCompile Include="MenuScreen.cpp" />
     <ClCompile Include="PieceRenderer.cpp" />
     <ClCompile Include="PlayerBarView.cpp" />
@@ -29,6 +30,7 @@
     <ClInclude Include="BoardView.h" />
     <ClInclude Include="Button.h" />
     <ClInclude Include="FontLoader.h" />
+    <ClInclude Include="GameOverOverlay.h" />
     <ClInclude Include="MenuScreen.h" />
     <ClInclude Include="PieceRenderer.h" />
     <ClInclude Include="PlayerBarView.h" />

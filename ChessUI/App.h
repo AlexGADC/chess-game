@@ -2,6 +2,7 @@
 
 #include "BoardView.h"
 #include "Button.h"
+#include "GameOverOverlay.h"
 #include "IGame.h"
 #include "MenuScreen.h"
 #include "PieceRenderer.h"
@@ -82,6 +83,7 @@ private:
 	TiledBackground m_background;
 	BoardView m_boardView;
 	PromotionPickerView m_promotionPicker;
+	GameOverOverlay m_gameOverOverlay;
 	PlayerBarView m_blackBar;
 	PlayerBarView m_whiteBar;
 	Button m_themeButton;

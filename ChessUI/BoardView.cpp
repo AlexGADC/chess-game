@@ -68,8 +68,6 @@ void BoardView::Update(float deltaSeconds)
 
 void BoardView::Draw(sf::RenderTarget& target, const IGame& game) const
 {
-	DrawCoordinates(target);
-
 	for (int row = 0; row < BOARD_SIZE; ++row)
 	{
 		for (int col = 0; col < BOARD_SIZE; ++col)
@@ -228,8 +226,6 @@ void BoardView::DrawMoveHint(sf::RenderTarget& target, Position position) const
 
 std::optional<Position> BoardView::FindKing(const IGame& game, EColor color) const
 {
-	DrawCoordinates(target);
-
 	for (int row = 0; row < BOARD_SIZE; ++row)
 	{
 		for (int col = 0; col < BOARD_SIZE; ++col)
