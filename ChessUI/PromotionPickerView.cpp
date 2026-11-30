@@ -1,6 +1,5 @@
 #include "PromotionPickerView.h"
 
-#include "PieceDrawing.h"
 #include "UIDrawing.h"
 
 namespace
@@ -9,7 +8,6 @@ namespace
 	constexpr float CHOICE_SPACING = 15.f;
 	constexpr float TITLE_HEIGHT = 60.f;
 	constexpr unsigned int TITLE_FONT_SIZE = 28;
-	constexpr unsigned int PIECE_FONT_SIZE = 88;
 
 	const char* TITLE_TEXT = "Promote pawn to:";
 
@@ -20,8 +18,8 @@ namespace
 	const sf::Color TITLE_COLOR(255, 255, 255);
 }
 
-PromotionPickerView::PromotionPickerView(const sf::Font& pieceFont, const sf::Font& textFont, sf::FloatRect boardArea)
-	: m_pieceFont(pieceFont)
+PromotionPickerView::PromotionPickerView(const PieceRenderer& pieceRenderer, const sf::Font& textFont, sf::FloatRect boardArea)
+	: m_pieceRenderer(pieceRenderer)
 	, m_textFont(textFont)
 	, m_boardArea(boardArea)
 {
@@ -61,7 +59,7 @@ void PromotionPickerView::Draw(sf::RenderTarget& target, EColor color) const
 	{
 		const sf::FloatRect area = GetChoiceArea(index);
 		DrawRectangle(target, area.position, area.size, m_hoveredChoice == index ? HOVERED_CHOICE_COLOR : CHOICE_COLOR);
-		DrawPieceGlyph(target, m_pieceFont, CHOICES[index], color, area.position + area.size / 2.f, PIECE_FONT_SIZE);
+		m_pieceRenderer.Draw(target, CHOICES[index], color, area.position + area.size / 2.f, CHOICE_SIZE);
 	}
 }
 

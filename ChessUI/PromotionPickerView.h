@@ -2,6 +2,7 @@
 
 #include "EColor.h"
 #include "EPieceType.h"
+#include "PieceRenderer.h"
 
 #include <SFML/Graphics.hpp>
 
@@ -14,7 +15,7 @@ class PromotionPickerView
 {
 public:
 	// `boardArea` is the part of the screen covered by the board; the panel is centered on it.
-	PromotionPickerView(const sf::Font& pieceFont, const sf::Font& textFont, sf::FloatRect boardArea);
+	PromotionPickerView(const PieceRenderer& pieceRenderer, const sf::Font& textFont, sf::FloatRect boardArea);
 
 	void UpdateHover(sf::Vector2i mousePosition);
 
@@ -31,7 +32,7 @@ private:
 	sf::FloatRect GetChoiceArea(std::size_t index) const;
 	std::optional<std::size_t> FindChoice(sf::Vector2i pixel) const;
 
-	const sf::Font& m_pieceFont;
+	const PieceRenderer& m_pieceRenderer;
 	const sf::Font& m_textFont;
 	sf::FloatRect m_boardArea;
 	sf::FloatRect m_panelArea;
