@@ -1,23 +1,13 @@
 {
   "name": "chess-game",
   "version-string": "0.1.0",
-  "features": {
-    "tests": {
-      "description": "GTest + GMock for ChessTests",
-      "dependencies": [
-        "gtest"
-      ]
-    },
-    "ui": {
-      "description": "SFML for ChessUI",
-      "dependencies": [
-        {
-          "name": "sfml",
-          "default-features": false,
-          "features": [ "graphics", "window" ]
-        }
-      ]
+  "dependencies": [
+    "gtest",
+    {
+      "name": "sfml",
+      "default-features": false,
+      "features": [ "graphics", "window" ]
     }
-  },
+  ],
   "builtin-baseline": "5cad485d1ddb649c8fa1022bf0b3908555e6e6ba"
 }
