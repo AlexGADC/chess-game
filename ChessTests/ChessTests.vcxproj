@@ -77,11 +77,13 @@
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="GameTestHelpers.h" />
     <ClInclude Include="MockGameListener.h" />
     <ClInclude Include="TestHelpers.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="BoardTest.cpp" />
+    <ClCompile Include="GameListenerTest.cpp" />
     <ClCompile Include="GameTest.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="PieceTest.cpp" />
