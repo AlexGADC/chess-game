@@ -4,9 +4,6 @@
     <ClCompile Include="main.cpp" />
     <ClCompile Include="App.cpp" />
     <ClCompile Include="BoardView.cpp" />
-    <ClCompile Include="TextureManager.cpp" />
-    <ClCompile Include="UIGameListener.cpp" />
-    <ClCompile Include="FakeGame.cpp" />
     <ClCompile Include="MenuScreen.cpp" />
     <ClCompile Include="Button.cpp" />
     <ClCompile Include="UIDrawing.cpp" />
@@ -16,9 +13,7 @@
   <ItemGroup>
     <ClInclude Include="App.h" />
     <ClInclude Include="BoardView.h" />
-    <ClInclude Include="TextureManager.h" />
     <ClInclude Include="UIGameListener.h" />
-    <ClInclude Include="FakeGame.h" />
     <ClInclude Include="MenuScreen.h" />
     <ClInclude Include="Button.h" />
     <ClInclude Include="UIDrawing.h" />

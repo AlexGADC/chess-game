@@ -14,27 +14,28 @@
     <ClCompile Include="App.cpp" />
     <ClCompile Include="BoardView.cpp" />
     <ClCompile Include="Button.cpp" />
-    <ClCompile Include="FakeGame.cpp" />
     <ClCompile Include="MenuScreen.cpp" />
     <ClCompile Include="PlayerBarView.cpp" />
     <ClCompile Include="TiledBackground.cpp" />
     <ClCompile Include="UIDrawing.cpp" />
-    <ClCompile Include="UIGameListener.cpp" />
     <ClCompile Include="main.cpp" />
-    <ClCompile Include="TextureManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="App.h" />
     <ClInclude Include="BoardView.h" />
     <ClInclude Include="Button.h" />
-    <ClInclude Include="FakeGame.h" />
     <ClInclude Include="FontLoader.h" />
     <ClInclude Include="MenuScreen.h" />
     <ClInclude Include="PlayerBarView.h" />
     <ClInclude Include="TiledBackground.h" />
     <ClInclude Include="UIDrawing.h" />
     <ClInclude Include="UIGameListener.h" />
-    <ClInclude Include="TextureManager.h" />
+  </ItemGroup>
+  <!-- Links ChessLogic.lib. Only the headers in ChessLogic\API are on the include path (rule 2). -->
+  <ItemGroup>
+    <ProjectReference Include="..\ChessLogic\ChessLogic.vcxproj">
+      <Project>{A67C30E3-322E-4A8D-A01E-845897E0CBFF}</Project>
+    </ProjectReference>
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>

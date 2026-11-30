@@ -36,11 +36,6 @@ namespace
 	constexpr unsigned int STATUS_FONT_SIZE = 28;
 	constexpr unsigned int FRAMERATE_LIMIT = 60;
 
-	constexpr int BULLET_MINUTES = 3;
-	constexpr int BLITZ_MINUTES = 5;
-	constexpr int RAPID_MINUTES = 10;
-	constexpr int SECONDS_PER_MINUTE = 60;
-
 	const char* WINDOW_TITLE = "Chess";
 	const sf::Color STATUS_BAR_COLOR(40, 40, 40);
 
@@ -48,10 +43,14 @@ namespace
 	const char* SYMBOL_FONT_PATH = "C:/Windows/Fonts/seguisym.ttf";
 	const char* MENU_FONT_PATH = "C:/Windows/Fonts/consolab.ttf";
 
-	// ("Bullet", 3) -> "Bullet - 3 min"
-	std::string MakeTimeControlLabel(const std::string& name, int minutes)
+	const char* GetColorName(EColor color)
 	{
-		return name + " - " + std::to_string(minutes) + " min";
+		return color == EColor::White ? "White" : "Black";
+	}
+
+	EColor GetOtherColor(EColor color)
+	{
+		return color == EColor::White ? EColor::Black : EColor::White;
 	}
 
 	// The logical size, shrunk if needed so the window fits on a small desktop.
@@ -77,16 +76,6 @@ App::App(IGamePtr game)
 		m_menuFont,
 		"Welcome to our chess game",
 		{ { "Play", EMenuAction::Play }, { "Settings", EMenuAction::Settings }, { "Exit", EMenuAction::Exit } },
-		sf::Vector2u(LOGICAL_SIZE))
-	, m_timeControlMenu(
-		m_menuFont,
-		"Choose time control",
-		{
-			{ MakeTimeControlLabel("Bullet", BULLET_MINUTES), EMenuAction::PlayBullet },
-			{ MakeTimeControlLabel("Blitz", BLITZ_MINUTES), EMenuAction::PlayBlitz },
-			{ MakeTimeControlLabel("Rapid", RAPID_MINUTES), EMenuAction::PlayRapid },
-			{ "Back", EMenuAction::Back }
-		},
 		sf::Vector2u(LOGICAL_SIZE))
 	, m_settingsMenu(
 		m_menuFont,
@@ -223,10 +212,9 @@ MenuScreen* App::GetActiveMenu()
 {
 	switch (m_screen)
 	{
-	case EScreen::MainMenu:    return &m_mainMenu;
-	case EScreen::TimeControl: return &m_timeControlMenu;
-	case EScreen::Settings:    return &m_settingsMenu;
-	case EScreen::Playing:     return nullptr;
+	case EScreen::MainMenu: return &m_mainMenu;
+	case EScreen::Settings: return &m_settingsMenu;
+	case EScreen::Playing:  return nullptr;
 	}
 	return nullptr;
 }
@@ -236,16 +224,7 @@ void App::ApplyMenuAction(EMenuAction action)
 	switch (action)
 	{
 	case EMenuAction::Play:
-		m_screen = EScreen::TimeControl;
-		break;
-	case EMenuAction::PlayBullet:
-		StartGame(BULLET_MINUTES);
-		break;
-	case EMenuAction::PlayBlitz:
-		StartGame(BLITZ_MINUTES);
-		break;
-	case EMenuAction::PlayRapid:
-		StartGame(RAPID_MINUTES);
+		StartGame();
 		break;
 	case EMenuAction::Settings:
 		m_screen = EScreen::Settings;
@@ -264,10 +243,9 @@ void App::ApplyMenuAction(EMenuAction action)
 	}
 }
 
-void App::StartGame(int minutes)
+void App::StartGame()
 {
 	RestartGame();
-	m_timeControlSeconds = minutes * SECONDS_PER_MINUTE;
 	m_screen = EScreen::Playing;
 }
 
@@ -406,11 +384,10 @@ void App::Render()
 
 void App::RenderGame(sf::Vector2i mousePoint)
 {
-	// The clocks show the chosen time control; counting down belongs to the game logic.
 	const bool isGameRunning = !m_game->IsGameOver();
 	const EColor currentPlayer = m_game->GetCurrentPlayer();
-	m_blackBar.Draw(m_window, m_timeControlSeconds, isGameRunning && currentPlayer == EColor::Black);
-	m_whiteBar.Draw(m_window, m_timeControlSeconds, isGameRunning && currentPlayer == EColor::White);
+	m_blackBar.Draw(m_window, isGameRunning && currentPlayer == EColor::Black);
+	m_whiteBar.Draw(m_window, isGameRunning && currentPlayer == EColor::White);
 
 	m_boardView.SetLastMove(m_listener->GetLastMove());
 	m_boardView.Draw(m_window, *m_game);
@@ -437,14 +414,17 @@ std::string App::BuildStatusText() const
 		return m_errorMessage;
 	}
 
-	const std::string player = m_game->GetCurrentPlayer() == EColor::White ? "White" : "Black";
+	const EColor currentPlayer = m_game->GetCurrentPlayer();
+	const std::string player = GetColorName(currentPlayer);
+	// After checkmate the side to move is the one that was mated.
+	const std::string winner = GetColorName(GetOtherColor(currentPlayer));
 
 	switch (m_game->GetState())
 	{
 	case EGameState::Playing:             return player + " to move";
 	case EGameState::Check:               return player + " is in check";
 	case EGameState::WaitingForPromotion: return "Promote pawn: Q, R, B or N";
-	case EGameState::Checkmate:           return "Checkmate. Press F5 to restart";
+	case EGameState::Checkmate:           return "Checkmate - " + winner + " wins. F5 restarts";
 	case EGameState::Stalemate:           return "Stalemate. Press F5 to restart";
 	case EGameState::Draw:                return "Draw. Press F5 to restart";
 	}

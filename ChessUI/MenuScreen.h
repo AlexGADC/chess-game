@@ -11,9 +11,6 @@ enum class EMenuAction
 {
 	None,
 	Play,
-	PlayBullet,
-	PlayBlitz,
-	PlayRapid,
 	Settings,
 	ToggleFullscreen,
 	Back,
@@ -27,7 +24,7 @@ struct MenuEntry
 };
 
 // A screen made of a title and a vertical list of buttons, centered in `layoutSize`.
-// Used for the main menu, the time control screen and the settings screen.
+// Used for the main menu and the settings screen.
 // The background behind it is drawn by the caller.
 class MenuScreen
 {

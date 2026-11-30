@@ -4,19 +4,19 @@
 
 #include <string>
 
-// A horizontal bar for one player: the name on the left and the clock on the right.
-// It only displays the time it is given; it does not keep time itself.
+// A horizontal bar for one player: the name on the left and, while it is that player's turn,
+// a "To move" marker on the right.
 class PlayerBarView
 {
 public:
 	PlayerBarView(const sf::Font& font, std::string playerName, sf::Vector2f position, sf::Vector2f size);
 
-	// `isActive` highlights the clock of the player who is to move.
-	void Draw(sf::RenderTarget& target, int remainingSeconds, bool isActive) const;
+	// `isActive` is true for the player who is to move.
+	void Draw(sf::RenderTarget& target, bool isActive) const;
 
 private:
 	void DrawPlayerName(sf::RenderTarget& target) const;
-	void DrawClock(sf::RenderTarget& target, int remainingSeconds, bool isActive) const;
+	void DrawTurnMarker(sf::RenderTarget& target) const;
 
 	const sf::Font& m_font;
 	std::string m_playerName;

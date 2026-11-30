@@ -2,33 +2,22 @@
 
 #include "UIDrawing.h"
 
+#include <utility>
+
 namespace
 {
-	constexpr int SECONDS_PER_MINUTE = 60;
-	constexpr int FIRST_TWO_DIGIT_SECOND = 10;
-
 	constexpr unsigned int NAME_FONT_SIZE = 26;
-	constexpr unsigned int CLOCK_FONT_SIZE = 28;
+	constexpr unsigned int MARKER_FONT_SIZE = 24;
 	constexpr float HORIZONTAL_PADDING = 20.f;
-	constexpr float CLOCK_VERTICAL_MARGIN = 6.f;
-	constexpr float CLOCK_WIDTH = 120.f;
+	constexpr float MARKER_VERTICAL_MARGIN = 6.f;
+	constexpr float MARKER_WIDTH = 140.f;
+
+	const char* TURN_MARKER_TEXT = "To move";
 
 	const sf::Color BAR_COLOR(30, 30, 30);
 	const sf::Color NAME_COLOR(255, 255, 255);
-	const sf::Color ACTIVE_CLOCK_COLOR(100, 150, 80);
-	const sf::Color INACTIVE_CLOCK_COLOR(70, 70, 70);
-	const sf::Color ACTIVE_CLOCK_TEXT_COLOR(255, 255, 255);
-	const sf::Color INACTIVE_CLOCK_TEXT_COLOR(170, 170, 170);
-
-	// 185 seconds -> "3:05"
-	std::string FormatClockTime(int totalSeconds)
-	{
-		const int minutes = totalSeconds / SECONDS_PER_MINUTE;
-		const int seconds = totalSeconds % SECONDS_PER_MINUTE;
-		const std::string secondsPadding = seconds < FIRST_TWO_DIGIT_SECOND ? "0" : "";
-
-		return std::to_string(minutes) + ":" + secondsPadding + std::to_string(seconds);
-	}
+	const sf::Color MARKER_COLOR(100, 150, 80);
+	const sf::Color MARKER_TEXT_COLOR(255, 255, 255);
 }
 
 PlayerBarView::PlayerBarView(const sf::Font& font, std::string playerName, sf::Vector2f position, sf::Vector2f size)
@@ -39,11 +28,14 @@ PlayerBarView::PlayerBarView(const sf::Font& font, std::string playerName, sf::V
 {
 }
 
-void PlayerBarView::Draw(sf::RenderTarget& target, int remainingSeconds, bool isActive) const
+void PlayerBarView::Draw(sf::RenderTarget& target, bool isActive) const
 {
 	DrawRectangle(target, m_position, m_size, BAR_COLOR);
 	DrawPlayerName(target);
-	DrawClock(target, remainingSeconds, isActive);
+	if (isActive)
+	{
+		DrawTurnMarker(target);
+	}
 }
 
 void PlayerBarView::DrawPlayerName(sf::RenderTarget& target) const
@@ -58,15 +50,12 @@ void PlayerBarView::DrawPlayerName(sf::RenderTarget& target) const
 	target.draw(text);
 }
 
-void PlayerBarView::DrawClock(sf::RenderTarget& target, int remainingSeconds, bool isActive) const
+void PlayerBarView::DrawTurnMarker(sf::RenderTarget& target) const
 {
-	const sf::Vector2f clockSize(CLOCK_WIDTH, m_size.y - 2.f * CLOCK_VERTICAL_MARGIN);
-	const sf::Vector2f clockPosition =
-		m_position + sf::Vector2f(m_size.x - HORIZONTAL_PADDING - CLOCK_WIDTH, CLOCK_VERTICAL_MARGIN);
+	const sf::Vector2f markerSize(MARKER_WIDTH, m_size.y - 2.f * MARKER_VERTICAL_MARGIN);
+	const sf::Vector2f markerPosition =
+		m_position + sf::Vector2f(m_size.x - HORIZONTAL_PADDING - MARKER_WIDTH, MARKER_VERTICAL_MARGIN);
 
-	DrawRectangle(target, clockPosition, clockSize, isActive ? ACTIVE_CLOCK_COLOR : INACTIVE_CLOCK_COLOR);
-	DrawShadowedText(
-		target, m_font, FormatClockTime(remainingSeconds), CLOCK_FONT_SIZE,
-		clockPosition + clockSize / 2.f,
-		isActive ? ACTIVE_CLOCK_TEXT_COLOR : INACTIVE_CLOCK_TEXT_COLOR);
+	DrawRectangle(target, markerPosition, markerSize, MARKER_COLOR);
+	DrawShadowedText(target, m_font, TURN_MARKER_TEXT, MARKER_FONT_SIZE, markerPosition + markerSize / 2.f, MARKER_TEXT_COLOR);
 }

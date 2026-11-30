@@ -1,13 +1,12 @@
 #pragma once
-#pragma once
 
 #include "IGameListener.h"
 
 #include <optional>
 #include <utility>
 
-// Observer used by the UI. It only remembers what the UI cannot ask the game for later.
-// If you already have your own listener, merge the last-move logic into it.
+// The UI's observer of the game (Observer pattern: Game is the subject).
+// It only remembers what the UI cannot ask IGame for later: the last move, to highlight it.
 class UIGameListener : public IGameListener
 {
 public:
