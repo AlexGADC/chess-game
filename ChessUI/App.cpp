@@ -69,6 +69,7 @@ App::App(IGamePtr game)
 	, m_symbolFont(LoadFontOrThrow(SYMBOL_FONT_PATH))
 	, m_menuFont(LoadFontOrThrow(MENU_FONT_PATH))
 	, m_boardView(m_symbolFont, { 0.f, BOARD_TOP })
+	, m_promotionPicker(m_symbolFont, m_menuFont, sf::FloatRect({ 0.f, BOARD_TOP }, { BOARD_PIXELS, BOARD_PIXELS }))
 	, m_blackBar(m_menuFont, "Black", { 0.f, 0.f }, PLAYER_BAR_SIZE)
 	, m_whiteBar(m_menuFont, "White", { 0.f, WHITE_BAR_TOP }, PLAYER_BAR_SIZE)
 	, m_exitButton(m_menuFont, "Exit Game", EXIT_BUTTON_POSITION, EXIT_BUTTON_SIZE)
@@ -267,9 +268,17 @@ void App::HandleBoardClick(sf::Vector2i point)
 {
 	m_errorMessage.clear();
 
-	const EGameState state = m_game->GetState();
-	if (m_game->IsGameOver() || state == EGameState::WaitingForPromotion)
+	if (m_game->IsGameOver())
 	{
+		return;
+	}
+
+	if (m_game->GetState() == EGameState::WaitingForPromotion)
+	{
+		if (const std::optional<EPieceType> type = m_promotionPicker.GetClickedType(point))
+		{
+			TryPromote(*type);
+		}
 		return;
 	}
 
@@ -392,6 +401,12 @@ void App::RenderGame(sf::Vector2i mousePoint)
 	m_boardView.SetLastMove(m_listener->GetLastMove());
 	m_boardView.Draw(m_window, *m_game);
 
+	if (m_game->GetState() == EGameState::WaitingForPromotion)
+	{
+		m_promotionPicker.UpdateHover(mousePoint);
+		m_promotionPicker.Draw(m_window, m_game->GetCurrentPlayer());
+	}
+
 	DrawStatusBar();
 	m_exitButton.UpdateHover(mousePoint);
 	m_exitButton.Draw(m_window);
@@ -423,7 +438,7 @@ std::string App::BuildStatusText() const
 	{
 	case EGameState::Playing:             return player + " to move";
 	case EGameState::Check:               return player + " is in check";
-	case EGameState::WaitingForPromotion: return "Promote pawn: Q, R, B or N";
+	case EGameState::WaitingForPromotion: return "Click a piece (or press Q, R, B, N)";
 	case EGameState::Checkmate:           return "Checkmate - " + winner + " wins. F5 restarts";
 	case EGameState::Stalemate:           return "Stalemate. Press F5 to restart";
 	case EGameState::Draw:                return "Draw. Press F5 to restart";

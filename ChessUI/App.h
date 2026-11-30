@@ -5,6 +5,7 @@
 #include "IGame.h"
 #include "MenuScreen.h"
 #include "PlayerBarView.h"
+#include "PromotionPickerView.h"
 #include "TiledBackground.h"
 #include "UIGameListener.h"
 
@@ -72,6 +73,7 @@ private:
 	sf::Font m_menuFont;
 	TiledBackground m_background;
 	BoardView m_boardView;
+	PromotionPickerView m_promotionPicker;
 	PlayerBarView m_blackBar;
 	PlayerBarView m_whiteBar;
 	Button m_exitButton;
