@@ -16,6 +16,33 @@ Joc de sah in C++, impartit in 3 proiecte:
 
 API-ul se schimba doar cu acordul intregii echipe.
 
+## Structura
+
+| Folder | Ce e acolo |
+|---|---|
+| `ChessLogic/API/` | `IGame` (cu `IGame::Produce()`), `IGameListener`, `IPieceInfo`, enum-urile, `Position`, exceptiile |
+| `ChessLogic/` | `Game` (ture, stari, Observer), `Board` (tabla si mutarile legale), `Piece` si cele 6 piese |
+| `ChessUI/` | `App` (ferestre si meniuri), `BoardView`, `PromotionPickerView`, `PlayerBarView`, `UIGameListener` |
+| `ChessTests/` | `GameTest`, `GameListenerTest` (cu `MockGameListener`), `BoardTest`, `PieceTest` |
+| `docs/UML.md` | Diagrama Use Case si diagrama de clase (API-ul evidentiat) |
+
+## Ce stie jocul
+
+- Toate mutarile, inclusiv rocada, en passant si promovarea (click pe piesa sau Q/R/B/N).
+- O mutare care si-ar lasa propriul rege in sah nu e permisa.
+- Final de partida: mat, pat si remiza prin material insuficient, repetitia aceleiasi pozitii de 3 ori
+  si regula celor 50 de mutari.
+- Taste: F5 partida noua, F11 fullscreen, Esc meniul principal.
+
+## Design
+
+- **Observer**: `Game` e subiectul, `IGameListener` observatorul. Toate notificarile trec prin
+  `Game::NotifyListeners()`; listenerii sunt tinuti ca `weak_ptr`.
+- **Factory**: `IGame::Produce()` si `Piece::Produce(type, color)`.
+- Interfata grafica nu contine reguli de sah: intreaba `IGame` ce mutari sunt posibile si ii trimite
+  click-urile jucatorului.
+- Erorile se semnaleaza cu exceptiile din `ChessExceptions.h`.
+
 ## Conventie coordonate
 
 `row 0` = linia 1 (randul de baza al albului), `col 0` = coloana a.
@@ -25,8 +52,12 @@ API-ul se schimba doar cu acordul intregii echipe.
 - Nu se lucreaza direct pe `main`: fiecare pe branch-ul lui, apoi pull request.
 - Fiecare PR e verificat de colegul din aceeasi pereche.
 
-## ChessUI este setat ca start up project!
+## Build
 
-- Am modificat din librari statice la dinamice (pentru usurinta) tot ce trebuie facut este de verificat ca
-  la Proprieties > vcpkg > primele 6 optiuni de la general sa fie Yes (celelalte doua goale/nemodificate)
-  
+- Se deschide `ChessGame.sln` in Visual Studio 2022 sau 2026 (x64). Nu trebuie instalat nimic separat.
+- Dependintele vin din vcpkg-ul inclus in Visual Studio, dupa `vcpkg.json`:
+  - `ChessTests` foloseste feature-ul `tests` (GTest + GMock, legat static, ca Test Explorer sa gaseasca testele);
+  - `ChessUI` foloseste feature-ul `ui` (SFML, ca DLL-uri copiate langa `ChessUI.exe`).
+- Primul build descarca si compileaza dependintele (cateva minute pentru SFML), in `vcpkg_installed/`.
+- Pentru a porni jocul: click dreapta pe `ChessUI` > Set as Startup Project, apoi F5.
+

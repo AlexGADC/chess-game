@@ -5,6 +5,7 @@
 #include "IGame.h"
 #include "MenuScreen.h"
 #include "PlayerBarView.h"
+#include "PromotionPickerView.h"
 #include "TiledBackground.h"
 #include "UIGameListener.h"
 
@@ -14,7 +15,9 @@
 #include <optional>
 #include <string>
 
-class App // : public IGameListener
+// The window of the game: menus, board, player bars and status bar. It only shows the game and
+// passes the player's clicks to IGame; all chess rules live in ChessLogic.
+class App
 {
 public:
 	explicit App(IGamePtr game);
@@ -25,7 +28,6 @@ private:
 	enum class EScreen
 	{
 		MainMenu,
-		TimeControl,
 		Settings,
 		Playing
 	};
@@ -47,7 +49,7 @@ private:
 	MenuScreen* GetActiveMenu();
 	void ApplyMenuAction(EMenuAction action);
 
-	void StartGame(int minutes);
+	void StartGame();
 	void RestartGame();
 	void ExitToMainMenu();
 
@@ -71,16 +73,15 @@ private:
 	sf::Font m_menuFont;
 	TiledBackground m_background;
 	BoardView m_boardView;
+	PromotionPickerView m_promotionPicker;
 	PlayerBarView m_blackBar;
 	PlayerBarView m_whiteBar;
 	Button m_exitButton;
 	MenuScreen m_mainMenu;
-	MenuScreen m_timeControlMenu;
 	MenuScreen m_settingsMenu;
 
 	EScreen m_screen = EScreen::MainMenu;
 	bool m_isFullscreen = false;
-	int m_timeControlSeconds = 0;
 	std::optional<Position> m_selected;
 	PositionList m_possibleMoves;
 	std::string m_errorMessage;

@@ -1,5 +1,5 @@
 #include "App.h"
-#include "FakeGame.h"
+#include "IGame.h"
 
 #include <exception>
 #include <iostream>
@@ -8,12 +8,8 @@ int main()
 {
 	try
 	{
-		// TODO: when ChessLogic is ready, replace the line below with:
-		//   IGamePtr game = IGame::Produce();
-		// (and add a project reference from ChessUI to ChessLogic).
-		IGamePtr game = std::make_shared<FakeGame>(); // IGame::Produce()
-
-		App app(game);
+		// The UI knows the game only through the IGame interface from ChessLogic/API.
+		App app(IGame::Produce());
 		app.Run();
 	}
 	catch (const std::exception& exception)

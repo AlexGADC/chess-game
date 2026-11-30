@@ -29,7 +29,6 @@ public:
 private:
 	// row 0 is the white base rank, so it is drawn at the bottom of the screen.
 	sf::Vector2f PositionToPixel(Position position) const;
-	static const char32_t* GetGlyph(EPieceType type);
 
 	void DrawSquare(sf::RenderTarget& target, Position position, sf::Color color) const;
 	void DrawPiece(sf::RenderTarget& target, Position position, const IPieceInfo& piece) const;

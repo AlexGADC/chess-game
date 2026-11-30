@@ -33,7 +33,9 @@
   <PropertyGroup Label="Vcpkg">
     <VcpkgEnableManifest>true</VcpkgEnableManifest>
     <VcpkgManifestRoot>$(SolutionDir)</VcpkgManifestRoot>
-    <VcpkgInstalledDir>$(SolutionDir)vcpkg_installed\</VcpkgInstalledDir>
+    <VcpkgInstalledDir>$(SolutionDir)vcpkg_installed\tests\</VcpkgInstalledDir>
+    <!-- Doar feature-ul "tests" din vcpkg.json (GTest); SFML nu e nevoie aici. -->
+    <VcpkgAdditionalInstallOptions>--x-feature=tests</VcpkgAdditionalInstallOptions>
     <!-- GTest legat static: Test Explorer recunoaste exe-ul ca test doar daca GTest e in el, nu intr-un DLL. -->
     <VcpkgTriplet>x64-windows-static-md</VcpkgTriplet>
     <BundledVcpkgDir>$(VsInstallRoot)\VC\vcpkg\scripts\buildsystems\msbuild\</BundledVcpkgDir>

@@ -1,5 +1,7 @@
 #include "BoardView.h"
 
+#include "PieceDrawing.h"
+
 namespace
 {
 	constexpr int BOARD_SIZE = 8;
@@ -12,8 +14,6 @@ namespace
 	const sf::Color SELECTED_COLOR(130, 151, 105);
 	const sf::Color CHECK_COLOR(220, 70, 70);
 	const sf::Color MOVE_HINT_COLOR(20, 85, 30, 130);
-	const sf::Color WHITE_PIECE_COLOR(255, 255, 255);
-	const sf::Color BLACK_PIECE_COLOR(30, 30, 30);
 }
 
 BoardView::BoardView(const sf::Font& font, sf::Vector2f origin)
@@ -105,21 +105,6 @@ sf::Vector2f BoardView::PositionToPixel(Position position) const
 	return m_origin + sf::Vector2f(position.col * SQUARE_SIZE, (BOARD_SIZE - 1 - position.row) * SQUARE_SIZE);
 }
 
-const char32_t* BoardView::GetGlyph(EPieceType type)
-{
-	// The filled glyphs are used for both colors; the color comes from the text fill.
-	switch (type)
-	{
-	case EPieceType::King:   return U"\u265A";
-	case EPieceType::Queen:  return U"\u265B";
-	case EPieceType::Rook:   return U"\u265C";
-	case EPieceType::Bishop: return U"\u265D";
-	case EPieceType::Knight: return U"\u265E";
-	case EPieceType::Pawn:   return U"\u265F";
-	}
-	return U"?";
-}
-
 void BoardView::DrawSquare(sf::RenderTarget& target, Position position, sf::Color color) const
 {
 	sf::RectangleShape square({ SQUARE_SIZE, SQUARE_SIZE });
@@ -130,17 +115,8 @@ void BoardView::DrawSquare(sf::RenderTarget& target, Position position, sf::Colo
 
 void BoardView::DrawPiece(sf::RenderTarget& target, Position position, const IPieceInfo& piece) const
 {
-	const bool isWhite = piece.GetColor() == EColor::White;
-
-	sf::Text text(m_font, sf::String(GetGlyph(piece.GetType())), PIECE_FONT_SIZE);
-	text.setFillColor(isWhite ? WHITE_PIECE_COLOR : BLACK_PIECE_COLOR);
-	text.setOutlineColor(isWhite ? BLACK_PIECE_COLOR : WHITE_PIECE_COLOR);
-	text.setOutlineThickness(2.f);
-
-	const sf::FloatRect bounds = text.getLocalBounds();
-	text.setOrigin(bounds.position + bounds.size / 2.f);
-	text.setPosition(PositionToPixel(position) + sf::Vector2f(SQUARE_SIZE / 2.f, SQUARE_SIZE / 2.f));
-	target.draw(text);
+	const sf::Vector2f squareCenter = PositionToPixel(position) + sf::Vector2f(SQUARE_SIZE / 2.f, SQUARE_SIZE / 2.f);
+	DrawPieceGlyph(target, m_font, piece.GetType(), piece.GetColor(), squareCenter, PIECE_FONT_SIZE);
 }
 
 void BoardView::DrawMoveHint(sf::RenderTarget& target, Position position) const
