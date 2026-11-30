@@ -97,4 +97,5 @@ private:
 	std::optional<Position> m_selected;
 	PositionList m_possibleMoves;
 	std::string m_errorMessage;
+	sf::Clock m_frameClock;
 };

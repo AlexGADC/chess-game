@@ -108,9 +108,12 @@ App::App(IGamePtr game)
 
 void App::Run()
 {
+	m_frameClock.restart();
 	while (m_window.isOpen())
 	{
+		const float deltaSeconds = m_frameClock.restart().asSeconds();
 		HandleEvents();
+		m_boardView.Update(deltaSeconds);
 		Render();
 	}
 }
@@ -329,12 +332,14 @@ void App::RestartGame()
 {
 	m_game->Restart();
 	m_errorMessage.clear();
+	m_boardView.ClearAnimations();
 	ClearSelection();
 }
 
 void App::ExitToMainMenu()
 {
 	m_errorMessage.clear();
+	m_boardView.ClearAnimations();
 	ClearSelection();
 	m_screen = EScreen::MainMenu;
 }
@@ -430,6 +435,8 @@ void App::ClearSelection()
 
 void App::TryMove(Position from, Position to)
 {
+	const IPieceInfoPtr movingPiece = m_game->GetPieceInfo(from);
+
 	try
 	{
 		m_game->MakeMove(from, to);
@@ -437,6 +444,27 @@ void App::TryMove(Position from, Position to)
 	catch (const ChessException& exception)
 	{
 		m_errorMessage = exception.what();
+		return;
+	}
+
+	m_boardView.ClearAnimations();
+	if (!movingPiece)
+	{
+		return;
+	}
+
+	m_boardView.StartMoveAnimation(movingPiece->GetType(), movingPiece->GetColor(), from, to);
+
+	// Animate the rook too when castling moves two pieces at once.
+	if (movingPiece->GetType() == EPieceType::King && std::abs(to.col - from.col) == 2)
+	{
+		const int rookFromCol = to.col > from.col ? 7 : 0;
+		const int rookToCol = to.col > from.col ? 5 : 3;
+		const Position rookTo{ to.row, rookToCol };
+		if (const IPieceInfoPtr rook = m_game->GetPieceInfo(rookTo); rook && rook->GetType() == EPieceType::Rook)
+		{
+			m_boardView.StartMoveAnimation(rook->GetType(), rook->GetColor(), Position{ from.row, rookFromCol }, rookTo);
+		}
 	}
 }
 
@@ -445,6 +473,7 @@ void App::TryPromote(EPieceType type)
 	try
 	{
 		m_game->PromotePawn(type);
+		m_boardView.ClearAnimations();
 	}
 	catch (const ChessException& exception)
 	{
