@@ -15,7 +15,7 @@
     <ClCompile Include="BoardView.cpp" />
     <ClCompile Include="Button.cpp" />
     <ClCompile Include="MenuScreen.cpp" />
-    <ClCompile Include="PieceDrawing.cpp" />
+    <ClCompile Include="PieceRenderer.cpp" />
     <ClCompile Include="PlayerBarView.cpp" />
     <ClCompile Include="PromotionPickerView.cpp" />
     <ClCompile Include="TiledBackground.cpp" />
@@ -28,7 +28,7 @@
     <ClInclude Include="Button.h" />
     <ClInclude Include="FontLoader.h" />
     <ClInclude Include="MenuScreen.h" />
-    <ClInclude Include="PieceDrawing.h" />
+    <ClInclude Include="PieceRenderer.h" />
     <ClInclude Include="PlayerBarView.h" />
     <ClInclude Include="PromotionPickerView.h" />
     <ClInclude Include="TiledBackground.h" />
@@ -41,6 +41,18 @@
       <Project>{A67C30E3-322E-4A8D-A01E-845897E0CBFF}</Project>
     </ProjectReference>
   </ItemGroup>
+  <!-- The piece images are copied next to ChessUI.exe, into assets\pieces. -->
+  <ItemGroup>
+    <CopyFileToFolders Include="assets\pieces\*.png">
+      <DestinationFolders>$(OutDir)assets\pieces</DestinationFolders>
+      <FileType>Document</FileType>
+    </CopyFileToFolders>
+  </ItemGroup>
+  <!-- F5 in Visual Studio runs the game from the exe folder, where the images are. -->
+  <PropertyGroup>
+    <LocalDebuggerWorkingDirectory>$(OutDir)</LocalDebuggerWorkingDirectory>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>

@@ -42,6 +42,8 @@ namespace
 	// Both fonts ship with Windows. Segoe UI Symbol has the chess glyphs.
 	const char* SYMBOL_FONT_PATH = "C:/Windows/Fonts/seguisym.ttf";
 	const char* MENU_FONT_PATH = "C:/Windows/Fonts/consolab.ttf";
+	// Copied next to ChessUI.exe by the build; pieces without an image are drawn as font glyphs.
+	const char* PIECE_TEXTURE_FOLDER = "assets/pieces";
 
 	const char* GetColorName(EColor color)
 	{
@@ -68,8 +70,9 @@ App::App(IGamePtr game)
 	, m_listener(std::make_shared<UIGameListener>())
 	, m_symbolFont(LoadFontOrThrow(SYMBOL_FONT_PATH))
 	, m_menuFont(LoadFontOrThrow(MENU_FONT_PATH))
-	, m_boardView(m_symbolFont, { 0.f, BOARD_TOP })
-	, m_promotionPicker(m_symbolFont, m_menuFont, sf::FloatRect({ 0.f, BOARD_TOP }, { BOARD_PIXELS, BOARD_PIXELS }))
+	, m_pieceRenderer(m_symbolFont, PIECE_TEXTURE_FOLDER)
+	, m_boardView(m_pieceRenderer, { 0.f, BOARD_TOP })
+	, m_promotionPicker(m_pieceRenderer, m_menuFont, sf::FloatRect({ 0.f, BOARD_TOP }, { BOARD_PIXELS, BOARD_PIXELS }))
 	, m_blackBar(m_menuFont, "Black", { 0.f, 0.f }, PLAYER_BAR_SIZE)
 	, m_whiteBar(m_menuFont, "White", { 0.f, WHITE_BAR_TOP }, PLAYER_BAR_SIZE)
 	, m_exitButton(m_menuFont, "Exit Game", EXIT_BUTTON_POSITION, EXIT_BUTTON_SIZE)

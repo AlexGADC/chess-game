@@ -2,6 +2,7 @@
 #pragma once
 
 #include "IGame.h"
+#include "PieceRenderer.h"
 
 #include <SFML/Graphics.hpp>
 
@@ -16,7 +17,7 @@ public:
 	static constexpr float SQUARE_SIZE = 100.f;
 
 	// `origin` is the top-left corner of the board on the screen.
-	BoardView(const sf::Font& font, sf::Vector2f origin);
+	BoardView(const PieceRenderer& pieceRenderer, sf::Vector2f origin);
 
 	void SetSelection(std::optional<Position> selected, PositionList possibleMoves);
 	void SetLastMove(std::optional<std::pair<Position, Position>> lastMove);
@@ -35,7 +36,7 @@ private:
 	void DrawMoveHint(sf::RenderTarget& target, Position position) const;
 	std::optional<Position> FindKing(const IGame& game, EColor color) const;
 
-	const sf::Font& m_font;
+	const PieceRenderer& m_pieceRenderer;
 	sf::Vector2f m_origin;
 	std::optional<Position> m_selected;
 	PositionList m_possibleMoves;

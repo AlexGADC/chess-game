@@ -4,6 +4,7 @@
 #include "Button.h"
 #include "IGame.h"
 #include "MenuScreen.h"
+#include "PieceRenderer.h"
 #include "PlayerBarView.h"
 #include "PromotionPickerView.h"
 #include "TiledBackground.h"
@@ -71,6 +72,7 @@ private:
 	sf::RenderWindow m_window;
 	sf::Font m_symbolFont; // chess piece glyphs and in-game text
 	sf::Font m_menuFont;
+	PieceRenderer m_pieceRenderer; // used by the board and the promotion picker
 	TiledBackground m_background;
 	BoardView m_boardView;
 	PromotionPickerView m_promotionPicker;

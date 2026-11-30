@@ -7,7 +7,7 @@
     <ClCompile Include="MenuScreen.cpp" />
     <ClCompile Include="Button.cpp" />
     <ClCompile Include="UIDrawing.cpp" />
-    <ClCompile Include="PieceDrawing.cpp" />
+    <ClCompile Include="PieceRenderer.cpp" />
     <ClCompile Include="PlayerBarView.cpp" />
     <ClCompile Include="PromotionPickerView.cpp" />
     <ClCompile Include="TiledBackground.cpp" />
@@ -20,9 +20,19 @@
     <ClInclude Include="Button.h" />
     <ClInclude Include="UIDrawing.h" />
     <ClInclude Include="FontLoader.h" />
-    <ClInclude Include="PieceDrawing.h" />
+    <ClInclude Include="PieceRenderer.h" />
     <ClInclude Include="PlayerBarView.h" />
     <ClInclude Include="PromotionPickerView.h" />
     <ClInclude Include="TiledBackground.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Assets">
+      <UniqueIdentifier>{3C1A9E52-7B4D-4F0E-9A61-5D2B8C7E4F10}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <CopyFileToFolders Include="assets\pieces\*.png">
+      <Filter>Assets</Filter>
+    </CopyFileToFolders>
   </ItemGroup>
 </Project>

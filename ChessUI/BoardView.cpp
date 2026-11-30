@@ -1,11 +1,9 @@
 #include "BoardView.h"
 
-#include "PieceDrawing.h"
 
 namespace
 {
 	constexpr int BOARD_SIZE = 8;
-	constexpr unsigned int PIECE_FONT_SIZE = 80;
 	constexpr float MOVE_HINT_RADIUS = 14.f;
 
 	const sf::Color LIGHT_SQUARE_COLOR(240, 217, 181);
@@ -16,8 +14,8 @@ namespace
 	const sf::Color MOVE_HINT_COLOR(20, 85, 30, 130);
 }
 
-BoardView::BoardView(const sf::Font& font, sf::Vector2f origin)
-	: m_font(font)
+BoardView::BoardView(const PieceRenderer& pieceRenderer, sf::Vector2f origin)
+	: m_pieceRenderer(pieceRenderer)
 	, m_origin(origin)
 {
 }
@@ -116,7 +114,7 @@ void BoardView::DrawSquare(sf::RenderTarget& target, Position position, sf::Colo
 void BoardView::DrawPiece(sf::RenderTarget& target, Position position, const IPieceInfo& piece) const
 {
 	const sf::Vector2f squareCenter = PositionToPixel(position) + sf::Vector2f(SQUARE_SIZE / 2.f, SQUARE_SIZE / 2.f);
-	DrawPieceGlyph(target, m_font, piece.GetType(), piece.GetColor(), squareCenter, PIECE_FONT_SIZE);
+	m_pieceRenderer.Draw(target, piece.GetType(), piece.GetColor(), squareCenter, SQUARE_SIZE);
 }
 
 void BoardView::DrawMoveHint(sf::RenderTarget& target, Position position) const
