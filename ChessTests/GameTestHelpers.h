@@ -6,6 +6,11 @@
 #include <initializer_list>
 #include <memory>
 
+inline void ExpectPiece(const IGame& game, const char* square, EPieceType type, EColor color)
+{
+	ExpectPieceInfo(game.GetPieceInfo(At(square)), square, type, color);
+}
+
 // A game that starts from a prepared position instead of the starting one.
 inline IGamePtr MakeGame(Board board, EColor firstPlayer, int halfMoveClock = 0)
 {

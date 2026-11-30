@@ -10,14 +10,6 @@ using testing::UnorderedElementsAreArray;
 
 namespace
 {
-	void ExpectPiece(const IGame& game, const char* square, EPieceType type, EColor color)
-	{
-		const IPieceInfoPtr piece = game.GetPieceInfo(At(square));
-		ASSERT_NE(piece, nullptr) << "no piece on " << square;
-		EXPECT_EQ(piece->GetType(), type) << square;
-		EXPECT_EQ(piece->GetColor(), color) << square;
-	}
-
 	// Kings, a rook and a pawn: enough material, so only the fifty-move rule or a repetition can
 	// end the game. The rook is not on a corner square, so nobody can castle.
 	Board MakeKingsAndRookBoard()
