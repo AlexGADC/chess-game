@@ -5,6 +5,7 @@
     <ClCompile Include="App.cpp" />
     <ClCompile Include="BoardView.cpp" />
     <ClCompile Include="MenuScreen.cpp" />
+    <ClCompile Include="MoveHistoryView.cpp" />
     <ClCompile Include="Button.cpp" />
     <ClCompile Include="GameOverOverlay.cpp" />
     <ClCompile Include="UIDrawing.cpp" />
@@ -20,6 +21,7 @@
     <ClInclude Include="BoardView.h" />
     <ClInclude Include="UIGameListener.h" />
     <ClInclude Include="MenuScreen.h" />
+    <ClInclude Include="MoveHistoryView.h" />
     <ClInclude Include="Button.h" />
     <ClInclude Include="UIDrawing.h" />
     <ClInclude Include="FontLoader.h" />

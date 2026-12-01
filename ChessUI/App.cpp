@@ -13,21 +13,27 @@ namespace
 	constexpr float BOARD_PIXELS = 800.f;
 	constexpr float PLAYER_BAR_HEIGHT = 50.f;
 	constexpr float STATUS_BAR_HEIGHT = 60.f;
+	constexpr float HISTORY_PANEL_GAP = 16.f;
+	constexpr float HISTORY_PANEL_WIDTH = 280.f;
+	constexpr float TOTAL_WIDTH = BOARD_PIXELS + HISTORY_PANEL_GAP + HISTORY_PANEL_WIDTH;
 
 	constexpr float BOARD_TOP = PLAYER_BAR_HEIGHT;
 	constexpr float WHITE_BAR_TOP = BOARD_TOP + BOARD_PIXELS;
 	constexpr float STATUS_BAR_TOP = WHITE_BAR_TOP + PLAYER_BAR_HEIGHT;
 
-	const sf::Vector2f LOGICAL_SIZE(BOARD_PIXELS, STATUS_BAR_TOP + STATUS_BAR_HEIGHT);
+	const sf::Vector2f LOGICAL_SIZE(TOTAL_WIDTH, STATUS_BAR_TOP + STATUS_BAR_HEIGHT);
 	const sf::Vector2f PLAYER_BAR_SIZE(BOARD_PIXELS, PLAYER_BAR_HEIGHT);
-	const sf::Vector2f STATUS_BAR_SIZE(BOARD_PIXELS, STATUS_BAR_HEIGHT);
+	const sf::Vector2f STATUS_BAR_SIZE(TOTAL_WIDTH, STATUS_BAR_HEIGHT);
+	const sf::FloatRect HISTORY_PANEL_AREA(
+		{ BOARD_PIXELS + HISTORY_PANEL_GAP, 0.f },
+		{ HISTORY_PANEL_WIDTH, WHITE_BAR_TOP + PLAYER_BAR_HEIGHT });
 
 	constexpr float STATUS_TEXT_LEFT = 20.f;
 	constexpr float STATUS_TEXT_TOP_MARGIN = 12.f;
 	constexpr float STATUS_BUTTON_MARGIN = 8.f;
 	const sf::Vector2f EXIT_BUTTON_SIZE(150.f, STATUS_BAR_HEIGHT - 2.f * STATUS_BUTTON_MARGIN);
 	const sf::Vector2f EXIT_BUTTON_POSITION(
-		BOARD_PIXELS - EXIT_BUTTON_SIZE.x - STATUS_BUTTON_MARGIN,
+		TOTAL_WIDTH - EXIT_BUTTON_SIZE.x - STATUS_BUTTON_MARGIN,
 		STATUS_BAR_TOP + STATUS_BUTTON_MARGIN);
 	const sf::Vector2f THEME_BUTTON_SIZE(140.f, STATUS_BAR_HEIGHT - 2.f * STATUS_BUTTON_MARGIN);
 	const sf::Vector2f THEME_BUTTON_POSITION(
@@ -79,6 +85,7 @@ App::App(IGamePtr game)
 	, m_gameOverOverlay(m_menuFont, sf::FloatRect({ 0.f, BOARD_TOP }, { BOARD_PIXELS, BOARD_PIXELS }))
 	, m_blackBar(m_menuFont, "Black", { 0.f, 0.f }, PLAYER_BAR_SIZE)
 	, m_whiteBar(m_menuFont, "White", { 0.f, WHITE_BAR_TOP }, PLAYER_BAR_SIZE)
+	, m_moveHistory(m_menuFont, HISTORY_PANEL_AREA)
 	, m_themeButton(m_menuFont, "Themes", THEME_BUTTON_POSITION, THEME_BUTTON_SIZE)
 	, m_exitButton(m_menuFont, "Exit", EXIT_BUTTON_POSITION, EXIT_BUTTON_SIZE)
 	, m_mainMenu(
@@ -179,6 +186,7 @@ void App::ApplyTheme(ETheme theme)
 	m_background.SetPalette(palette.backgroundBase, palette.backgroundNoiseRange);
 	m_blackBar.SetColors(palette.playerBar, palette.turnMarker);
 	m_whiteBar.SetColors(palette.playerBar, palette.turnMarker);
+	m_moveHistory.SetTheme(palette);
 	m_themeButton.SetColors(palette.buttonFill, palette.buttonHoverFill, palette.buttonText, palette.buttonHoverText);
 	m_exitButton.SetColors(palette.buttonFill, palette.buttonHoverFill, palette.buttonText, palette.buttonHoverText);
 	m_mainMenu.SetTheme(palette);
@@ -216,6 +224,13 @@ void App::HandleEvents()
 			if (click->button == sf::Mouse::Button::Left)
 			{
 				HandleLeftClick(ToLogicalPoint(click->position));
+			}
+		}
+		else if (const auto* wheel = event->getIf<sf::Event::MouseWheelScrolled>())
+		{
+			if (m_screen == EScreen::Playing && m_moveHistory.Contains(ToLogicalPoint(wheel->position)))
+			{
+				m_moveHistory.Scroll(wheel->delta, m_listener->GetMoveHistory().size());
 			}
 		}
 		else if (const auto* key = event->getIf<sf::Event::KeyPressed>())
@@ -335,6 +350,7 @@ void App::RestartGame()
 	m_game->Restart();
 	m_errorMessage.clear();
 	m_boardView.ClearAnimations();
+	m_moveHistory.ResetScroll();
 	ClearSelection();
 }
 
@@ -461,6 +477,7 @@ void App::TryMove(Position from, Position to)
 	}
 
 	m_boardView.ClearAnimations();
+	m_moveHistory.ResetScroll();
 	if (!movingPiece)
 	{
 		return;
@@ -528,6 +545,7 @@ void App::RenderGame(sf::Vector2i mousePoint)
 
 	m_boardView.SetLastMove(m_listener->GetLastMove());
 	m_boardView.Draw(m_window, *m_game);
+	m_moveHistory.Draw(m_window, m_listener->GetMoveHistory());
 
 	if (m_game->GetState() == EGameState::WaitingForPromotion)
 	{

@@ -5,6 +5,7 @@
 #include "GameOverOverlay.h"
 #include "IGame.h"
 #include "MenuScreen.h"
+#include "MoveHistoryView.h"
 #include "PieceRenderer.h"
 #include "PlayerBarView.h"
 #include "PromotionPickerView.h"
@@ -86,6 +87,7 @@ private:
 	GameOverOverlay m_gameOverOverlay;
 	PlayerBarView m_blackBar;
 	PlayerBarView m_whiteBar;
+	MoveHistoryView m_moveHistory;
 	Button m_themeButton;
 	Button m_exitButton;
 	MenuScreen m_mainMenu;
