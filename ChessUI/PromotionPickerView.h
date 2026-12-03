@@ -18,6 +18,7 @@ public:
 	PromotionPickerView(const PieceRenderer& pieceRenderer, const sf::Font& textFont, sf::FloatRect boardArea);
 
 	void UpdateHover(sf::Vector2i mousePosition);
+	void SetColors(sf::Color panelColor, sf::Color choiceColor, sf::Color hoveredChoiceColor);
 
 	// Returns nullopt when the click did not hit any of the pieces.
 	std::optional<EPieceType> GetClickedType(sf::Vector2i pixel) const;
@@ -36,5 +37,8 @@ private:
 	const sf::Font& m_textFont;
 	sf::FloatRect m_boardArea;
 	sf::FloatRect m_panelArea;
+	sf::Color m_panelColor{ 40, 40, 40 };
+	sf::Color m_choiceColor{ 181, 136, 99 };
+	sf::Color m_hoveredChoiceColor{ 205, 210, 106 };
 	std::optional<std::size_t> m_hoveredChoice;
 };

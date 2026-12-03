@@ -13,6 +13,7 @@ public:
 
 	// `isActive` is true for the player who is to move.
 	void Draw(sf::RenderTarget& target, bool isActive) const;
+	void SetColors(sf::Color barColor, sf::Color turnMarkerColor);
 
 private:
 	void DrawPlayerName(sf::RenderTarget& target) const;
@@ -22,4 +23,6 @@ private:
 	std::string m_playerName;
 	sf::Vector2f m_position;
 	sf::Vector2f m_size;
+	sf::Color m_barColor{ 30, 30, 30 };
+	sf::Color m_turnMarkerColor{ 100, 150, 80 };
 };

@@ -1,21 +1,26 @@
 #include "BoardView.h"
 
+#include <algorithm>
 
 namespace
 {
 	constexpr int BOARD_SIZE = 8;
 	constexpr float MOVE_HINT_RADIUS = 14.f;
+	constexpr float MOVE_ANIMATION_DURATION = 0.18f;
+	constexpr unsigned int COORDINATE_FONT_SIZE = 18;
+	constexpr float COORDINATE_MARGIN = 6.f;
 
-	const sf::Color LIGHT_SQUARE_COLOR(240, 217, 181);
-	const sf::Color DARK_SQUARE_COLOR(181, 136, 99);
-	const sf::Color LAST_MOVE_COLOR(205, 210, 106);
-	const sf::Color SELECTED_COLOR(130, 151, 105);
-	const sf::Color CHECK_COLOR(220, 70, 70);
-	const sf::Color MOVE_HINT_COLOR(20, 85, 30, 130);
+	float EaseOutCubic(float t)
+	{
+		const float clamped = std::clamp(t, 0.f, 1.f);
+		const float inv = 1.f - clamped;
+		return 1.f - inv * inv * inv;
+	}
 }
 
-BoardView::BoardView(const PieceRenderer& pieceRenderer, sf::Vector2f origin)
+BoardView::BoardView(const PieceRenderer& pieceRenderer, const sf::Font& coordinateFont, sf::Vector2f origin)
 	: m_pieceRenderer(pieceRenderer)
+	, m_coordinateFont(coordinateFont)
 	, m_origin(origin)
 {
 }
@@ -31,6 +36,36 @@ void BoardView::SetLastMove(std::optional<std::pair<Position, Position>> lastMov
 	m_lastMove = lastMove;
 }
 
+void BoardView::SetTheme(const Theme& theme)
+{
+	m_theme = theme;
+}
+
+void BoardView::StartMoveAnimation(EPieceType type, EColor color, Position from, Position to)
+{
+	m_animations.push_back(MoveAnimation{ type, color, from, to, 0.f, MOVE_ANIMATION_DURATION });
+}
+
+void BoardView::ClearAnimations()
+{
+	m_animations.clear();
+}
+
+void BoardView::Update(float deltaSeconds)
+{
+	for (MoveAnimation& animation : m_animations)
+	{
+		animation.elapsed += deltaSeconds;
+	}
+
+	m_animations.erase(
+		std::remove_if(
+			m_animations.begin(),
+			m_animations.end(),
+			[](const MoveAnimation& animation) { return animation.elapsed >= animation.duration; }),
+		m_animations.end());
+}
+
 void BoardView::Draw(sf::RenderTarget& target, const IGame& game) const
 {
 	for (int row = 0; row < BOARD_SIZE; ++row)
@@ -38,19 +73,19 @@ void BoardView::Draw(sf::RenderTarget& target, const IGame& game) const
 		for (int col = 0; col < BOARD_SIZE; ++col)
 		{
 			const bool isLightSquare = (row + col) % 2 == 1;
-			DrawSquare(target, Position{ row, col }, isLightSquare ? LIGHT_SQUARE_COLOR : DARK_SQUARE_COLOR);
+			DrawSquare(target, Position{ row, col }, isLightSquare ? m_theme.lightSquare : m_theme.darkSquare);
 		}
 	}
 
 	if (m_lastMove)
 	{
-		DrawSquare(target, m_lastMove->first, LAST_MOVE_COLOR);
-		DrawSquare(target, m_lastMove->second, LAST_MOVE_COLOR);
+		DrawSquare(target, m_lastMove->first, m_theme.lastMove);
+		DrawSquare(target, m_lastMove->second, m_theme.lastMove);
 	}
 
 	if (m_selected)
 	{
-		DrawSquare(target, *m_selected, SELECTED_COLOR);
+		DrawSquare(target, *m_selected, m_theme.selectedSquare);
 	}
 
 	const EGameState state = game.GetState();
@@ -58,20 +93,31 @@ void BoardView::Draw(sf::RenderTarget& target, const IGame& game) const
 	{
 		if (const auto king = FindKing(game, game.GetCurrentPlayer()))
 		{
-			DrawSquare(target, *king, CHECK_COLOR);
+			DrawSquare(target, *king, m_theme.checkSquare);
 		}
 	}
+
+	DrawCoordinates(target);
 
 	for (int row = 0; row < BOARD_SIZE; ++row)
 	{
 		for (int col = 0; col < BOARD_SIZE; ++col)
 		{
 			const Position position{ row, col };
+			if (IsAnimatedDestination(position))
+			{
+				continue;
+			}
 			if (const IPieceInfoPtr piece = game.GetPieceInfo(position))
 			{
 				DrawPiece(target, position, *piece);
 			}
 		}
+	}
+
+	for (const MoveAnimation& animation : m_animations)
+	{
+		DrawAnimatedPiece(target, animation);
 	}
 
 	for (const Position& move : m_possibleMoves)
@@ -103,6 +149,19 @@ sf::Vector2f BoardView::PositionToPixel(Position position) const
 	return m_origin + sf::Vector2f(position.col * SQUARE_SIZE, (BOARD_SIZE - 1 - position.row) * SQUARE_SIZE);
 }
 
+sf::Vector2f BoardView::PositionToCenter(Position position) const
+{
+	return PositionToPixel(position) + sf::Vector2f(SQUARE_SIZE / 2.f, SQUARE_SIZE / 2.f);
+}
+
+bool BoardView::IsAnimatedDestination(Position position) const
+{
+	return std::any_of(
+		m_animations.begin(),
+		m_animations.end(),
+		[position](const MoveAnimation& animation) { return animation.to == position; });
+}
+
 void BoardView::DrawSquare(sf::RenderTarget& target, Position position, sf::Color color) const
 {
 	sf::RectangleShape square({ SQUARE_SIZE, SQUARE_SIZE });
@@ -111,18 +170,57 @@ void BoardView::DrawSquare(sf::RenderTarget& target, Position position, sf::Colo
 	target.draw(square);
 }
 
+void BoardView::DrawCoordinates(sf::RenderTarget& target) const
+{
+	for (int row = 0; row < BOARD_SIZE; ++row)
+	{
+		const Position position{ row, 0 };
+		const bool isLightSquare = (row + 0) % 2 == 1;
+		sf::Text rankText(m_coordinateFont, std::string(1, static_cast<char>('1' + row)), COORDINATE_FONT_SIZE);
+		rankText.setFillColor(isLightSquare ? m_theme.darkSquare : m_theme.lightSquare);
+
+		const sf::FloatRect bounds = rankText.getLocalBounds();
+		rankText.setOrigin(bounds.position);
+		rankText.setPosition(PositionToPixel(position) + sf::Vector2f(COORDINATE_MARGIN, COORDINATE_MARGIN));
+		target.draw(rankText);
+	}
+
+	for (int col = 0; col < BOARD_SIZE; ++col)
+	{
+		const Position position{ 0, col };
+		const bool isLightSquare = (0 + col) % 2 == 1;
+		sf::Text fileText(m_coordinateFont, std::string(1, static_cast<char>('a' + col)), COORDINATE_FONT_SIZE);
+		fileText.setFillColor(isLightSquare ? m_theme.darkSquare : m_theme.lightSquare);
+
+		const sf::FloatRect bounds = fileText.getLocalBounds();
+		fileText.setOrigin(bounds.position + bounds.size);
+		fileText.setPosition(
+			PositionToPixel(position) + sf::Vector2f(SQUARE_SIZE - COORDINATE_MARGIN, SQUARE_SIZE - COORDINATE_MARGIN));
+		target.draw(fileText);
+	}
+}
+
 void BoardView::DrawPiece(sf::RenderTarget& target, Position position, const IPieceInfo& piece) const
 {
-	const sf::Vector2f squareCenter = PositionToPixel(position) + sf::Vector2f(SQUARE_SIZE / 2.f, SQUARE_SIZE / 2.f);
-	m_pieceRenderer.Draw(target, piece.GetType(), piece.GetColor(), squareCenter, SQUARE_SIZE);
+	m_pieceRenderer.Draw(target, piece.GetType(), piece.GetColor(), PositionToCenter(position), SQUARE_SIZE);
+}
+
+void BoardView::DrawAnimatedPiece(sf::RenderTarget& target, const MoveAnimation& animation) const
+{
+	const float progress = EaseOutCubic(animation.elapsed / animation.duration);
+	const sf::Vector2f start = PositionToCenter(animation.from);
+	const sf::Vector2f end = PositionToCenter(animation.to);
+	const sf::Vector2f currentCenter = start + (end - start) * progress;
+
+	m_pieceRenderer.Draw(target, animation.type, animation.color, currentCenter, SQUARE_SIZE);
 }
 
 void BoardView::DrawMoveHint(sf::RenderTarget& target, Position position) const
 {
 	sf::CircleShape hint(MOVE_HINT_RADIUS);
 	hint.setOrigin({ MOVE_HINT_RADIUS, MOVE_HINT_RADIUS });
-	hint.setPosition(PositionToPixel(position) + sf::Vector2f(SQUARE_SIZE / 2.f, SQUARE_SIZE / 2.f));
-	hint.setFillColor(MOVE_HINT_COLOR);
+	hint.setPosition(PositionToCenter(position));
+	hint.setFillColor(m_theme.moveHint);
 	target.draw(hint);
 }
 

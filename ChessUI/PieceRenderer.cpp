@@ -67,6 +67,19 @@ namespace
 PieceRenderer::PieceRenderer(const sf::Font& glyphFont, const std::string& textureFolder)
 	: m_glyphFont(glyphFont)
 {
+	LoadTextures(textureFolder);
+}
+
+void PieceRenderer::LoadTextures(const std::string& textureFolder)
+{
+	m_textures.clear();
+	m_tallestTextureHeight = 0.f;
+
+	if (textureFolder.empty())
+	{
+		return;
+	}
+
 	for (EColor color : ALL_COLORS)
 	{
 		for (EPieceType type : ALL_TYPES)
@@ -94,11 +107,10 @@ void PieceRenderer::Draw(
 	if (texture != m_textures.end())
 	{
 		DrawSprite(target, texture->second, squareCenter, squareSize);
+		return;
 	}
-	else
-	{
-		DrawGlyph(target, type, color, squareCenter, squareSize);
-	}
+
+	DrawGlyph(target, type, color, squareCenter, squareSize);
 }
 
 void PieceRenderer::DrawSprite(

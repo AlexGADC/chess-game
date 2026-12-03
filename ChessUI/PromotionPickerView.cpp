@@ -12,9 +12,6 @@ namespace
 	const char* TITLE_TEXT = "Promote pawn to:";
 
 	const sf::Color BOARD_DIMMING_COLOR(0, 0, 0, 120);
-	const sf::Color PANEL_COLOR(40, 40, 40);
-	const sf::Color CHOICE_COLOR(181, 136, 99);
-	const sf::Color HOVERED_CHOICE_COLOR(205, 210, 106);
 	const sf::Color TITLE_COLOR(255, 255, 255);
 }
 
@@ -37,6 +34,13 @@ void PromotionPickerView::UpdateHover(sf::Vector2i mousePosition)
 	m_hoveredChoice = FindChoice(mousePosition);
 }
 
+void PromotionPickerView::SetColors(sf::Color panelColor, sf::Color choiceColor, sf::Color hoveredChoiceColor)
+{
+	m_panelColor = panelColor;
+	m_choiceColor = choiceColor;
+	m_hoveredChoiceColor = hoveredChoiceColor;
+}
+
 std::optional<EPieceType> PromotionPickerView::GetClickedType(sf::Vector2i pixel) const
 {
 	if (const std::optional<std::size_t> choice = FindChoice(pixel))
@@ -50,7 +54,7 @@ void PromotionPickerView::Draw(sf::RenderTarget& target, EColor color) const
 {
 	// Dims the board, so it is clear that the game waits for this choice.
 	DrawRectangle(target, m_boardArea.position, m_boardArea.size, BOARD_DIMMING_COLOR);
-	DrawRectangle(target, m_panelArea.position, m_panelArea.size, PANEL_COLOR);
+	DrawRectangle(target, m_panelArea.position, m_panelArea.size, m_panelColor);
 
 	const sf::Vector2f titleCenter = m_panelArea.position + sf::Vector2f(m_panelArea.size.x / 2.f, TITLE_HEIGHT / 2.f);
 	DrawShadowedText(target, m_textFont, TITLE_TEXT, TITLE_FONT_SIZE, titleCenter, TITLE_COLOR);
@@ -58,7 +62,7 @@ void PromotionPickerView::Draw(sf::RenderTarget& target, EColor color) const
 	for (std::size_t index = 0; index < CHOICES.size(); ++index)
 	{
 		const sf::FloatRect area = GetChoiceArea(index);
-		DrawRectangle(target, area.position, area.size, m_hoveredChoice == index ? HOVERED_CHOICE_COLOR : CHOICE_COLOR);
+		DrawRectangle(target, area.position, area.size, m_hoveredChoice == index ? m_hoveredChoiceColor : m_choiceColor);
 		m_pieceRenderer.Draw(target, CHOICES[index], color, area.position + area.size / 2.f, CHOICE_SIZE);
 	}
 }

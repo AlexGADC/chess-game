@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Button.h"
+#include "Theme.h"
 
 #include <SFML/Graphics.hpp>
 
@@ -11,6 +12,7 @@ enum class EMenuAction
 {
 	None,
 	Play,
+	Themes,
 	Settings,
 	ToggleFullscreen,
 	Back,
@@ -32,6 +34,8 @@ public:
 	MenuScreen(const sf::Font& font, std::string title, const std::vector<MenuEntry>& entries, sf::Vector2u layoutSize);
 
 	void UpdateHover(sf::Vector2i mousePosition);
+	void SetItemLabel(EMenuAction action, std::string label);
+	void SetTheme(const Theme& theme);
 
 	// Returns EMenuAction::None when the click did not hit any button.
 	EMenuAction GetClickedAction(sf::Vector2i pixel) const;
