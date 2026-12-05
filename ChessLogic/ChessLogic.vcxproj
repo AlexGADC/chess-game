@@ -64,6 +64,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="API\ChessExceptions.h" />
+    <ClInclude Include="API\ChessLogicAPI.h" />
     <ClInclude Include="API\EColor.h" />
     <ClInclude Include="API\EGameState.h" />
     <ClInclude Include="API\EPieceType.h" />

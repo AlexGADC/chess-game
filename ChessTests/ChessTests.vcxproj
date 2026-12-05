@@ -66,10 +66,16 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="BoardTest.cpp" />
+    <ClCompile Include="BoardTests.cpp" />
+    <ClCompile Include="CheckAndCheckmateTests.cpp" />
+    <ClCompile Include="DrawTests.cpp" />
+    <ClCompile Include="ExceptionTests.cpp" />
     <ClCompile Include="GameListenerTest.cpp" />
+    <ClCompile Include="GameObserverTests.cpp" />
     <ClCompile Include="GameTest.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="PieceTest.cpp" />
+    <ClCompile Include="PieceTests.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\ChessLogic\ChessLogic.vcxproj">

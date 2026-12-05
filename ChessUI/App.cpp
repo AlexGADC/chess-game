@@ -1,6 +1,5 @@
 #include "App.h"
 
-#include "ChessExceptions.h"
 #include "FontLoader.h"
 #include "UIDrawing.h"
 
@@ -93,7 +92,6 @@ App::App(IGamePtr game)
 		"Welcome to our chess game",
 		{
 			{ "Play", EMenuAction::Play },
-			{ "Themes", EMenuAction::Themes },
 			{ "Settings", EMenuAction::Settings },
 			{ "Exit", EMenuAction::Exit }
 		},

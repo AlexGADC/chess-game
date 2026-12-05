@@ -11,5 +11,11 @@
     <ClCompile Include="GameTest.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="PieceTest.cpp" />
+    <ClCompile Include="GameObserverTests.cpp" />
+    <ClCompile Include="BoardTests.cpp" />
+    <ClCompile Include="PieceTests.cpp" />
+    <ClCompile Include="CheckAndCheckmateTests.cpp" />
+    <ClCompile Include="DrawTests.cpp" />
+    <ClCompile Include="ExceptionTests.cpp" />
   </ItemGroup>
 </Project>

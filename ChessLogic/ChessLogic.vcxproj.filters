@@ -6,14 +6,30 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="API\ChessExceptions.h"><Filter>API</Filter></ClInclude>
-    <ClInclude Include="API\EColor.h"><Filter>API</Filter></ClInclude>
-    <ClInclude Include="API\EGameState.h"><Filter>API</Filter></ClInclude>
-    <ClInclude Include="API\EPieceType.h"><Filter>API</Filter></ClInclude>
-    <ClInclude Include="API\IGame.h"><Filter>API</Filter></ClInclude>
-    <ClInclude Include="API\IGameListener.h"><Filter>API</Filter></ClInclude>
-    <ClInclude Include="API\IPieceInfo.h"><Filter>API</Filter></ClInclude>
-    <ClInclude Include="API\Position.h"><Filter>API</Filter></ClInclude>
+    <ClInclude Include="API\ChessExceptions.h">
+      <Filter>API</Filter>
+    </ClInclude>
+    <ClInclude Include="API\EColor.h">
+      <Filter>API</Filter>
+    </ClInclude>
+    <ClInclude Include="API\EGameState.h">
+      <Filter>API</Filter>
+    </ClInclude>
+    <ClInclude Include="API\EPieceType.h">
+      <Filter>API</Filter>
+    </ClInclude>
+    <ClInclude Include="API\IGame.h">
+      <Filter>API</Filter>
+    </ClInclude>
+    <ClInclude Include="API\IGameListener.h">
+      <Filter>API</Filter>
+    </ClInclude>
+    <ClInclude Include="API\IPieceInfo.h">
+      <Filter>API</Filter>
+    </ClInclude>
+    <ClInclude Include="API\Position.h">
+      <Filter>API</Filter>
+    </ClInclude>
     <ClInclude Include="Bishop.h" />
     <ClInclude Include="Board.h" />
     <ClInclude Include="BoardGeometry.h" />
@@ -24,6 +40,7 @@
     <ClInclude Include="Piece.h" />
     <ClInclude Include="Queen.h" />
     <ClInclude Include="Rook.h" />
+    <ClInclude Include="API\ChessLogicAPI.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Bishop.cpp" />
