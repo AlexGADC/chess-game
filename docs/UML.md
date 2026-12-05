@@ -20,7 +20,10 @@ flowchart LR
         selectPiece(["Select a piece and<br/>see its legal moves"])
         promotePawn(["Promote a pawn"])
         seeState(["See the game state<br/>(turn, check, checkmate,<br/>stalemate, draw)"])
+        seeHistory(["See the move history"])
+        gameOverChoice(["Play again or return<br/>to the menu"])
         restartGame(["Restart the game (F5)"])
+        chooseTheme(["Choose a theme"])
         backToMenu(["Return to the main menu"])
         toggleFullscreen(["Toggle fullscreen (F11)"])
         exitApp(["Exit the application"])
@@ -28,14 +31,17 @@ flowchart LR
 
     player --- startGame
     player --- makeMove
+    player --- seeState
+    player --- seeHistory
     player --- restartGame
+    player --- chooseTheme
     player --- backToMenu
     player --- toggleFullscreen
     player --- exitApp
-    player --- seeState
 
     makeMove -. "&lt;&lt;include&gt;&gt;" .-> selectPiece
     promotePawn -. "&lt;&lt;extend&gt;&gt;<br/>pawn reaches the last rank" .-> makeMove
+    gameOverChoice -. "&lt;&lt;extend&gt;&gt;<br/>checkmate, stalemate or draw" .-> makeMove
 ```
 
 | Use case | Ce face sistemul |
@@ -45,6 +51,9 @@ flowchart LR
 | Select a piece | Se afiseaza doar mutarile legale ale piesei (cele care nu-si lasa propriul rege in sah). |
 | Promote a pawn | Cand un pion ajunge pe ultimul rand, jucatorul alege dama, tura, nebunul sau calul (click sau Q/R/B/N). Tura trece abia dupa alegere. |
 | See the game state | Bara de jos arata cine muta, sah, mat (cu castigatorul), pat sau remiza (material insuficient, repetitie de 3 ori, regula celor 50 de mutari). |
+| See the move history | Panoul din dreapta listeaza mutarile partidei si cat a durat fiecare; se deruleaza cu rotita mouse-ului. |
+| Play again or return to the menu | Cand partida se termina, peste tabla apare un panou cu rezultatul si butoanele "Play again" si "Main menu". |
+| Choose a theme | Din Settings > Themes sau cu tasta T: Minecraft, Classic Wood, Cyber Neon sau Ocean (culorile tablei si piesele). |
 | Restart / Return / Fullscreen / Exit | Comenzi ale interfetei. |
 
 ## 2. Class diagram
@@ -171,20 +180,59 @@ classDiagram
         class App {
             -m_game: IGamePtr
             -m_listener: shared_ptr~UIGameListener~
+            -m_theme: ETheme
             +Run()
+            -TryMove(from, to)
+            -TryPromote(type)
+            -ApplyTheme(theme)
         }
         class UIGameListener {
+            -m_history: vector~MoveRecord~
             +GetLastMove() optional~Move~
+            +GetMoveHistory() vector~MoveRecord~
+            +IsInCheck() bool
+            +IsGameOver() bool
+            +GetFinalGameState() EGameState
+        }
+        class MoveRecord {
+            <<struct>>
+            +from: Position
+            +to: Position
+            +durationSeconds: float
         }
         class BoardView {
             +Draw(target, game: IGame)
             +PixelToPosition(pixel) optional~Position~
+            +StartMoveAnimation(type, color, from, to)
+            +SetTheme(theme)
+        }
+        class PieceRenderer {
+            +LoadTextures(textureFolder)
+            +Draw(target, type, color, center, squareSize)
         }
         class PromotionPickerView {
             +GetClickedType(pixel) optional~EPieceType~
         }
+        class GameOverOverlay {
+            +GetClickedAction(pixel) EGameOverAction
+            +Draw(target, state, currentPlayer)
+        }
+        class MoveHistoryView {
+            +Scroll(wheelDelta, totalMoves)
+            +Draw(target, history)
+        }
+        class ThemePickerScreen {
+            +GetClickedTheme(pixel) optional~ETheme~
+        }
+        class Theme {
+            <<struct>>
+            +id: ETheme
+            +pieceFolder: string
+            +lightSquare, darkSquare: Color
+        }
         class PlayerBarView
         class MenuScreen
+        class Button
     }
 
     %% API: interfaces, exceptions
@@ -209,15 +257,28 @@ classDiagram
     Piece <|-- Knight
     Piece <|-- Pawn
 
-    %% UI uses only the API
+    %% UI uses only the API (it includes ChessLogicAPI.h)
     App --> IGame : uses
     App *-- UIGameListener
+    App *-- PieceRenderer
     App *-- BoardView
     App *-- PromotionPickerView
+    App *-- GameOverOverlay
+    App *-- MoveHistoryView
     App *-- "2" PlayerBarView
     App *-- "2" MenuScreen
+    App *-- ThemePickerScreen
+    App ..> Theme : applies
     IGameListener <|.. UIGameListener
+    UIGameListener *-- "0..*" MoveRecord
     BoardView ..> IGame : reads
+    BoardView --> PieceRenderer
+    PromotionPickerView --> PieceRenderer
+    ThemePickerScreen *-- "4" PieceRenderer : previews
+    MoveHistoryView ..> MoveRecord : shows
+    App *-- "2" Button : theme, exit
+    MenuScreen *-- "1..*" Button
+    GameOverOverlay *-- "2" Button
 
     style IGame fill:#cfe2ff,stroke:#0d6efd,stroke-width:2px
     style IGameListener fill:#cfe2ff,stroke:#0d6efd,stroke-width:2px
@@ -247,6 +308,13 @@ classDiagram
     style PromotionPickerView fill:#ffe5d0,stroke:#fd7e14
     style PlayerBarView fill:#ffe5d0,stroke:#fd7e14
     style MenuScreen fill:#ffe5d0,stroke:#fd7e14
+    style MoveRecord fill:#ffe5d0,stroke:#fd7e14
+    style PieceRenderer fill:#ffe5d0,stroke:#fd7e14
+    style GameOverOverlay fill:#ffe5d0,stroke:#fd7e14
+    style MoveHistoryView fill:#ffe5d0,stroke:#fd7e14
+    style ThemePickerScreen fill:#ffe5d0,stroke:#fd7e14
+    style Theme fill:#ffe5d0,stroke:#fd7e14
+    style Button fill:#ffe5d0,stroke:#fd7e14
 ```
 
 ### Cum se citeste
@@ -254,7 +322,11 @@ classDiagram
 - **Observer**: `Game` (subiectul) tine o lista de `weak_ptr<IGameListener>` si ii anunta pe toti prin
   `NotifyListeners()`. `UIGameListener` din interfata e un observator; in teste, `MockGameListener`.
 - **Factory**: `IGame::Produce()` creeaza un `Game`, iar `Piece::Produce(type, color)` piesa potrivita.
-  Interfata grafica nu vede niciodata `Game`, `Board` sau `Piece`, doar interfetele din API.
+  Interfata grafica nu vede niciodata `Game`, `Board` sau `Piece`, doar interfetele din API: include
+  un singur fisier, `ChessLogicAPI.h`, care aduna toate headerele din `ChessLogic/API/`.
+- **UI fara logica de joc**: `UIGameListener` doar tine minte ce i-a spus jocul (ultima mutare,
+  istoricul, sah, final), ca sa le deseneze `BoardView`, `MoveHistoryView` si `GameOverOverlay`.
+  Toate regulile raman in `Game` si `Board`.
 - **Fara cod duplicat**: tura, nebunul, dama, regele si calul folosesc aceeasi functie,
   `Piece::GetMovesInDirections()`; difera doar prin lista de directii si numarul maxim de pasi
   (7 pentru tura, nebun, dama; 1 pentru rege si cal). Pionul are regulile lui.
