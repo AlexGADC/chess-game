@@ -1,9 +1,12 @@
 #pragma once
 
+// API from ChessLogic - only interface, no implementation details
+#include "ChessLogicAPI.h"
+
+// UI components
 #include "BoardView.h"
 #include "Button.h"
 #include "GameOverOverlay.h"
-#include "IGame.h"
 #include "MenuScreen.h"
 #include "MoveHistoryView.h"
 #include "PieceRenderer.h"
