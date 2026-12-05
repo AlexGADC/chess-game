@@ -1,6 +1,9 @@
 """Turns the full-size sprites into the images the game loads.
 
-Usage: python -I prepare_assets.py <sprites_dir> <out_dir>
+Usage: python -I prepare_assets.py <sprites_dir> <out_dir> [--replace-outline]
+
+--replace-outline: for a sheet whose figures have a ragged dark glow instead of a clean outline
+(the first, black-background sheet). The current sheet has clean outlines, so it is not needed.
 
 All sprites get the same scale, so the pieces keep their relative heights (a pawn stays smaller
 than a king). The result is about twice the size a piece has on the 800 px board, so it still
@@ -72,14 +75,16 @@ def resize(sprite, scale):
 
 
 def main():
-    sprites_dir, out_dir = Path(sys.argv[1]), Path(sys.argv[2])
+    arguments = [argument for argument in sys.argv[1:] if not argument.startswith("--")]
+    replace_outline = "--replace-outline" in sys.argv[1:]
+    sprites_dir, out_dir = Path(arguments[0]), Path(arguments[1])
     out_dir.mkdir(parents=True, exist_ok=True)
     sprites = {path.name: Image.open(path).convert("RGBA") for path in sorted(sprites_dir.glob("*.png"))}
     scale = TALLEST_TARGET_HEIGHT / max(sprite.height for sprite in sprites.values())
 
     for name, sprite in sprites.items():
-        # The knight is drawn by draw_knight.py with a clean outline already.
-        if "knight" not in name:
+        # A knight from draw_knight.py has a clean outline already.
+        if replace_outline and "knight" not in name:
             padded = Image.new("RGBA", (sprite.width + 2 * PADDING, sprite.height + 2 * PADDING), (0, 0, 0, 0))
             padded.alpha_composite(sprite, (PADDING, PADDING))
             sprite = add_outline(strip_dark_halo(padded))
