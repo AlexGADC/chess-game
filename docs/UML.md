@@ -61,7 +61,7 @@ Numele cazurilor de utilizare sunt de forma **subiect + predicat** (cine face si
 
 Diagrama de clase e in Visual Paradigm: `docs/ChessDiagrams.vpp`, diagrama **Chess Class Diagram**.
 Pachetele sunt cadre: `ChessLogic` (verde) cu `API` (galben, evidentiat) in el, `ChessUI` (piersica)
-si `ChessTests` (gri). Modelul e generat din cod cu `tools/uml/generate_xmi.py` (vezi `docs/VisualParadigm.md`).
+si `ChessTests` (gri).
 
 ### Cum se citeste
 
