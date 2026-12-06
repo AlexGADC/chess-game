@@ -46,3 +46,7 @@ qrc_*.cpp
 
 # vcpkg (GTest + GMock se descarca la build)
 vcpkg_installed/
+
+# Visual Paradigm (fisierul de blocare si copiile de rezerva)
+*.vpp.lck
+*.vpp.bak_*

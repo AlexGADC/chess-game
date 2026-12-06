@@ -1,0 +1,1463 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1">
+<uml:Model xmi:type="uml:Model" xmi:id="ChessGameModel" name="ChessGame">
+  <packagedElement xmi:type="uml:Package" xmi:id="pkg_ChessLogic" name="ChessLogic (static library)">
+    <packagedElement xmi:type="uml:Class" xmi:id="Bishop_12" name="Bishop" visibility="public">
+      <generalization xmi:type="uml:Generalization" xmi:id="Bishop_12_extends_Piece" general="Piece_20"/>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Bishop_12_op0" name="Bishop" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Bishop_12_op0_p0" name="color" direction="in" type="EColor_5"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Bishop_12_op1" name="GetAttackedSquares" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Bishop_12_op1_p0" name="board" direction="in" type="Board_13"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Bishop_12_op1_p1" name="from" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Bishop_12_op1_return" direction="return" type="Position_11">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="Bishop_12_op1_return_lower" value="0"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Bishop_12_op1_return_upper" value="-1"/>
+        </ownedParameter>
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="Board_13" name="Board" visibility="public">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Board_13_attr0" name="SIZE" visibility="public" type="T_int_78" isStatic="true"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Board_13_attr1" name="m_squares" visibility="private" type="Piece_20" association="A_Board_m_squares_50" aggregation="composite">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="Board_13_attr1_lower" value="0"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Board_13_attr1_upper" value="32"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Board_13_attr2" name="m_enPassantTarget" visibility="private" type="Position_11"/>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Board_13_op0" name="IsInside" visibility="public" isStatic="true">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op0_p0" name="position" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op0_return" direction="return" type="T_bool_79"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Board_13_op1" name="Board" visibility="public">
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Board_13_op2" name="Board" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op2_p0" name="other" direction="in" type="Board_13"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Board_13_op3" name="operator=" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op3_p0" name="other" direction="in" type="Board_13"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op3_return" direction="return" type="Board_13"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Board_13_op4" name="Board" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op4_p0" name="other" direction="in" type="Board_13"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Board_13_op5" name="operator=" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op5_p0" name="other" direction="in" type="Board_13"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op5_return" direction="return" type="Board_13"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Board_13_op6" name="Reset" visibility="public">
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Board_13_op7" name="Clear" visibility="public">
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Board_13_op8" name="GetPiece" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op8_p0" name="position" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op8_return" direction="return" type="Piece_20"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Board_13_op9" name="IsEmpty" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op9_p0" name="position" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op9_return" direction="return" type="T_bool_79"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Board_13_op10" name="PlacePiece" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op10_p0" name="position" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op10_p1" name="piece" direction="in" type="Piece_20"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Board_13_op11" name="MovePiece" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op11_p0" name="from" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op11_p1" name="to" direction="in" type="Position_11"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Board_13_op12" name="GetLegalMoves" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op12_p0" name="from" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op12_return" direction="return" type="Position_11">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="Board_13_op12_return_lower" value="0"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Board_13_op12_return_upper" value="-1"/>
+        </ownedParameter>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Board_13_op13" name="HasAnyLegalMove" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op13_p0" name="color" direction="in" type="EColor_5"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op13_return" direction="return" type="T_bool_79"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Board_13_op14" name="IsSquareAttacked" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op14_p0" name="position" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op14_p1" name="attackerColor" direction="in" type="EColor_5"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op14_return" direction="return" type="T_bool_79"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Board_13_op15" name="IsInCheck" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op15_p0" name="color" direction="in" type="EColor_5"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op15_return" direction="return" type="T_bool_79"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Board_13_op16" name="FindKing" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op16_p0" name="color" direction="in" type="EColor_5"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op16_return" direction="return" type="Position_11"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Board_13_op17" name="GetEnPassantTarget" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op17_return" direction="return" type="Position_11"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Board_13_op18" name="HasCastlingRight" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op18_p0" name="color" direction="in" type="EColor_5"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op18_p1" name="side" direction="in" type="CastlingSide_14"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op18_return" direction="return" type="T_bool_79"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Board_13_op19" name="HasInsufficientMaterial" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op19_return" direction="return" type="T_bool_79"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Board_13_op20" name="GetPositionKey" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op20_return" direction="return" type="T_std__string_80"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Board_13_op21" name="MoveCastlingRook" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op21_p0" name="row" direction="in" type="T_int_78"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op21_p1" name="kingEndCol" direction="in" type="T_int_78"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Board_13_op22" name="IsUnmovedPiece" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op22_p0" name="position" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op22_p1" name="type" direction="in" type="EPieceType_7"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op22_p2" name="color" direction="in" type="EColor_5"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op22_return" direction="return" type="T_bool_79"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Board_13_op23" name="IsEnPassantCapturePossible" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Board_13_op23_return" direction="return" type="T_bool_79"/>
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="CastlingSide_14" name="CastlingSide" visibility="public">
+      <ownedComment xmi:type="uml:Comment" xmi:id="CastlingSide_14_c" body="struct"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="CastlingSide_14_attr0" name="rookStartCol" visibility="public" type="T_int_78"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="CastlingSide_14_attr1" name="rookEndCol" visibility="public" type="T_int_78"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="CastlingSide_14_attr2" name="kingEndCol" visibility="public" type="T_int_78"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="Game_15" name="Game" visibility="public">
+      <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="Game_15_realizes_IGame" client="Game_15" supplier="IGame_8" contract="IGame_8"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Game_15_attr0" name="m_board" visibility="private" type="Board_13" association="A_Game_m_board_51" aggregation="composite">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="Game_15_attr0_lower" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Game_15_attr0_upper" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Game_15_attr1" name="m_currentPlayer" visibility="private" type="EColor_5"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Game_15_attr2" name="m_state" visibility="private" type="EGameState_6"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Game_15_attr3" name="m_promotionPosition" visibility="private" type="Position_11"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Game_15_attr4" name="m_halfMoveClock" visibility="private" type="T_int_78"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Game_15_attr5" name="m_positionCounts" visibility="private" type="T_std__map_std__string__int__81">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="Game_15_attr5_lower" value="0"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Game_15_attr5_upper" value="-1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Game_15_attr6" name="m_listeners" visibility="private" type="IGameListener_9" association="A_Game_m_listeners_52" aggregation="shared">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="Game_15_attr6_lower" value="0"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Game_15_attr6_upper" value="-1"/>
+      </ownedAttribute>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Game_15_op0" name="Game" visibility="public">
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Game_15_op1" name="Game" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Game_15_op1_p0" name="board" direction="in" type="Board_13"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Game_15_op1_p1" name="firstPlayer" direction="in" type="EColor_5"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Game_15_op1_p2" name="halfMoveClock" direction="in" type="T_int_78"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Game_15_op2" name="AddListener" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Game_15_op2_p0" name="listener" direction="in" type="IGameListener_9"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Game_15_op3" name="RemoveListener" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Game_15_op3_p0" name="listener" direction="in" type="IGameListener_9"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Game_15_op4" name="MakeMove" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Game_15_op4_p0" name="from" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Game_15_op4_p1" name="to" direction="in" type="Position_11"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Game_15_op5" name="PromotePawn" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Game_15_op5_p0" name="newType" direction="in" type="EPieceType_7"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Game_15_op6" name="Restart" visibility="public">
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Game_15_op7" name="GetPieceInfo" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Game_15_op7_p0" name="position" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Game_15_op7_return" direction="return" type="IPieceInfo_10"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Game_15_op8" name="GetPossibleMoves" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Game_15_op8_p0" name="from" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Game_15_op8_return" direction="return" type="Position_11">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="Game_15_op8_return_lower" value="0"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Game_15_op8_return_upper" value="-1"/>
+        </ownedParameter>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Game_15_op9" name="GetCurrentPlayer" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Game_15_op9_return" direction="return" type="EColor_5"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Game_15_op10" name="GetState" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Game_15_op10_return" direction="return" type="EGameState_6"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Game_15_op11" name="IsGameOver" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Game_15_op11_return" direction="return" type="T_bool_79"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Game_15_op12" name="Start" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Game_15_op12_p0" name="board" direction="in" type="Board_13"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Game_15_op12_p1" name="firstPlayer" direction="in" type="EColor_5"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Game_15_op12_p2" name="halfMoveClock" direction="in" type="T_int_78"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Game_15_op13" name="NotifyListeners" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Game_15_op13_p0" name="notification" direction="in" type="IGameListener_9"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Game_15_op14" name="RemoveExpiredListeners" visibility="private">
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Game_15_op15" name="ValidateMove" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Game_15_op15_p0" name="from" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Game_15_op15_p1" name="to" direction="in" type="Position_11"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Game_15_op16" name="UpdateHalfMoveClock" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Game_15_op16_p0" name="isIrreversibleMove" direction="in" type="T_bool_79"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Game_15_op17" name="FinishTurn" visibility="private">
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Game_15_op18" name="RecordPosition" visibility="private">
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Game_15_op19" name="EvaluateState" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Game_15_op19_return" direction="return" type="EGameState_6"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Game_15_op20" name="IsDraw" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Game_15_op20_return" direction="return" type="T_bool_79"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Game_15_op21" name="GetCurrentPositionKey" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Game_15_op21_return" direction="return" type="T_std__string_80"/>
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="King_16" name="King" visibility="public">
+      <generalization xmi:type="uml:Generalization" xmi:id="King_16_extends_Piece" general="Piece_20"/>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="King_16_op0" name="King" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="King_16_op0_p0" name="color" direction="in" type="EColor_5"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="King_16_op1" name="GetAttackedSquares" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="King_16_op1_p0" name="board" direction="in" type="Board_13"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="King_16_op1_p1" name="from" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="King_16_op1_return" direction="return" type="Position_11">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="King_16_op1_return_lower" value="0"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="King_16_op1_return_upper" value="-1"/>
+        </ownedParameter>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="King_16_op2" name="GetPseudoLegalMoves" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="King_16_op2_p0" name="board" direction="in" type="Board_13"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="King_16_op2_p1" name="from" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="King_16_op2_return" direction="return" type="Position_11">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="King_16_op2_return_lower" value="0"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="King_16_op2_return_upper" value="-1"/>
+        </ownedParameter>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="King_16_op3" name="CanCastle" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="King_16_op3_p0" name="board" direction="in" type="Board_13"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="King_16_op3_p1" name="from" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="King_16_op3_p2" name="side" direction="in" type="CastlingSide_14"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="King_16_op3_return" direction="return" type="T_bool_79"/>
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="Knight_17" name="Knight" visibility="public">
+      <generalization xmi:type="uml:Generalization" xmi:id="Knight_17_extends_Piece" general="Piece_20"/>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Knight_17_op0" name="Knight" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Knight_17_op0_p0" name="color" direction="in" type="EColor_5"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Knight_17_op1" name="GetAttackedSquares" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Knight_17_op1_p0" name="board" direction="in" type="Board_13"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Knight_17_op1_p1" name="from" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Knight_17_op1_return" direction="return" type="Position_11">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="Knight_17_op1_return_lower" value="0"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Knight_17_op1_return_upper" value="-1"/>
+        </ownedParameter>
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="Pawn_18" name="Pawn" visibility="public">
+      <generalization xmi:type="uml:Generalization" xmi:id="Pawn_18_extends_Piece" general="Piece_20"/>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Pawn_18_op0" name="Pawn" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Pawn_18_op0_p0" name="color" direction="in" type="EColor_5"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Pawn_18_op1" name="GetAttackedSquares" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Pawn_18_op1_p0" name="board" direction="in" type="Board_13"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Pawn_18_op1_p1" name="from" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Pawn_18_op1_return" direction="return" type="Position_11">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="Pawn_18_op1_return_lower" value="0"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Pawn_18_op1_return_upper" value="-1"/>
+        </ownedParameter>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Pawn_18_op2" name="GetPseudoLegalMoves" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Pawn_18_op2_p0" name="board" direction="in" type="Board_13"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Pawn_18_op2_p1" name="from" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Pawn_18_op2_return" direction="return" type="Position_11">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="Pawn_18_op2_return_lower" value="0"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Pawn_18_op2_return_upper" value="-1"/>
+        </ownedParameter>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Pawn_18_op3" name="GetForwardMoves" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Pawn_18_op3_p0" name="board" direction="in" type="Board_13"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Pawn_18_op3_p1" name="from" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Pawn_18_op3_return" direction="return" type="Position_11">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="Pawn_18_op3_return_lower" value="0"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Pawn_18_op3_return_upper" value="-1"/>
+        </ownedParameter>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Pawn_18_op4" name="CanCaptureOn" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Pawn_18_op4_p0" name="board" direction="in" type="Board_13"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Pawn_18_op4_p1" name="from" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Pawn_18_op4_p2" name="target" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Pawn_18_op4_return" direction="return" type="T_bool_79"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Pawn_18_op5" name="IsEnemyPawnOn" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Pawn_18_op5_p0" name="board" direction="in" type="Board_13"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Pawn_18_op5_p1" name="position" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Pawn_18_op5_return" direction="return" type="T_bool_79"/>
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="Direction_19" name="Direction" visibility="public">
+      <ownedComment xmi:type="uml:Comment" xmi:id="Direction_19_c" body="struct"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Direction_19_attr0" name="rowStep" visibility="public" type="T_int_78"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Direction_19_attr1" name="colStep" visibility="public" type="T_int_78"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="Piece_20" name="Piece" visibility="public" isAbstract="true">
+      <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="Piece_20_realizes_IPieceInfo" client="Piece_20" supplier="IPieceInfo_10" contract="IPieceInfo_10"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Piece_20_attr0" name="SINGLE_STEP" visibility="protected" type="T_int_78" isStatic="true"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Piece_20_attr1" name="UNLIMITED_STEPS" visibility="protected" type="T_int_78" isStatic="true"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Piece_20_attr2" name="m_type" visibility="private" type="EPieceType_7"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Piece_20_attr3" name="m_color" visibility="private" type="EColor_5"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Piece_20_attr4" name="m_hasMoved" visibility="private" type="T_bool_79"/>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Piece_20_op0" name="Produce" visibility="public" isStatic="true">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Piece_20_op0_p0" name="type" direction="in" type="EPieceType_7"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Piece_20_op0_p1" name="color" direction="in" type="EColor_5"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Piece_20_op0_return" direction="return" type="Piece_20"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Piece_20_op1" name="GetType" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Piece_20_op1_return" direction="return" type="EPieceType_7"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Piece_20_op2" name="GetColor" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Piece_20_op2_return" direction="return" type="EColor_5"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Piece_20_op3" name="HasMoved" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Piece_20_op3_return" direction="return" type="T_bool_79"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Piece_20_op4" name="MarkMoved" visibility="public">
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Piece_20_op5" name="Clone" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Piece_20_op5_return" direction="return" type="Piece_20"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Piece_20_op6" name="GetAttackedSquares" visibility="public" isAbstract="true">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Piece_20_op6_p0" name="board" direction="in" type="Board_13"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Piece_20_op6_p1" name="from" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Piece_20_op6_return" direction="return" type="Position_11">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="Piece_20_op6_return_lower" value="0"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Piece_20_op6_return_upper" value="-1"/>
+        </ownedParameter>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Piece_20_op7" name="GetPseudoLegalMoves" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Piece_20_op7_p0" name="board" direction="in" type="Board_13"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Piece_20_op7_p1" name="from" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Piece_20_op7_return" direction="return" type="Position_11">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="Piece_20_op7_return_lower" value="0"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Piece_20_op7_return_upper" value="-1"/>
+        </ownedParameter>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Piece_20_op8" name="GetStraightDirections" visibility="protected" isStatic="true">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Piece_20_op8_return" direction="return" type="Direction_19">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="Piece_20_op8_return_lower" value="0"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Piece_20_op8_return_upper" value="-1"/>
+        </ownedParameter>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Piece_20_op9" name="GetDiagonalDirections" visibility="protected" isStatic="true">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Piece_20_op9_return" direction="return" type="Direction_19">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="Piece_20_op9_return_lower" value="0"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Piece_20_op9_return_upper" value="-1"/>
+        </ownedParameter>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Piece_20_op10" name="GetAllDirections" visibility="protected" isStatic="true">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Piece_20_op10_return" direction="return" type="Direction_19">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="Piece_20_op10_return_lower" value="0"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Piece_20_op10_return_upper" value="-1"/>
+        </ownedParameter>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Piece_20_op11" name="Piece" visibility="protected">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Piece_20_op11_p0" name="type" direction="in" type="EPieceType_7"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Piece_20_op11_p1" name="color" direction="in" type="EColor_5"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Piece_20_op12" name="GetMovesInDirections" visibility="protected">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Piece_20_op12_p0" name="board" direction="in" type="Board_13"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Piece_20_op12_p1" name="from" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Piece_20_op12_p2" name="directions" direction="in" type="Direction_19">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="Piece_20_op12_p2_lower" value="0"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Piece_20_op12_p2_upper" value="-1"/>
+        </ownedParameter>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Piece_20_op12_p3" name="maxSteps" direction="in" type="T_int_78"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Piece_20_op12_return" direction="return" type="Position_11">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="Piece_20_op12_return_lower" value="0"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Piece_20_op12_return_upper" value="-1"/>
+        </ownedParameter>
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="Queen_21" name="Queen" visibility="public">
+      <generalization xmi:type="uml:Generalization" xmi:id="Queen_21_extends_Piece" general="Piece_20"/>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Queen_21_op0" name="Queen" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Queen_21_op0_p0" name="color" direction="in" type="EColor_5"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Queen_21_op1" name="GetAttackedSquares" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Queen_21_op1_p0" name="board" direction="in" type="Board_13"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Queen_21_op1_p1" name="from" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Queen_21_op1_return" direction="return" type="Position_11">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="Queen_21_op1_return_lower" value="0"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Queen_21_op1_return_upper" value="-1"/>
+        </ownedParameter>
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="Rook_22" name="Rook" visibility="public">
+      <generalization xmi:type="uml:Generalization" xmi:id="Rook_22_extends_Piece" general="Piece_20"/>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Rook_22_op0" name="Rook" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Rook_22_op0_p0" name="color" direction="in" type="EColor_5"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Rook_22_op1" name="GetAttackedSquares" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Rook_22_op1_p0" name="board" direction="in" type="Board_13"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Rook_22_op1_p1" name="from" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Rook_22_op1_return" direction="return" type="Position_11">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="Rook_22_op1_return_lower" value="0"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Rook_22_op1_return_upper" value="-1"/>
+        </ownedParameter>
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="A_Board_m_squares_50" memberEnd="Board_13_attr1 A_Board_m_squares_50_end">
+      <ownedEnd xmi:type="uml:Property" xmi:id="A_Board_m_squares_50_end" type="Board_13" association="A_Board_m_squares_50"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="A_Game_m_board_51" memberEnd="Game_15_attr0 A_Game_m_board_51_end">
+      <ownedEnd xmi:type="uml:Property" xmi:id="A_Game_m_board_51_end" type="Game_15" association="A_Game_m_board_51"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="A_Game_m_listeners_52" memberEnd="Game_15_attr6 A_Game_m_listeners_52_end">
+      <ownedEnd xmi:type="uml:Property" xmi:id="A_Game_m_listeners_52_end" type="Game_15" association="A_Game_m_listeners_52"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Usage" xmi:id="dep_Game_InvalidMoveException" name="throws" client="Game_15" supplier="InvalidMoveException_2"/>
+    <packagedElement xmi:type="uml:Usage" xmi:id="dep_Game_OutOfBoundsException" name="throws" client="Game_15" supplier="OutOfBoundsException_3"/>
+    <packagedElement xmi:type="uml:Usage" xmi:id="dep_Game_InvalidStateException" name="throws" client="Game_15" supplier="InvalidStateException_4"/>
+    <packagedElement xmi:type="uml:Usage" xmi:id="dep_Piece_Board" name="reads" client="Piece_20" supplier="Board_13"/>
+    <packagedElement xmi:type="uml:Package" xmi:id="pkg_API" name="API (public interface of ChessLogic)">
+      <packagedElement xmi:type="uml:Class" xmi:id="ChessException_1" name="ChessException" visibility="public">
+        <ownedOperation xmi:type="uml:Operation" xmi:id="ChessException_1_op0" name="ChessException" visibility="public">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="ChessException_1_op0_p0" name="message" direction="in" type="T_std__string_80"/>
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="InvalidMoveException_2" name="InvalidMoveException" visibility="public">
+        <generalization xmi:type="uml:Generalization" xmi:id="InvalidMoveException_2_extends_ChessException" general="ChessException_1"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="OutOfBoundsException_3" name="OutOfBoundsException" visibility="public">
+        <generalization xmi:type="uml:Generalization" xmi:id="OutOfBoundsException_3_extends_ChessException" general="ChessException_1"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="InvalidStateException_4" name="InvalidStateException" visibility="public">
+        <generalization xmi:type="uml:Generalization" xmi:id="InvalidStateException_4_extends_ChessException" general="ChessException_1"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Enumeration" xmi:id="EColor_5" name="EColor" visibility="public">
+        <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="EColor_5_White" name="White"/>
+        <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="EColor_5_Black" name="Black"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Enumeration" xmi:id="EGameState_6" name="EGameState" visibility="public">
+        <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="EGameState_6_Playing" name="Playing"/>
+        <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="EGameState_6_Check" name="Check"/>
+        <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="EGameState_6_WaitingForPromotion" name="WaitingForPromotion"/>
+        <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="EGameState_6_Checkmate" name="Checkmate"/>
+        <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="EGameState_6_Stalemate" name="Stalemate"/>
+        <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="EGameState_6_Draw" name="Draw"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Enumeration" xmi:id="EPieceType_7" name="EPieceType" visibility="public">
+        <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="EPieceType_7_King" name="King"/>
+        <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="EPieceType_7_Queen" name="Queen"/>
+        <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="EPieceType_7_Rook" name="Rook"/>
+        <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="EPieceType_7_Bishop" name="Bishop"/>
+        <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="EPieceType_7_Knight" name="Knight"/>
+        <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="EPieceType_7_Pawn" name="Pawn"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Interface" xmi:id="IGame_8" name="IGame" visibility="public">
+        <ownedOperation xmi:type="uml:Operation" xmi:id="IGame_8_op0" name="Produce" visibility="public" isStatic="true">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="IGame_8_op0_return" direction="return" type="IGame_8"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="IGame_8_op1" name="~IGame" visibility="public">
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="IGame_8_op2" name="AddListener" visibility="public" isAbstract="true">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="IGame_8_op2_p0" name="listener" direction="in" type="IGameListener_9"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="IGame_8_op3" name="RemoveListener" visibility="public" isAbstract="true">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="IGame_8_op3_p0" name="listener" direction="in" type="IGameListener_9"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="IGame_8_op4" name="MakeMove" visibility="public" isAbstract="true">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="IGame_8_op4_p0" name="from" direction="in" type="Position_11"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="IGame_8_op4_p1" name="to" direction="in" type="Position_11"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="IGame_8_op5" name="PromotePawn" visibility="public" isAbstract="true">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="IGame_8_op5_p0" name="newType" direction="in" type="EPieceType_7"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="IGame_8_op6" name="Restart" visibility="public" isAbstract="true">
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="IGame_8_op7" name="GetPieceInfo" visibility="public" isAbstract="true">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="IGame_8_op7_p0" name="position" direction="in" type="Position_11"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="IGame_8_op7_return" direction="return" type="IPieceInfo_10"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="IGame_8_op8" name="GetPossibleMoves" visibility="public" isAbstract="true">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="IGame_8_op8_p0" name="from" direction="in" type="Position_11"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="IGame_8_op8_return" direction="return" type="Position_11">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="IGame_8_op8_return_lower" value="0"/>
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="IGame_8_op8_return_upper" value="-1"/>
+          </ownedParameter>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="IGame_8_op9" name="GetCurrentPlayer" visibility="public" isAbstract="true">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="IGame_8_op9_return" direction="return" type="EColor_5"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="IGame_8_op10" name="GetState" visibility="public" isAbstract="true">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="IGame_8_op10_return" direction="return" type="EGameState_6"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="IGame_8_op11" name="IsGameOver" visibility="public" isAbstract="true">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="IGame_8_op11_return" direction="return" type="T_bool_79"/>
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Interface" xmi:id="IGameListener_9" name="IGameListener" visibility="public">
+        <ownedOperation xmi:type="uml:Operation" xmi:id="IGameListener_9_op0" name="~IGameListener" visibility="public">
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="IGameListener_9_op1" name="OnMoveMade" visibility="public" isAbstract="true">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="IGameListener_9_op1_p0" name="from" direction="in" type="Position_11"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="IGameListener_9_op1_p1" name="to" direction="in" type="Position_11"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="IGameListener_9_op2" name="OnPawnPromotionRequired" visibility="public" isAbstract="true">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="IGameListener_9_op2_p0" name="position" direction="in" type="Position_11"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="IGameListener_9_op3" name="OnCheck" visibility="public" isAbstract="true">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="IGameListener_9_op3_p0" name="colorInCheck" direction="in" type="EColor_5"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="IGameListener_9_op4" name="OnGameOver" visibility="public" isAbstract="true">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="IGameListener_9_op4_p0" name="finalState" direction="in" type="EGameState_6"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="IGameListener_9_op5" name="OnGameRestarted" visibility="public" isAbstract="true">
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Interface" xmi:id="IPieceInfo_10" name="IPieceInfo" visibility="public">
+        <ownedOperation xmi:type="uml:Operation" xmi:id="IPieceInfo_10_op0" name="~IPieceInfo" visibility="public">
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="IPieceInfo_10_op1" name="GetType" visibility="public" isAbstract="true">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="IPieceInfo_10_op1_return" direction="return" type="EPieceType_7"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="IPieceInfo_10_op2" name="GetColor" visibility="public" isAbstract="true">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="IPieceInfo_10_op2_return" direction="return" type="EColor_5"/>
+        </ownedOperation>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="Position_11" name="Position" visibility="public">
+        <ownedComment xmi:type="uml:Comment" xmi:id="Position_11_c" body="struct"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Position_11_attr0" name="row" visibility="public" type="T_int_78"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="Position_11_attr1" name="col" visibility="public" type="T_int_78"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Position_11_op0" name="operator==" visibility="public">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="Position_11_op0_p0" name="other" direction="in" type="Position_11"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="Position_11_op0_return" direction="return" type="T_bool_79"/>
+        </ownedOperation>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="Position_11_op1" name="operator!=" visibility="public">
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="Position_11_op1_p0" name="other" direction="in" type="Position_11"/>
+          <ownedParameter xmi:type="uml:Parameter" xmi:id="Position_11_op1_return" direction="return" type="T_bool_79"/>
+        </ownedOperation>
+      </packagedElement>
+    </packagedElement>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Package" xmi:id="pkg_ChessUI" name="ChessUI (SFML)">
+    <packagedElement xmi:type="uml:Class" xmi:id="App_23" name="App" visibility="public">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="App_23_attr0" name="m_game" visibility="private" type="IGame_8" association="A_App_m_game_53">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="App_23_attr0_lower" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="App_23_attr0_upper" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="App_23_attr1" name="m_listener" visibility="private" type="UIGameListener_40" association="A_App_m_listener_54" aggregation="composite">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="App_23_attr1_lower" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="App_23_attr1_upper" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="App_23_attr2" name="m_window" visibility="private" type="T_sf__RenderWindow_82"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="App_23_attr3" name="m_symbolFont" visibility="private" type="T_sf__Font_83"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="App_23_attr4" name="m_menuFont" visibility="private" type="T_sf__Font_83"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="App_23_attr5" name="m_pieceRenderer" visibility="private" type="PieceRenderer_32" association="A_App_m_pieceRenderer_55" aggregation="composite">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="App_23_attr5_lower" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="App_23_attr5_upper" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="App_23_attr6" name="m_background" visibility="private" type="TiledBackground_38" association="A_App_m_background_56" aggregation="composite">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="App_23_attr6_lower" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="App_23_attr6_upper" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="App_23_attr7" name="m_boardView" visibility="private" type="BoardView_24" association="A_App_m_boardView_57" aggregation="composite">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="App_23_attr7_lower" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="App_23_attr7_upper" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="App_23_attr8" name="m_promotionPicker" visibility="private" type="PromotionPickerView_34" association="A_App_m_promotionPicker_58" aggregation="composite">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="App_23_attr8_lower" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="App_23_attr8_upper" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="App_23_attr9" name="m_gameOverOverlay" visibility="private" type="GameOverOverlay_27" association="A_App_m_gameOverOverlay_59" aggregation="composite">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="App_23_attr9_lower" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="App_23_attr9_upper" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="App_23_attr10" name="m_blackBar" visibility="private" type="PlayerBarView_33" association="A_App_m_blackBar_60" aggregation="composite">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="App_23_attr10_lower" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="App_23_attr10_upper" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="App_23_attr11" name="m_whiteBar" visibility="private" type="PlayerBarView_33" association="A_App_m_whiteBar_61" aggregation="composite">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="App_23_attr11_lower" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="App_23_attr11_upper" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="App_23_attr12" name="m_moveHistory" visibility="private" type="MoveHistoryView_31" association="A_App_m_moveHistory_62" aggregation="composite">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="App_23_attr12_lower" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="App_23_attr12_upper" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="App_23_attr13" name="m_themeButton" visibility="private" type="Button_25" association="A_App_m_themeButton_63" aggregation="composite">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="App_23_attr13_lower" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="App_23_attr13_upper" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="App_23_attr14" name="m_exitButton" visibility="private" type="Button_25" association="A_App_m_exitButton_64" aggregation="composite">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="App_23_attr14_lower" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="App_23_attr14_upper" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="App_23_attr15" name="m_mainMenu" visibility="private" type="MenuScreen_30" association="A_App_m_mainMenu_65" aggregation="composite">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="App_23_attr15_lower" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="App_23_attr15_upper" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="App_23_attr16" name="m_settingsMenu" visibility="private" type="MenuScreen_30" association="A_App_m_settingsMenu_66" aggregation="composite">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="App_23_attr16_lower" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="App_23_attr16_upper" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="App_23_attr17" name="m_themePicker" visibility="private" type="ThemePickerScreen_37" association="A_App_m_themePicker_67" aggregation="composite">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="App_23_attr17_lower" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="App_23_attr17_upper" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="App_23_attr18" name="m_screen" visibility="private" type="T_EScreen_84"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="App_23_attr19" name="m_returnScreen" visibility="private" type="T_EScreen_84"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="App_23_attr20" name="m_theme" visibility="private" type="ETheme_35"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="App_23_attr21" name="m_isFullscreen" visibility="private" type="T_bool_79"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="App_23_attr22" name="m_selected" visibility="private" type="Position_11"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="App_23_attr23" name="m_possibleMoves" visibility="private" type="Position_11">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="App_23_attr23_lower" value="0"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="App_23_attr23_upper" value="-1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="App_23_attr24" name="m_errorMessage" visibility="private" type="T_std__string_80"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="App_23_attr25" name="m_frameClock" visibility="private" type="T_sf__Clock_85"/>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="App_23_op0" name="App" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="App_23_op0_p0" name="game" direction="in" type="IGame_8"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="App_23_op1" name="Run" visibility="public">
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="App_23_op2" name="OpenWindow" visibility="private">
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="App_23_op3" name="ApplyLayoutView" visibility="private">
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="App_23_op4" name="ToggleFullscreen" visibility="private">
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="App_23_op5" name="ApplyTheme" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="App_23_op5_p0" name="theme" direction="in" type="ETheme_35"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="App_23_op6" name="CycleTheme" visibility="private">
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="App_23_op7" name="OpenThemes" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="App_23_op7_p0" name="returnScreen" direction="in" type="T_EScreen_84"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="App_23_op8" name="ToLogicalPoint" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="App_23_op8_p0" name="pixel" direction="in" type="T_sf__Vector2i_86"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="App_23_op8_return" direction="return" type="T_sf__Vector2i_86"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="App_23_op9" name="HandleEvents" visibility="private">
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="App_23_op10" name="HandleLeftClick" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="App_23_op10_p0" name="point" direction="in" type="T_sf__Vector2i_86"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="App_23_op11" name="HandleKeyPress" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="App_23_op11_p0" name="key" direction="in" type="T_sf__Keyboard__Key_87"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="App_23_op12" name="GetActiveMenu" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="App_23_op12_return" direction="return" type="MenuScreen_30"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="App_23_op13" name="ApplyMenuAction" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="App_23_op13_p0" name="action" direction="in" type="EMenuAction_28"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="App_23_op14" name="StartGame" visibility="private">
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="App_23_op15" name="RestartGame" visibility="private">
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="App_23_op16" name="ExitToMainMenu" visibility="private">
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="App_23_op17" name="HandleBoardClick" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="App_23_op17_p0" name="point" direction="in" type="T_sf__Vector2i_86"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="App_23_op18" name="HandleGameKeyPress" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="App_23_op18_p0" name="key" direction="in" type="T_sf__Keyboard__Key_87"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="App_23_op19" name="SelectOwnPiece" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="App_23_op19_p0" name="position" direction="in" type="Position_11"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="App_23_op20" name="ClearSelection" visibility="private">
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="App_23_op21" name="TryMove" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="App_23_op21_p0" name="from" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="App_23_op21_p1" name="to" direction="in" type="Position_11"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="App_23_op22" name="TryPromote" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="App_23_op22_p0" name="type" direction="in" type="EPieceType_7"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="App_23_op23" name="Render" visibility="private">
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="App_23_op24" name="RenderGame" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="App_23_op24_p0" name="mousePoint" direction="in" type="T_sf__Vector2i_86"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="App_23_op25" name="DrawStatusBar" visibility="private">
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="App_23_op26" name="BuildStatusText" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="App_23_op26_return" direction="return" type="T_std__string_80"/>
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="BoardView_24" name="BoardView" visibility="public">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="BoardView_24_attr0" name="SQUARE_SIZE" visibility="public" type="T_float_88" isStatic="true"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="BoardView_24_attr1" name="m_pieceRenderer" visibility="private" type="PieceRenderer_32" association="A_BoardView_m_pieceRenderer_68">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="BoardView_24_attr1_lower" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="BoardView_24_attr1_upper" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="BoardView_24_attr2" name="m_coordinateFont" visibility="private" type="T_sf__Font_83"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="BoardView_24_attr3" name="m_origin" visibility="private" type="T_sf__Vector2f_89"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="BoardView_24_attr4" name="m_theme" visibility="private" type="Theme_36"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="BoardView_24_attr5" name="m_selected" visibility="private" type="Position_11"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="BoardView_24_attr6" name="m_possibleMoves" visibility="private" type="Position_11">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="BoardView_24_attr6_lower" value="0"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="BoardView_24_attr6_upper" value="-1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="BoardView_24_attr7" name="m_lastMove" visibility="private" type="Position_11"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="BoardView_24_attr8" name="m_animations" visibility="private" type="T_std__vector_MoveAnimation__90">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="BoardView_24_attr8_lower" value="0"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="BoardView_24_attr8_upper" value="-1"/>
+      </ownedAttribute>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="BoardView_24_op0" name="BoardView" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op0_p0" name="pieceRenderer" direction="in" type="PieceRenderer_32"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op0_p1" name="coordinateFont" direction="in" type="T_sf__Font_83"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op0_p2" name="origin" direction="in" type="T_sf__Vector2f_89"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="BoardView_24_op1" name="SetSelection" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op1_p0" name="selected" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op1_p1" name="possibleMoves" direction="in" type="Position_11">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="BoardView_24_op1_p1_lower" value="0"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="BoardView_24_op1_p1_upper" value="-1"/>
+        </ownedParameter>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="BoardView_24_op2" name="SetLastMove" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op2_p0" name="lastMove" direction="in" type="Position_11"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="BoardView_24_op3" name="SetTheme" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op3_p0" name="theme" direction="in" type="Theme_36"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="BoardView_24_op4" name="StartMoveAnimation" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op4_p0" name="type" direction="in" type="EPieceType_7"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op4_p1" name="color" direction="in" type="EColor_5"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op4_p2" name="from" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op4_p3" name="to" direction="in" type="Position_11"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="BoardView_24_op5" name="ClearAnimations" visibility="public">
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="BoardView_24_op6" name="Update" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op6_p0" name="deltaSeconds" direction="in" type="T_float_88"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="BoardView_24_op7" name="Draw" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op7_p0" name="target" direction="in" type="T_sf__RenderTarget_91"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op7_p1" name="game" direction="in" type="IGame_8"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="BoardView_24_op8" name="PixelToPosition" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op8_p0" name="pixel" direction="in" type="T_sf__Vector2i_86"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op8_return" direction="return" type="Position_11"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="BoardView_24_op9" name="PositionToPixel" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op9_p0" name="position" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op9_return" direction="return" type="T_sf__Vector2f_89"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="BoardView_24_op10" name="PositionToCenter" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op10_p0" name="position" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op10_return" direction="return" type="T_sf__Vector2f_89"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="BoardView_24_op11" name="IsAnimatedDestination" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op11_p0" name="position" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op11_return" direction="return" type="T_bool_79"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="BoardView_24_op12" name="DrawSquare" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op12_p0" name="target" direction="in" type="T_sf__RenderTarget_91"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op12_p1" name="position" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op12_p2" name="color" direction="in" type="T_sf__Color_92"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="BoardView_24_op13" name="DrawCoordinates" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op13_p0" name="target" direction="in" type="T_sf__RenderTarget_91"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="BoardView_24_op14" name="DrawPiece" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op14_p0" name="target" direction="in" type="T_sf__RenderTarget_91"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op14_p1" name="position" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op14_p2" name="piece" direction="in" type="IPieceInfo_10"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="BoardView_24_op15" name="DrawAnimatedPiece" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op15_p0" name="target" direction="in" type="T_sf__RenderTarget_91"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op15_p1" name="animation" direction="in" type="T_MoveAnimation_93"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="BoardView_24_op16" name="DrawMoveHint" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op16_p0" name="target" direction="in" type="T_sf__RenderTarget_91"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op16_p1" name="position" direction="in" type="Position_11"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="BoardView_24_op17" name="FindKing" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op17_p0" name="game" direction="in" type="IGame_8"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op17_p1" name="color" direction="in" type="EColor_5"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="BoardView_24_op17_return" direction="return" type="Position_11"/>
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="Button_25" name="Button" visibility="public">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Button_25_attr0" name="m_font" visibility="private" type="T_sf__Font_83"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Button_25_attr1" name="m_label" visibility="private" type="T_std__string_80"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Button_25_attr2" name="m_position" visibility="private" type="T_sf__Vector2f_89"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Button_25_attr3" name="m_size" visibility="private" type="T_sf__Vector2f_89"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Button_25_attr4" name="m_fillColor" visibility="private" type="T_sf__Color_92"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Button_25_attr5" name="m_hoverFillColor" visibility="private" type="T_sf__Color_92"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Button_25_attr6" name="m_textColor" visibility="private" type="T_sf__Color_92"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Button_25_attr7" name="m_hoverTextColor" visibility="private" type="T_sf__Color_92"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Button_25_attr8" name="m_isHovered" visibility="private" type="T_bool_79"/>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Button_25_op0" name="Button" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Button_25_op0_p0" name="font" direction="in" type="T_sf__Font_83"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Button_25_op0_p1" name="label" direction="in" type="T_std__string_80"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Button_25_op0_p2" name="position" direction="in" type="T_sf__Vector2f_89"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Button_25_op0_p3" name="size" direction="in" type="T_sf__Vector2f_89"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Button_25_op1" name="UpdateHover" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Button_25_op1_p0" name="mousePosition" direction="in" type="T_sf__Vector2i_86"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Button_25_op2" name="Contains" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Button_25_op2_p0" name="pixel" direction="in" type="T_sf__Vector2i_86"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Button_25_op2_return" direction="return" type="T_bool_79"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Button_25_op3" name="SetLabel" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Button_25_op3_p0" name="label" direction="in" type="T_std__string_80"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Button_25_op4" name="SetColors" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Button_25_op4_p0" name="fill" direction="in" type="T_sf__Color_92"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Button_25_op4_p1" name="hoverFill" direction="in" type="T_sf__Color_92"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Button_25_op4_p2" name="text" direction="in" type="T_sf__Color_92"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Button_25_op4_p3" name="hoverText" direction="in" type="T_sf__Color_92"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="Button_25_op5" name="Draw" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="Button_25_op5_p0" name="target" direction="in" type="T_sf__RenderTarget_91"/>
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Enumeration" xmi:id="EGameOverAction_26" name="EGameOverAction" visibility="public">
+      <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="EGameOverAction_26_None" name="None"/>
+      <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="EGameOverAction_26_PlayAgain" name="PlayAgain"/>
+      <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="EGameOverAction_26_MainMenu" name="MainMenu"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="GameOverOverlay_27" name="GameOverOverlay" visibility="public">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="GameOverOverlay_27_attr0" name="m_font" visibility="private" type="T_sf__Font_83"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="GameOverOverlay_27_attr1" name="m_boardArea" visibility="private" type="T_sf__FloatRect_94"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="GameOverOverlay_27_attr2" name="m_panelArea" visibility="private" type="T_sf__FloatRect_94"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="GameOverOverlay_27_attr3" name="m_panelColor" visibility="private" type="T_sf__Color_92"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="GameOverOverlay_27_attr4" name="m_accentColor" visibility="private" type="T_sf__Color_92"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="GameOverOverlay_27_attr5" name="m_playAgainButton" visibility="private" type="Button_25" association="A_GameOverOverlay_m_playAgainButton_69" aggregation="composite">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="GameOverOverlay_27_attr5_lower" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="GameOverOverlay_27_attr5_upper" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="GameOverOverlay_27_attr6" name="m_mainMenuButton" visibility="private" type="Button_25" association="A_GameOverOverlay_m_mainMenuButton_70" aggregation="composite">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="GameOverOverlay_27_attr6_lower" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="GameOverOverlay_27_attr6_upper" value="1"/>
+      </ownedAttribute>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="GameOverOverlay_27_op0" name="GameOverOverlay" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="GameOverOverlay_27_op0_p0" name="font" direction="in" type="T_sf__Font_83"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="GameOverOverlay_27_op0_p1" name="boardArea" direction="in" type="T_sf__FloatRect_94"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="GameOverOverlay_27_op1" name="SetTheme" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="GameOverOverlay_27_op1_p0" name="theme" direction="in" type="Theme_36"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="GameOverOverlay_27_op2" name="UpdateHover" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="GameOverOverlay_27_op2_p0" name="mousePosition" direction="in" type="T_sf__Vector2i_86"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="GameOverOverlay_27_op3" name="GetClickedAction" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="GameOverOverlay_27_op3_p0" name="pixel" direction="in" type="T_sf__Vector2i_86"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="GameOverOverlay_27_op3_return" direction="return" type="EGameOverAction_26"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="GameOverOverlay_27_op4" name="Draw" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="GameOverOverlay_27_op4_p0" name="target" direction="in" type="T_sf__RenderTarget_91"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="GameOverOverlay_27_op4_p1" name="state" direction="in" type="EGameState_6"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="GameOverOverlay_27_op4_p2" name="currentPlayer" direction="in" type="EColor_5"/>
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Enumeration" xmi:id="EMenuAction_28" name="EMenuAction" visibility="public">
+      <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="EMenuAction_28_None" name="None"/>
+      <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="EMenuAction_28_Play" name="Play"/>
+      <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="EMenuAction_28_Themes" name="Themes"/>
+      <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="EMenuAction_28_Settings" name="Settings"/>
+      <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="EMenuAction_28_ToggleFullscreen" name="ToggleFullscreen"/>
+      <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="EMenuAction_28_Back" name="Back"/>
+      <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="EMenuAction_28_Exit" name="Exit"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="MenuEntry_29" name="MenuEntry" visibility="public">
+      <ownedComment xmi:type="uml:Comment" xmi:id="MenuEntry_29_c" body="struct"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="MenuEntry_29_attr0" name="label" visibility="public" type="T_std__string_80"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="MenuEntry_29_attr1" name="action" visibility="public" type="EMenuAction_28"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="MenuScreen_30" name="MenuScreen" visibility="public">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="MenuScreen_30_attr0" name="m_font" visibility="private" type="T_sf__Font_83"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="MenuScreen_30_attr1" name="m_title" visibility="private" type="T_std__string_80"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="MenuScreen_30_attr2" name="m_titleCenter" visibility="private" type="T_sf__Vector2f_89"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="MenuScreen_30_attr3" name="m_items" visibility="private" type="T_std__vector_MenuItem__95">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="MenuScreen_30_attr3_lower" value="0"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="MenuScreen_30_attr3_upper" value="-1"/>
+      </ownedAttribute>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="MenuScreen_30_op0" name="MenuScreen" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MenuScreen_30_op0_p0" name="font" direction="in" type="T_sf__Font_83"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MenuScreen_30_op0_p1" name="title" direction="in" type="T_std__string_80"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MenuScreen_30_op0_p2" name="entries" direction="in" type="MenuEntry_29">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="MenuScreen_30_op0_p2_lower" value="0"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="MenuScreen_30_op0_p2_upper" value="-1"/>
+        </ownedParameter>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MenuScreen_30_op0_p3" name="layoutSize" direction="in" type="T_sf__Vector2u_96"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="MenuScreen_30_op1" name="UpdateHover" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MenuScreen_30_op1_p0" name="mousePosition" direction="in" type="T_sf__Vector2i_86"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="MenuScreen_30_op2" name="SetItemLabel" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MenuScreen_30_op2_p0" name="action" direction="in" type="EMenuAction_28"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MenuScreen_30_op2_p1" name="label" direction="in" type="T_std__string_80"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="MenuScreen_30_op3" name="SetTheme" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MenuScreen_30_op3_p0" name="theme" direction="in" type="Theme_36"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="MenuScreen_30_op4" name="GetClickedAction" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MenuScreen_30_op4_p0" name="pixel" direction="in" type="T_sf__Vector2i_86"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MenuScreen_30_op4_return" direction="return" type="EMenuAction_28"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="MenuScreen_30_op5" name="Draw" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MenuScreen_30_op5_p0" name="target" direction="in" type="T_sf__RenderTarget_91"/>
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="MoveHistoryView_31" name="MoveHistoryView" visibility="public">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="MoveHistoryView_31_attr0" name="m_font" visibility="private" type="T_sf__Font_83"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="MoveHistoryView_31_attr1" name="m_area" visibility="private" type="T_sf__FloatRect_94"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="MoveHistoryView_31_attr2" name="m_panelColor" visibility="private" type="T_sf__Color_92"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="MoveHistoryView_31_attr3" name="m_headerColor" visibility="private" type="T_sf__Color_92"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="MoveHistoryView_31_attr4" name="m_accentColor" visibility="private" type="T_sf__Color_92"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="MoveHistoryView_31_attr5" name="m_scrollFromBottom" visibility="private" type="T_std__size_t_97"/>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="MoveHistoryView_31_op0" name="MoveHistoryView" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MoveHistoryView_31_op0_p0" name="font" direction="in" type="T_sf__Font_83"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MoveHistoryView_31_op0_p1" name="area" direction="in" type="T_sf__FloatRect_94"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="MoveHistoryView_31_op1" name="SetTheme" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MoveHistoryView_31_op1_p0" name="theme" direction="in" type="Theme_36"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="MoveHistoryView_31_op2" name="Contains" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MoveHistoryView_31_op2_p0" name="pixel" direction="in" type="T_sf__Vector2i_86"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MoveHistoryView_31_op2_return" direction="return" type="T_bool_79"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="MoveHistoryView_31_op3" name="Scroll" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MoveHistoryView_31_op3_p0" name="wheelDelta" direction="in" type="T_float_88"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MoveHistoryView_31_op3_p1" name="totalMoves" direction="in" type="T_std__size_t_97"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="MoveHistoryView_31_op4" name="ResetScroll" visibility="public">
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="MoveHistoryView_31_op5" name="Draw" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MoveHistoryView_31_op5_p0" name="target" direction="in" type="T_sf__RenderTarget_91"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MoveHistoryView_31_op5_p1" name="history" direction="in" type="MoveRecord_39">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="MoveHistoryView_31_op5_p1_lower" value="0"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="MoveHistoryView_31_op5_p1_upper" value="-1"/>
+        </ownedParameter>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="MoveHistoryView_31_op6" name="GetVisibleRowCount" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MoveHistoryView_31_op6_return" direction="return" type="T_std__size_t_97"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="MoveHistoryView_31_op7" name="GetMaxScrollOffset" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MoveHistoryView_31_op7_p0" name="totalMoves" direction="in" type="T_std__size_t_97"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MoveHistoryView_31_op7_return" direction="return" type="T_std__size_t_97"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="MoveHistoryView_31_op8" name="DrawRow" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MoveHistoryView_31_op8_p0" name="target" direction="in" type="T_sf__RenderTarget_91"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MoveHistoryView_31_op8_p1" name="moveIndex" direction="in" type="T_std__size_t_97"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MoveHistoryView_31_op8_p2" name="record" direction="in" type="MoveRecord_39"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MoveHistoryView_31_op8_p3" name="rowTop" direction="in" type="T_float_88"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MoveHistoryView_31_op8_p4" name="isLatest" direction="in" type="T_bool_79"/>
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="PieceRenderer_32" name="PieceRenderer" visibility="public">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="PieceRenderer_32_attr0" name="m_glyphFont" visibility="private" type="T_sf__Font_83"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="PieceRenderer_32_attr1" name="m_textures" visibility="private" type="T_std__map_PieceKey__sf__Texture__98">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="PieceRenderer_32_attr1_lower" value="0"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="PieceRenderer_32_attr1_upper" value="-1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="PieceRenderer_32_attr2" name="m_tallestTextureHeight" visibility="private" type="T_float_88"/>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="PieceRenderer_32_op0" name="PieceRenderer" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PieceRenderer_32_op0_p0" name="glyphFont" direction="in" type="T_sf__Font_83"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PieceRenderer_32_op0_p1" name="textureFolder" direction="in" type="T_std__string_80"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="PieceRenderer_32_op1" name="LoadTextures" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PieceRenderer_32_op1_p0" name="textureFolder" direction="in" type="T_std__string_80"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="PieceRenderer_32_op2" name="Draw" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PieceRenderer_32_op2_p0" name="target" direction="in" type="T_sf__RenderTarget_91"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PieceRenderer_32_op2_p1" name="type" direction="in" type="EPieceType_7"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PieceRenderer_32_op2_p2" name="color" direction="in" type="EColor_5"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PieceRenderer_32_op2_p3" name="squareCenter" direction="in" type="T_sf__Vector2f_89"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PieceRenderer_32_op2_p4" name="squareSize" direction="in" type="T_float_88"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="PieceRenderer_32_op3" name="DrawSprite" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PieceRenderer_32_op3_p0" name="target" direction="in" type="T_sf__RenderTarget_91"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PieceRenderer_32_op3_p1" name="texture" direction="in" type="T_sf__Texture_99"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PieceRenderer_32_op3_p2" name="squareCenter" direction="in" type="T_sf__Vector2f_89"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PieceRenderer_32_op3_p3" name="squareSize" direction="in" type="T_float_88"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="PieceRenderer_32_op4" name="DrawGlyph" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PieceRenderer_32_op4_p0" name="target" direction="in" type="T_sf__RenderTarget_91"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PieceRenderer_32_op4_p1" name="type" direction="in" type="EPieceType_7"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PieceRenderer_32_op4_p2" name="color" direction="in" type="EColor_5"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PieceRenderer_32_op4_p3" name="squareCenter" direction="in" type="T_sf__Vector2f_89"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PieceRenderer_32_op4_p4" name="squareSize" direction="in" type="T_float_88"/>
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="PlayerBarView_33" name="PlayerBarView" visibility="public">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="PlayerBarView_33_attr0" name="m_font" visibility="private" type="T_sf__Font_83"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="PlayerBarView_33_attr1" name="m_playerName" visibility="private" type="T_std__string_80"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="PlayerBarView_33_attr2" name="m_position" visibility="private" type="T_sf__Vector2f_89"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="PlayerBarView_33_attr3" name="m_size" visibility="private" type="T_sf__Vector2f_89"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="PlayerBarView_33_attr4" name="m_barColor" visibility="private" type="T_sf__Color_92"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="PlayerBarView_33_attr5" name="m_turnMarkerColor" visibility="private" type="T_sf__Color_92"/>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="PlayerBarView_33_op0" name="PlayerBarView" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PlayerBarView_33_op0_p0" name="font" direction="in" type="T_sf__Font_83"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PlayerBarView_33_op0_p1" name="playerName" direction="in" type="T_std__string_80"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PlayerBarView_33_op0_p2" name="position" direction="in" type="T_sf__Vector2f_89"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PlayerBarView_33_op0_p3" name="size" direction="in" type="T_sf__Vector2f_89"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="PlayerBarView_33_op1" name="Draw" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PlayerBarView_33_op1_p0" name="target" direction="in" type="T_sf__RenderTarget_91"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PlayerBarView_33_op1_p1" name="isActive" direction="in" type="T_bool_79"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="PlayerBarView_33_op2" name="SetColors" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PlayerBarView_33_op2_p0" name="barColor" direction="in" type="T_sf__Color_92"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PlayerBarView_33_op2_p1" name="turnMarkerColor" direction="in" type="T_sf__Color_92"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="PlayerBarView_33_op3" name="DrawPlayerName" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PlayerBarView_33_op3_p0" name="target" direction="in" type="T_sf__RenderTarget_91"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="PlayerBarView_33_op4" name="DrawTurnMarker" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PlayerBarView_33_op4_p0" name="target" direction="in" type="T_sf__RenderTarget_91"/>
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="PromotionPickerView_34" name="PromotionPickerView" visibility="public">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="PromotionPickerView_34_attr0" name="CHOICES" visibility="private" type="EPieceType_7" isStatic="true">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="PromotionPickerView_34_attr0_lower" value="0"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="PromotionPickerView_34_attr0_upper" value="-1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="PromotionPickerView_34_attr1" name="m_pieceRenderer" visibility="private" type="PieceRenderer_32" association="A_PromotionPickerView_m_pieceRenderer_71">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="PromotionPickerView_34_attr1_lower" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="PromotionPickerView_34_attr1_upper" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="PromotionPickerView_34_attr2" name="m_textFont" visibility="private" type="T_sf__Font_83"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="PromotionPickerView_34_attr3" name="m_boardArea" visibility="private" type="T_sf__FloatRect_94"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="PromotionPickerView_34_attr4" name="m_panelArea" visibility="private" type="T_sf__FloatRect_94"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="PromotionPickerView_34_attr5" name="m_panelColor" visibility="private" type="T_sf__Color_92"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="PromotionPickerView_34_attr6" name="m_choiceColor" visibility="private" type="T_sf__Color_92"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="PromotionPickerView_34_attr7" name="m_hoveredChoiceColor" visibility="private" type="T_sf__Color_92"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="PromotionPickerView_34_attr8" name="m_hoveredChoice" visibility="private" type="T_std__optional_std__size_t__100"/>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="PromotionPickerView_34_op0" name="PromotionPickerView" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PromotionPickerView_34_op0_p0" name="pieceRenderer" direction="in" type="PieceRenderer_32"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PromotionPickerView_34_op0_p1" name="textFont" direction="in" type="T_sf__Font_83"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PromotionPickerView_34_op0_p2" name="boardArea" direction="in" type="T_sf__FloatRect_94"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="PromotionPickerView_34_op1" name="UpdateHover" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PromotionPickerView_34_op1_p0" name="mousePosition" direction="in" type="T_sf__Vector2i_86"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="PromotionPickerView_34_op2" name="SetColors" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PromotionPickerView_34_op2_p0" name="panelColor" direction="in" type="T_sf__Color_92"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PromotionPickerView_34_op2_p1" name="choiceColor" direction="in" type="T_sf__Color_92"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PromotionPickerView_34_op2_p2" name="hoveredChoiceColor" direction="in" type="T_sf__Color_92"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="PromotionPickerView_34_op3" name="GetClickedType" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PromotionPickerView_34_op3_p0" name="pixel" direction="in" type="T_sf__Vector2i_86"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PromotionPickerView_34_op3_return" direction="return" type="EPieceType_7"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="PromotionPickerView_34_op4" name="Draw" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PromotionPickerView_34_op4_p0" name="target" direction="in" type="T_sf__RenderTarget_91"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PromotionPickerView_34_op4_p1" name="color" direction="in" type="EColor_5"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="PromotionPickerView_34_op5" name="GetChoiceArea" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PromotionPickerView_34_op5_p0" name="index" direction="in" type="T_std__size_t_97"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PromotionPickerView_34_op5_return" direction="return" type="T_sf__FloatRect_94"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="PromotionPickerView_34_op6" name="FindChoice" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PromotionPickerView_34_op6_p0" name="pixel" direction="in" type="T_sf__Vector2i_86"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="PromotionPickerView_34_op6_return" direction="return" type="T_std__optional_std__size_t__100"/>
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Enumeration" xmi:id="ETheme_35" name="ETheme" visibility="public">
+      <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="ETheme_35_Minecraft" name="Minecraft"/>
+      <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="ETheme_35_Classic" name="Classic"/>
+      <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="ETheme_35_Neon" name="Neon"/>
+      <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="ETheme_35_Ocean" name="Ocean"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="Theme_36" name="Theme" visibility="public">
+      <ownedComment xmi:type="uml:Comment" xmi:id="Theme_36_c" body="struct"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Theme_36_attr0" name="id" visibility="public" type="ETheme_35"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Theme_36_attr1" name="name" visibility="public" type="T_const_char__101"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Theme_36_attr2" name="pieceFolder" visibility="public" type="T_const_char__101"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Theme_36_attr3" name="lightSquare" visibility="public" type="T_sf__Color_92"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Theme_36_attr4" name="darkSquare" visibility="public" type="T_sf__Color_92"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Theme_36_attr5" name="lastMove" visibility="public" type="T_sf__Color_92"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Theme_36_attr6" name="selectedSquare" visibility="public" type="T_sf__Color_92"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Theme_36_attr7" name="checkSquare" visibility="public" type="T_sf__Color_92"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Theme_36_attr8" name="moveHint" visibility="public" type="T_sf__Color_92"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Theme_36_attr9" name="backgroundBase" visibility="public" type="T_sf__Color_92"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Theme_36_attr10" name="backgroundNoiseRange" visibility="public" type="T_unsigned_int_102"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Theme_36_attr11" name="playerBar" visibility="public" type="T_sf__Color_92"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Theme_36_attr12" name="turnMarker" visibility="public" type="T_sf__Color_92"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Theme_36_attr13" name="statusBar" visibility="public" type="T_sf__Color_92"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Theme_36_attr14" name="buttonFill" visibility="public" type="T_sf__Color_92"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Theme_36_attr15" name="buttonHoverFill" visibility="public" type="T_sf__Color_92"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Theme_36_attr16" name="buttonText" visibility="public" type="T_sf__Color_92"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Theme_36_attr17" name="buttonHoverText" visibility="public" type="T_sf__Color_92"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="ThemePickerScreen_37" name="ThemePickerScreen" visibility="public">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="ThemePickerScreen_37_attr0" name="m_menuFont" visibility="private" type="T_sf__Font_83"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="ThemePickerScreen_37_attr1" name="m_titleCenter" visibility="private" type="T_sf__Vector2f_89"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="ThemePickerScreen_37_attr2" name="m_subtitleCenter" visibility="private" type="T_sf__Vector2f_89"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="ThemePickerScreen_37_attr3" name="m_cards" visibility="private" type="T_std__vector_ThemeCard__103">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="ThemePickerScreen_37_attr3_lower" value="0"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="ThemePickerScreen_37_attr3_upper" value="-1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="ThemePickerScreen_37_attr4" name="m_backButton" visibility="private" type="Button_25" association="A_ThemePickerScreen_m_backButton_72" aggregation="composite">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="ThemePickerScreen_37_attr4_lower" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="ThemePickerScreen_37_attr4_upper" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="ThemePickerScreen_37_attr5" name="m_activeTheme" visibility="private" type="ETheme_35"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="ThemePickerScreen_37_attr6" name="m_hoveredCard" visibility="private" type="T_std__optional_std__size_t__100"/>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="ThemePickerScreen_37_op0" name="ThemePickerScreen" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="ThemePickerScreen_37_op0_p0" name="menuFont" direction="in" type="T_sf__Font_83"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="ThemePickerScreen_37_op0_p1" name="symbolFont" direction="in" type="T_sf__Font_83"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="ThemePickerScreen_37_op0_p2" name="layoutSize" direction="in" type="T_sf__Vector2u_96"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="ThemePickerScreen_37_op1" name="SetActiveTheme" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="ThemePickerScreen_37_op1_p0" name="theme" direction="in" type="ETheme_35"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="ThemePickerScreen_37_op2" name="UpdateHover" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="ThemePickerScreen_37_op2_p0" name="mousePosition" direction="in" type="T_sf__Vector2i_86"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="ThemePickerScreen_37_op3" name="GetClickedTheme" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="ThemePickerScreen_37_op3_p0" name="pixel" direction="in" type="T_sf__Vector2i_86"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="ThemePickerScreen_37_op3_return" direction="return" type="ETheme_35"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="ThemePickerScreen_37_op4" name="IsBackClicked" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="ThemePickerScreen_37_op4_p0" name="pixel" direction="in" type="T_sf__Vector2i_86"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="ThemePickerScreen_37_op4_return" direction="return" type="T_bool_79"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="ThemePickerScreen_37_op5" name="Draw" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="ThemePickerScreen_37_op5_p0" name="target" direction="in" type="T_sf__RenderTarget_91"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="ThemePickerScreen_37_op6" name="DrawCard" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="ThemePickerScreen_37_op6_p0" name="target" direction="in" type="T_sf__RenderTarget_91"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="ThemePickerScreen_37_op6_p1" name="card" direction="in" type="T_ThemeCard_104"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="ThemePickerScreen_37_op6_p2" name="isActive" direction="in" type="T_bool_79"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="ThemePickerScreen_37_op6_p3" name="isHovered" direction="in" type="T_bool_79"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="ThemePickerScreen_37_op7" name="DrawMiniBoard" visibility="private">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="ThemePickerScreen_37_op7_p0" name="target" direction="in" type="T_sf__RenderTarget_91"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="ThemePickerScreen_37_op7_p1" name="card" direction="in" type="T_ThemeCard_104"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="ThemePickerScreen_37_op7_p2" name="palette" direction="in" type="Theme_36"/>
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="TiledBackground_38" name="TiledBackground" visibility="public">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="TiledBackground_38_attr0" name="m_tiles" visibility="private" type="T_sf__VertexArray_105"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="TiledBackground_38_attr1" name="m_lastArea" visibility="private" type="T_sf__FloatRect_94"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="TiledBackground_38_attr2" name="m_baseColor" visibility="private" type="T_sf__Color_92"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="TiledBackground_38_attr3" name="m_noiseRange" visibility="private" type="T_unsigned_int_102"/>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="TiledBackground_38_op0" name="TiledBackground" visibility="public">
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="TiledBackground_38_op1" name="Cover" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="TiledBackground_38_op1_p0" name="area" direction="in" type="T_sf__FloatRect_94"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="TiledBackground_38_op2" name="SetPalette" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="TiledBackground_38_op2_p0" name="baseColor" direction="in" type="T_sf__Color_92"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="TiledBackground_38_op2_p1" name="noiseRange" direction="in" type="T_unsigned_int_102"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="TiledBackground_38_op3" name="Draw" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="TiledBackground_38_op3_p0" name="target" direction="in" type="T_sf__RenderTarget_91"/>
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="MoveRecord_39" name="MoveRecord" visibility="public">
+      <ownedComment xmi:type="uml:Comment" xmi:id="MoveRecord_39_c" body="struct"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="MoveRecord_39_attr0" name="from" visibility="public" type="Position_11"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="MoveRecord_39_attr1" name="to" visibility="public" type="Position_11"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="MoveRecord_39_attr2" name="durationSeconds" visibility="public" type="T_float_88"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="UIGameListener_40" name="UIGameListener" visibility="public">
+      <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="UIGameListener_40_realizes_IGameListener" client="UIGameListener_40" supplier="IGameListener_9" contract="IGameListener_9"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="UIGameListener_40_attr0" name="m_lastMove" visibility="private" type="T_UIGameListener__Move_106"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="UIGameListener_40_attr1" name="m_history" visibility="private" type="MoveRecord_39" association="A_UIGameListener_m_history_73" aggregation="composite">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="UIGameListener_40_attr1_lower" value="0"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="UIGameListener_40_attr1_upper" value="-1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="UIGameListener_40_attr2" name="m_turnClock" visibility="private" type="T_sf__Clock_85"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="UIGameListener_40_attr3" name="m_promotionRequired" visibility="private" type="T_bool_79"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="UIGameListener_40_attr4" name="m_promotionPosition" visibility="private" type="Position_11"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="UIGameListener_40_attr5" name="m_isInCheck" visibility="private" type="T_bool_79"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="UIGameListener_40_attr6" name="m_colorInCheck" visibility="private" type="EColor_5"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="UIGameListener_40_attr7" name="m_isGameOver" visibility="private" type="T_bool_79"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="UIGameListener_40_attr8" name="m_finalState" visibility="private" type="EGameState_6"/>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="UIGameListener_40_op0" name="OnMoveMade" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="UIGameListener_40_op0_p0" name="from" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="UIGameListener_40_op0_p1" name="to" direction="in" type="Position_11"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="UIGameListener_40_op1" name="OnPawnPromotionRequired" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="UIGameListener_40_op1_p0" name="position" direction="in" type="Position_11"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="UIGameListener_40_op2" name="OnCheck" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="UIGameListener_40_op2_p0" name="colorInCheck" direction="in" type="EColor_5"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="UIGameListener_40_op3" name="OnGameOver" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="UIGameListener_40_op3_p0" name="finalState" direction="in" type="EGameState_6"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="UIGameListener_40_op4" name="OnGameRestarted" visibility="public">
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="UIGameListener_40_op5" name="GetLastMove" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="UIGameListener_40_op5_return" direction="return" type="T_UIGameListener__Move_106"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="UIGameListener_40_op6" name="GetMoveHistory" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="UIGameListener_40_op6_return" direction="return" type="MoveRecord_39">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="UIGameListener_40_op6_return_lower" value="0"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="UIGameListener_40_op6_return_upper" value="-1"/>
+        </ownedParameter>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="UIGameListener_40_op7" name="IsPromotionRequired" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="UIGameListener_40_op7_return" direction="return" type="T_bool_79"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="UIGameListener_40_op8" name="GetPromotionPosition" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="UIGameListener_40_op8_return" direction="return" type="Position_11"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="UIGameListener_40_op9" name="IsInCheck" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="UIGameListener_40_op9_return" direction="return" type="T_bool_79"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="UIGameListener_40_op10" name="GetColorInCheck" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="UIGameListener_40_op10_return" direction="return" type="EColor_5"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="UIGameListener_40_op11" name="IsGameOver" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="UIGameListener_40_op11_return" direction="return" type="T_bool_79"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="UIGameListener_40_op12" name="GetFinalGameState" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="UIGameListener_40_op12_return" direction="return" type="EGameState_6"/>
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="A_App_m_game_53" memberEnd="App_23_attr0 A_App_m_game_53_end">
+      <ownedEnd xmi:type="uml:Property" xmi:id="A_App_m_game_53_end" type="App_23" association="A_App_m_game_53"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="A_App_m_listener_54" memberEnd="App_23_attr1 A_App_m_listener_54_end">
+      <ownedEnd xmi:type="uml:Property" xmi:id="A_App_m_listener_54_end" type="App_23" association="A_App_m_listener_54"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="A_App_m_pieceRenderer_55" memberEnd="App_23_attr5 A_App_m_pieceRenderer_55_end">
+      <ownedEnd xmi:type="uml:Property" xmi:id="A_App_m_pieceRenderer_55_end" type="App_23" association="A_App_m_pieceRenderer_55"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="A_App_m_background_56" memberEnd="App_23_attr6 A_App_m_background_56_end">
+      <ownedEnd xmi:type="uml:Property" xmi:id="A_App_m_background_56_end" type="App_23" association="A_App_m_background_56"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="A_App_m_boardView_57" memberEnd="App_23_attr7 A_App_m_boardView_57_end">
+      <ownedEnd xmi:type="uml:Property" xmi:id="A_App_m_boardView_57_end" type="App_23" association="A_App_m_boardView_57"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="A_App_m_promotionPicker_58" memberEnd="App_23_attr8 A_App_m_promotionPicker_58_end">
+      <ownedEnd xmi:type="uml:Property" xmi:id="A_App_m_promotionPicker_58_end" type="App_23" association="A_App_m_promotionPicker_58"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="A_App_m_gameOverOverlay_59" memberEnd="App_23_attr9 A_App_m_gameOverOverlay_59_end">
+      <ownedEnd xmi:type="uml:Property" xmi:id="A_App_m_gameOverOverlay_59_end" type="App_23" association="A_App_m_gameOverOverlay_59"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="A_App_m_blackBar_60" memberEnd="App_23_attr10 A_App_m_blackBar_60_end">
+      <ownedEnd xmi:type="uml:Property" xmi:id="A_App_m_blackBar_60_end" type="App_23" association="A_App_m_blackBar_60"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="A_App_m_whiteBar_61" memberEnd="App_23_attr11 A_App_m_whiteBar_61_end">
+      <ownedEnd xmi:type="uml:Property" xmi:id="A_App_m_whiteBar_61_end" type="App_23" association="A_App_m_whiteBar_61"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="A_App_m_moveHistory_62" memberEnd="App_23_attr12 A_App_m_moveHistory_62_end">
+      <ownedEnd xmi:type="uml:Property" xmi:id="A_App_m_moveHistory_62_end" type="App_23" association="A_App_m_moveHistory_62"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="A_App_m_themeButton_63" memberEnd="App_23_attr13 A_App_m_themeButton_63_end">
+      <ownedEnd xmi:type="uml:Property" xmi:id="A_App_m_themeButton_63_end" type="App_23" association="A_App_m_themeButton_63"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="A_App_m_exitButton_64" memberEnd="App_23_attr14 A_App_m_exitButton_64_end">
+      <ownedEnd xmi:type="uml:Property" xmi:id="A_App_m_exitButton_64_end" type="App_23" association="A_App_m_exitButton_64"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="A_App_m_mainMenu_65" memberEnd="App_23_attr15 A_App_m_mainMenu_65_end">
+      <ownedEnd xmi:type="uml:Property" xmi:id="A_App_m_mainMenu_65_end" type="App_23" association="A_App_m_mainMenu_65"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="A_App_m_settingsMenu_66" memberEnd="App_23_attr16 A_App_m_settingsMenu_66_end">
+      <ownedEnd xmi:type="uml:Property" xmi:id="A_App_m_settingsMenu_66_end" type="App_23" association="A_App_m_settingsMenu_66"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="A_App_m_themePicker_67" memberEnd="App_23_attr17 A_App_m_themePicker_67_end">
+      <ownedEnd xmi:type="uml:Property" xmi:id="A_App_m_themePicker_67_end" type="App_23" association="A_App_m_themePicker_67"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="A_BoardView_m_pieceRenderer_68" memberEnd="BoardView_24_attr1 A_BoardView_m_pieceRenderer_68_end">
+      <ownedEnd xmi:type="uml:Property" xmi:id="A_BoardView_m_pieceRenderer_68_end" type="BoardView_24" association="A_BoardView_m_pieceRenderer_68"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="A_GameOverOverlay_m_playAgainButton_69" memberEnd="GameOverOverlay_27_attr5 A_GameOverOverlay_m_playAgainButton_69_end">
+      <ownedEnd xmi:type="uml:Property" xmi:id="A_GameOverOverlay_m_playAgainButton_69_end" type="GameOverOverlay_27" association="A_GameOverOverlay_m_playAgainButton_69"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="A_GameOverOverlay_m_mainMenuButton_70" memberEnd="GameOverOverlay_27_attr6 A_GameOverOverlay_m_mainMenuButton_70_end">
+      <ownedEnd xmi:type="uml:Property" xmi:id="A_GameOverOverlay_m_mainMenuButton_70_end" type="GameOverOverlay_27" association="A_GameOverOverlay_m_mainMenuButton_70"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="A_PromotionPickerView_m_pieceRenderer_71" memberEnd="PromotionPickerView_34_attr1 A_PromotionPickerView_m_pieceRenderer_71_end">
+      <ownedEnd xmi:type="uml:Property" xmi:id="A_PromotionPickerView_m_pieceRenderer_71_end" type="PromotionPickerView_34" association="A_PromotionPickerView_m_pieceRenderer_71"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="A_ThemePickerScreen_m_backButton_72" memberEnd="ThemePickerScreen_37_attr4 A_ThemePickerScreen_m_backButton_72_end">
+      <ownedEnd xmi:type="uml:Property" xmi:id="A_ThemePickerScreen_m_backButton_72_end" type="ThemePickerScreen_37" association="A_ThemePickerScreen_m_backButton_72"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="A_UIGameListener_m_history_73" memberEnd="UIGameListener_40_attr1 A_UIGameListener_m_history_73_end">
+      <ownedEnd xmi:type="uml:Property" xmi:id="A_UIGameListener_m_history_73_end" type="UIGameListener_40" association="A_UIGameListener_m_history_73"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Usage" xmi:id="dep_BoardView_IGame" name="reads" client="BoardView_24" supplier="IGame_8"/>
+    <packagedElement xmi:type="uml:Usage" xmi:id="dep_MoveHistoryView_MoveRecord" name="shows" client="MoveHistoryView_31" supplier="MoveRecord_39"/>
+    <packagedElement xmi:type="uml:Usage" xmi:id="dep_App_Theme" name="applies" client="App_23" supplier="Theme_36"/>
+    <packagedElement xmi:type="uml:Usage" xmi:id="dep_MenuScreen_MenuEntry" name="uses" client="MenuScreen_30" supplier="MenuEntry_29"/>
+    <packagedElement xmi:type="uml:Usage" xmi:id="dep_GameOverOverlay_EGameOverAction" name="returns" client="GameOverOverlay_27" supplier="EGameOverAction_26"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Package" xmi:id="pkg_ChessTests" name="ChessTests (GTest + GMock)">
+    <packagedElement xmi:type="uml:Class" xmi:id="Move_41" name="Move" visibility="public">
+      <ownedComment xmi:type="uml:Comment" xmi:id="Move_41_c" body="struct"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Move_41_attr0" name="from" visibility="public" type="T_const_char__101"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="Move_41_attr1" name="to" visibility="public" type="T_const_char__101"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="MockGameListener_42" name="MockGameListener" visibility="public">
+      <interfaceRealization xmi:type="uml:InterfaceRealization" xmi:id="MockGameListener_42_realizes_IGameListener" client="MockGameListener_42" supplier="IGameListener_9" contract="IGameListener_9"/>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="MockGameListener_42_op0" name="OnMoveMade" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MockGameListener_42_op0_p0" name="from" direction="in" type="Position_11"/>
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MockGameListener_42_op0_p1" name="to" direction="in" type="Position_11"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="MockGameListener_42_op1" name="OnPawnPromotionRequired" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MockGameListener_42_op1_p0" name="position" direction="in" type="Position_11"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="MockGameListener_42_op2" name="OnCheck" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MockGameListener_42_op2_p0" name="colorInCheck" direction="in" type="EColor_5"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="MockGameListener_42_op3" name="OnGameOver" visibility="public">
+        <ownedParameter xmi:type="uml:Parameter" xmi:id="MockGameListener_42_op3_p0" name="finalState" direction="in" type="EGameState_6"/>
+      </ownedOperation>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="MockGameListener_42_op4" name="OnGameRestarted" visibility="public">
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="PiecePlacement_43" name="PiecePlacement" visibility="public">
+      <ownedComment xmi:type="uml:Comment" xmi:id="PiecePlacement_43_c" body="struct"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="PiecePlacement_43_attr0" name="square" visibility="public" type="T_const_char__101"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="PiecePlacement_43_attr1" name="type" visibility="public" type="EPieceType_7"/>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="PiecePlacement_43_attr2" name="color" visibility="public" type="EColor_5"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="BoardTests_44" name="BoardTests" visibility="public">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="BoardTests_44_attr0" name="m_board" visibility="public" type="Board_13" association="A_BoardTests_m_board_74" aggregation="composite">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="BoardTests_44_attr0_lower" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="BoardTests_44_attr0_upper" value="1"/>
+      </ownedAttribute>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="CheckAndCheckmateTests_45" name="CheckAndCheckmateTests" visibility="public">
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="DrawTests_46" name="DrawTests" visibility="public">
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="ExceptionTests_47" name="ExceptionTests" visibility="public">
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="GameObserverPatternTests_48" name="GameObserverPatternTests" visibility="public">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="GameObserverPatternTests_48_attr0" name="m_game" visibility="protected" type="IGame_8" association="A_GameObserverPatternTests_m_game_75">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="GameObserverPatternTests_48_attr0_lower" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="GameObserverPatternTests_48_attr0_upper" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:type="uml:Property" xmi:id="GameObserverPatternTests_48_attr1" name="m_mockListener" visibility="protected" type="MockGameListener_42" association="A_GameObserverPatternTests_m_mockListener_76">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="GameObserverPatternTests_48_attr1_lower" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="GameObserverPatternTests_48_attr1_upper" value="1"/>
+      </ownedAttribute>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="GameObserverPatternTests_48_op0" name="SetUp" visibility="protected">
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Class" xmi:id="PieceTests_49" name="PieceTests" visibility="public">
+      <ownedAttribute xmi:type="uml:Property" xmi:id="PieceTests_49_attr0" name="m_board" visibility="public" type="Board_13" association="A_PieceTests_m_board_77" aggregation="composite">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="PieceTests_49_attr0_lower" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="PieceTests_49_attr0_upper" value="1"/>
+      </ownedAttribute>
+      <ownedOperation xmi:type="uml:Operation" xmi:id="PieceTests_49_op0" name="SetUp" visibility="public">
+      </ownedOperation>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="A_BoardTests_m_board_74" memberEnd="BoardTests_44_attr0 A_BoardTests_m_board_74_end">
+      <ownedEnd xmi:type="uml:Property" xmi:id="A_BoardTests_m_board_74_end" type="BoardTests_44" association="A_BoardTests_m_board_74"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="A_GameObserverPatternTests_m_game_75" memberEnd="GameObserverPatternTests_48_attr0 A_GameObserverPatternTests_m_game_75_end">
+      <ownedEnd xmi:type="uml:Property" xmi:id="A_GameObserverPatternTests_m_game_75_end" type="GameObserverPatternTests_48" association="A_GameObserverPatternTests_m_game_75"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="A_GameObserverPatternTests_m_mockListener_76" memberEnd="GameObserverPatternTests_48_attr1 A_GameObserverPatternTests_m_mockListener_76_end">
+      <ownedEnd xmi:type="uml:Property" xmi:id="A_GameObserverPatternTests_m_mockListener_76_end" type="GameObserverPatternTests_48" association="A_GameObserverPatternTests_m_mockListener_76"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="A_PieceTests_m_board_77" memberEnd="PieceTests_49_attr0 A_PieceTests_m_board_77_end">
+      <ownedEnd xmi:type="uml:Property" xmi:id="A_PieceTests_m_board_77_end" type="PieceTests_49" association="A_PieceTests_m_board_77"/>
+    </packagedElement>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Package" xmi:id="pkg_UseCases" name="Chess Game (use cases)">
+    <packagedElement xmi:type="uml:Actor" xmi:id="actor_Player" name="Player"/>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc_startGame" name="Player starts a new game">
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc_makeMove" name="Player makes a move">
+      <include xmi:type="uml:Include" xmi:id="inc_makeMove_selectPiece" addition="uc_selectPiece"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc_selectPiece" name="Player selects a piece and sees its legal moves">
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc_promotePawn" name="Player promotes a pawn">
+      <extend xmi:type="uml:Extend" xmi:id="ext_promotePawn_makeMove" name="pawn reaches the last rank" extendedCase="uc_makeMove"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc_seeState" name="Player sees the game state">
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc_seeHistory" name="Player sees the move history">
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc_gameOverChoice" name="Player plays again or returns to the menu">
+      <extend xmi:type="uml:Extend" xmi:id="ext_gameOverChoice_makeMove" name="checkmate, stalemate or draw" extendedCase="uc_makeMove"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc_restartGame" name="Player restarts the game">
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc_chooseTheme" name="Player chooses a theme">
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc_backToMenu" name="Player returns to the main menu">
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc_toggleFullscreen" name="Player toggles fullscreen">
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc_exitApp" name="Player exits the application">
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="assoc_Player_startGame" memberEnd="assoc_Player_startGame_a assoc_Player_startGame_u">
+      <ownedEnd xmi:type="uml:Property" xmi:id="assoc_Player_startGame_a" type="actor_Player" association="assoc_Player_startGame"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="assoc_Player_startGame_u" type="uc_startGame" association="assoc_Player_startGame"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="assoc_Player_makeMove" memberEnd="assoc_Player_makeMove_a assoc_Player_makeMove_u">
+      <ownedEnd xmi:type="uml:Property" xmi:id="assoc_Player_makeMove_a" type="actor_Player" association="assoc_Player_makeMove"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="assoc_Player_makeMove_u" type="uc_makeMove" association="assoc_Player_makeMove"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="assoc_Player_seeState" memberEnd="assoc_Player_seeState_a assoc_Player_seeState_u">
+      <ownedEnd xmi:type="uml:Property" xmi:id="assoc_Player_seeState_a" type="actor_Player" association="assoc_Player_seeState"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="assoc_Player_seeState_u" type="uc_seeState" association="assoc_Player_seeState"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="assoc_Player_seeHistory" memberEnd="assoc_Player_seeHistory_a assoc_Player_seeHistory_u">
+      <ownedEnd xmi:type="uml:Property" xmi:id="assoc_Player_seeHistory_a" type="actor_Player" association="assoc_Player_seeHistory"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="assoc_Player_seeHistory_u" type="uc_seeHistory" association="assoc_Player_seeHistory"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="assoc_Player_restartGame" memberEnd="assoc_Player_restartGame_a assoc_Player_restartGame_u">
+      <ownedEnd xmi:type="uml:Property" xmi:id="assoc_Player_restartGame_a" type="actor_Player" association="assoc_Player_restartGame"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="assoc_Player_restartGame_u" type="uc_restartGame" association="assoc_Player_restartGame"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="assoc_Player_chooseTheme" memberEnd="assoc_Player_chooseTheme_a assoc_Player_chooseTheme_u">
+      <ownedEnd xmi:type="uml:Property" xmi:id="assoc_Player_chooseTheme_a" type="actor_Player" association="assoc_Player_chooseTheme"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="assoc_Player_chooseTheme_u" type="uc_chooseTheme" association="assoc_Player_chooseTheme"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="assoc_Player_backToMenu" memberEnd="assoc_Player_backToMenu_a assoc_Player_backToMenu_u">
+      <ownedEnd xmi:type="uml:Property" xmi:id="assoc_Player_backToMenu_a" type="actor_Player" association="assoc_Player_backToMenu"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="assoc_Player_backToMenu_u" type="uc_backToMenu" association="assoc_Player_backToMenu"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="assoc_Player_toggleFullscreen" memberEnd="assoc_Player_toggleFullscreen_a assoc_Player_toggleFullscreen_u">
+      <ownedEnd xmi:type="uml:Property" xmi:id="assoc_Player_toggleFullscreen_a" type="actor_Player" association="assoc_Player_toggleFullscreen"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="assoc_Player_toggleFullscreen_u" type="uc_toggleFullscreen" association="assoc_Player_toggleFullscreen"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="assoc_Player_exitApp" memberEnd="assoc_Player_exitApp_a assoc_Player_exitApp_u">
+      <ownedEnd xmi:type="uml:Property" xmi:id="assoc_Player_exitApp_a" type="actor_Player" association="assoc_Player_exitApp"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="assoc_Player_exitApp_u" type="uc_exitApp" association="assoc_Player_exitApp"/>
+    </packagedElement>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Package" xmi:id="pkg_Types" name="External types">
+    <packagedElement xmi:type="uml:DataType" xmi:id="T_EScreen_84" name="EScreen"/>
+    <packagedElement xmi:type="uml:DataType" xmi:id="T_MoveAnimation_93" name="MoveAnimation"/>
+    <packagedElement xmi:type="uml:DataType" xmi:id="T_ThemeCard_104" name="ThemeCard"/>
+    <packagedElement xmi:type="uml:DataType" xmi:id="T_UIGameListener__Move_106" name="UIGameListener::Move"/>
+    <packagedElement xmi:type="uml:DataType" xmi:id="T_bool_79" name="bool"/>
+    <packagedElement xmi:type="uml:DataType" xmi:id="T_const_char__101" name="const char*"/>
+    <packagedElement xmi:type="uml:DataType" xmi:id="T_float_88" name="float"/>
+    <packagedElement xmi:type="uml:DataType" xmi:id="T_int_78" name="int"/>
+    <packagedElement xmi:type="uml:DataType" xmi:id="T_sf__Clock_85" name="sf::Clock"/>
+    <packagedElement xmi:type="uml:DataType" xmi:id="T_sf__Color_92" name="sf::Color"/>
+    <packagedElement xmi:type="uml:DataType" xmi:id="T_sf__FloatRect_94" name="sf::FloatRect"/>
+    <packagedElement xmi:type="uml:DataType" xmi:id="T_sf__Font_83" name="sf::Font"/>
+    <packagedElement xmi:type="uml:DataType" xmi:id="T_sf__Keyboard__Key_87" name="sf::Keyboard::Key"/>
+    <packagedElement xmi:type="uml:DataType" xmi:id="T_sf__RenderTarget_91" name="sf::RenderTarget"/>
+    <packagedElement xmi:type="uml:DataType" xmi:id="T_sf__RenderWindow_82" name="sf::RenderWindow"/>
+    <packagedElement xmi:type="uml:DataType" xmi:id="T_sf__Texture_99" name="sf::Texture"/>
+    <packagedElement xmi:type="uml:DataType" xmi:id="T_sf__Vector2f_89" name="sf::Vector2f"/>
+    <packagedElement xmi:type="uml:DataType" xmi:id="T_sf__Vector2i_86" name="sf::Vector2i"/>
+    <packagedElement xmi:type="uml:DataType" xmi:id="T_sf__Vector2u_96" name="sf::Vector2u"/>
+    <packagedElement xmi:type="uml:DataType" xmi:id="T_sf__VertexArray_105" name="sf::VertexArray"/>
+    <packagedElement xmi:type="uml:DataType" xmi:id="T_std__map_PieceKey__sf__Texture__98" name="std::map&lt;PieceKey, sf::Texture&gt;"/>
+    <packagedElement xmi:type="uml:DataType" xmi:id="T_std__map_std__string__int__81" name="std::map&lt;std::string, int&gt;"/>
+    <packagedElement xmi:type="uml:DataType" xmi:id="T_std__optional_std__size_t__100" name="std::optional&lt;std::size_t&gt;"/>
+    <packagedElement xmi:type="uml:DataType" xmi:id="T_std__size_t_97" name="std::size_t"/>
+    <packagedElement xmi:type="uml:DataType" xmi:id="T_std__string_80" name="std::string"/>
+    <packagedElement xmi:type="uml:DataType" xmi:id="T_std__vector_MenuItem__95" name="std::vector&lt;MenuItem&gt;"/>
+    <packagedElement xmi:type="uml:DataType" xmi:id="T_std__vector_MoveAnimation__90" name="std::vector&lt;MoveAnimation&gt;"/>
+    <packagedElement xmi:type="uml:DataType" xmi:id="T_std__vector_ThemeCard__103" name="std::vector&lt;ThemeCard&gt;"/>
+    <packagedElement xmi:type="uml:DataType" xmi:id="T_unsigned_int_102" name="unsigned int"/>
+  </packagedElement>
+</uml:Model>
+</xmi:XMI>
