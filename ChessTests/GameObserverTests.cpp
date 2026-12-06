@@ -2,17 +2,8 @@
 #include <gmock/gmock.h>
 
 #include "IGame.h"
-
-// Mock implementation of IGameListener for testing the Observer pattern
-class MockGameListener : public IGameListener
-{
-public:
-	MOCK_METHOD(void, OnMoveMade, (Position from, Position to), (override));
-	MOCK_METHOD(void, OnPawnPromotionRequired, (Position position), (override));
-	MOCK_METHOD(void, OnCheck, (EColor colorInCheck), (override));
-	MOCK_METHOD(void, OnGameOver, (EGameState finalState), (override));
-	MOCK_METHOD(void, OnGameRestarted, (), (override));
-};
+// The one mock of IGameListener, shared by all the Observer tests.
+#include "MockGameListener.h"
 
 // Test group for Observer pattern implementation
 class GameObserverPatternTests : public ::testing::Test
