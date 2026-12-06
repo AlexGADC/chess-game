@@ -63,7 +63,6 @@ public:
 		m_finalState = EGameState::Playing;
 	}
 
-	// Getters for UI state
 	const std::optional<Move>& GetLastMove() const
 	{
 		return m_lastMove;
@@ -109,15 +108,12 @@ private:
 	std::vector<MoveRecord> m_history;
 	sf::Clock m_turnClock;
 
-	// Promotion state
 	bool m_promotionRequired = false;
 	std::optional<Position> m_promotionPosition;
 
-	// Check state
 	bool m_isInCheck = false;
 	EColor m_colorInCheck = EColor::White;
 
-	// Game over state
 	bool m_isGameOver = false;
 	EGameState m_finalState = EGameState::Playing;
 };

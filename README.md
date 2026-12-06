@@ -24,7 +24,8 @@ API-ul se schimba doar cu acordul intregii echipe.
 | `ChessLogic/` | `Game` (ture, stari, Observer), `Board` (tabla si mutarile legale), `Piece` si cele 6 piese |
 | `ChessUI/` | `App` (ferestre si meniuri), `BoardView`, `PromotionPickerView`, `PlayerBarView`, `UIGameListener` |
 | `ChessTests/` | `GameTest`, `GameListenerTest` (cu `MockGameListener`), `BoardTest`, `PieceTest` |
-| `docs/UML.md` | Diagrama Use Case si diagrama de clase (API-ul evidentiat) |
+| `docs/ChessDiagrams.vpp` | Diagramele in Visual Paradigm: Use Case si diagrama de clase (API-ul evidentiat) |
+| `docs/UML.md` | Diagrama Use Case in Mermaid si explicatii despre design |
 
 ## Ce stie jocul
 

@@ -3,14 +3,12 @@
 #include "Board.h"
 #include "TestHelpers.h"
 
-// Test group for Board class
 class BoardTests : public ::testing::Test
 {
 public:
 	Board m_board;
 };
 
-// Test that board is initialized correctly
 TEST_F(BoardTests, NewBoardHasAllPieces)
 {
 	m_board.Reset();
@@ -54,7 +52,6 @@ TEST_F(BoardTests, NewBoardHasAllPieces)
 	ExpectPiece(m_board, "h8", EPieceType::Rook, EColor::Black);
 }
 
-// Test that empty squares are truly empty
 TEST_F(BoardTests, ClearedBoardIsEmpty)
 {
 	m_board.Clear();
@@ -69,7 +66,6 @@ TEST_F(BoardTests, ClearedBoardIsEmpty)
 	}
 }
 
-// Test that pieces can be placed on the board
 TEST_F(BoardTests, PiecesCanBePlaced)
 {
 	m_board.Clear();
@@ -83,7 +79,6 @@ TEST_F(BoardTests, PiecesCanBePlaced)
 	EXPECT_EQ(piece->GetColor(), EColor::White);
 }
 
-// Test that a piece can be moved on the board
 TEST_F(BoardTests, PiecesCanBeMoved)
 {
 	m_board.Clear();
@@ -103,7 +98,6 @@ TEST_F(BoardTests, PiecesCanBeMoved)
 	EXPECT_EQ(m_board.GetPiece(to)->GetType(), EPieceType::Pawn);
 }
 
-// Test that a piece remembers if it has moved
 TEST_F(BoardTests, PieceTracksWhetherItHasMoved)
 {
 	m_board.Clear();
@@ -121,7 +115,6 @@ TEST_F(BoardTests, PieceTracksWhetherItHasMoved)
 	EXPECT_TRUE(movedPawn->HasMoved());
 }
 
-// Test finding the king
 TEST_F(BoardTests, FindKingOnBoard)
 {
 	m_board.Clear();
@@ -141,7 +134,6 @@ TEST_F(BoardTests, FindKingOnBoard)
 	EXPECT_EQ(blackPosOpt.value(), At("e8"));
 }
 
-// Test en passant target tracking
 TEST_F(BoardTests, EnPassantTargetTracking)
 {
 	m_board.Clear();
@@ -163,7 +155,6 @@ TEST_F(BoardTests, EnPassantTargetTracking)
 	EXPECT_EQ(enPassant.value(), At("e3"));
 }
 
-// Test is outside check
 TEST_F(BoardTests, IsOutsideDetectsOutOfBounds)
 {
 	EXPECT_TRUE(Board::IsInside(At("a1")));
@@ -175,7 +166,6 @@ TEST_F(BoardTests, IsOutsideDetectsOutOfBounds)
 	EXPECT_FALSE(Board::IsInside(Position{ 0, 8 }));
 }
 
-// Test that board can be copied
 TEST_F(BoardTests, BoardCanBeCopied)
 {
 	m_board.Reset();
@@ -205,7 +195,6 @@ TEST_F(BoardTests, BoardCanBeCopied)
 	}
 }
 
-// Test insufficient material detection
 TEST_F(BoardTests, InsufficientMaterialDetection)
 {
 	m_board.Clear();
@@ -224,7 +213,6 @@ TEST_F(BoardTests, InsufficientMaterialDetection)
 	EXPECT_FALSE(m_board.HasInsufficientMaterial());
 }
 
-// Test position key generation
 TEST_F(BoardTests, PositionKeyGeneration)
 {
 	m_board.Reset();
@@ -232,7 +220,6 @@ TEST_F(BoardTests, PositionKeyGeneration)
 	const std::string key1 = m_board.GetPositionKey();
 	EXPECT_FALSE(key1.empty());
 
-	// Move a pawn
 	m_board.MovePiece(At("e2"), At("e4"));
 
 	const std::string key2 = m_board.GetPositionKey();
@@ -244,7 +231,6 @@ TEST_F(BoardTests, PositionKeyGeneration)
 	EXPECT_EQ(key1, key3); // Same starting position should have same key
 }
 
-// Test castling rights tracking
 TEST_F(BoardTests, CastlingRightsTracking)
 {
 	m_board.Reset();
@@ -256,7 +242,6 @@ TEST_F(BoardTests, CastlingRightsTracking)
 	EXPECT_TRUE(m_board.HasCastlingRight(EColor::Black, QUEEN_SIDE_CASTLING));
 }
 
-// Test that pieces can be captured
 TEST_F(BoardTests, PieceCapture)
 {
 	m_board.Clear();
