@@ -185,13 +185,19 @@ TEST_F(DrawTests, DeadPositionTwoKings)
 
 TEST_F(DrawTests, EnPassantDoesntCreateDraw)
 {
+	// After e5xd6 en passant only one pawn is left, which is still enough material to mate.
 	auto game = MakeGame(MakeBoard({
 		{ "e1", EPieceType::King, EColor::White },
 		{ "e8", EPieceType::King, EColor::Black },
-		{ "e4", EPieceType::Pawn, EColor::White },
-		{ "d4", EPieceType::Pawn, EColor::Black }
+		{ "e5", EPieceType::Pawn, EColor::White },
+		{ "d7", EPieceType::Pawn, EColor::Black }
 	}), EColor::Black);
 
+	PlayMoves(*game, { { "d7", "d5" }, { "e5", "d6" } });
+
+	ExpectPiece(*game, "d6", EPieceType::Pawn, EColor::White);
+	EXPECT_EQ(game->GetPieceInfo(At("d5")), nullptr);
+	EXPECT_EQ(game->GetState(), EGameState::Playing);
 	EXPECT_FALSE(game->IsGameOver());
 }
 

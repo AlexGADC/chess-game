@@ -1,6 +1,7 @@
 #include <gtest/gtest.h>
 #include <gmock/gmock.h>
 
+#include "GameTestHelpers.h"
 #include "IGame.h"
 // The one mock of IGameListener, shared by all the Observer tests.
 #include "MockGameListener.h"
@@ -31,18 +32,14 @@ TEST_F(GameObserverPatternTests, ListenerNotifiedOnMoveMade)
 
 TEST_F(GameObserverPatternTests, ListenerNotifiedOnPromotionRequired)
 {
-	m_game->AddListener(m_mockListener);
+	const IGamePtr game = MakeGame(MakePromotionBoard(), EColor::White);
+	game->AddListener(m_mockListener);
 
-	const std::vector<std::pair<Position, Position>> moves = {
-		{ Position{ 1, 5 }, Position{ 2, 5 } },  // f2-f3
-		{ Position{ 6, 4 }, Position{ 4, 4 } },  // e7-e5
-	};
+	::testing::InSequence inOrder;
+	EXPECT_CALL(*m_mockListener, OnMoveMade(At("a7"), At("a8"))).Times(1);
+	EXPECT_CALL(*m_mockListener, OnPawnPromotionRequired(At("a8"))).Times(1);
 
-	for (const auto& move : moves)
-	{
-		EXPECT_CALL(*m_mockListener, OnMoveMade).Times(::testing::AtLeast(0));
-		m_game->MakeMove(move.first, move.second);
-	}
+	game->MakeMove(At("a7"), At("a8"));
 }
 
 TEST_F(GameObserverPatternTests, ListenerCanBeRemoved)
@@ -114,23 +111,28 @@ TEST_F(GameObserverPatternTests, MovesNotifiedInCorrectOrder)
 
 TEST_F(GameObserverPatternTests, CheckNotificationOccursCorrectly)
 {
-	m_game->AddListener(m_mockListener);
+	// The rook move to a8 attacks the black king on e8 along the eighth rank.
+	const IGamePtr game = MakeGame(MakeBoard({
+		{ "e1", EPieceType::King, EColor::White },
+		{ "a1", EPieceType::Rook, EColor::White },
+		{ "e8", EPieceType::King, EColor::Black } }), EColor::White);
+	game->AddListener(m_mockListener);
 
-	// Play moves leading to check is complex, so we just verify listener
-	// can be called with OnCheck
-	EXPECT_CALL(*m_mockListener, OnCheck).Times(::testing::AtLeast(0));
-	EXPECT_CALL(*m_mockListener, OnMoveMade).Times(::testing::AtLeast(1));
+	::testing::InSequence inOrder;
+	EXPECT_CALL(*m_mockListener, OnMoveMade(At("a1"), At("a8"))).Times(1);
+	EXPECT_CALL(*m_mockListener, OnCheck(EColor::Black)).Times(1);
+	EXPECT_CALL(*m_mockListener, OnGameOver).Times(0);
 
-	// Make a simple move that might lead toward check scenarios
-	m_game->MakeMove(Position{ 1, 4 }, Position{ 3, 4 }); // e2 to e4
+	game->MakeMove(At("a1"), At("a8"));
 }
 
 TEST_F(GameObserverPatternTests, GameOverNotificationOccurs)
 {
 	m_game->AddListener(m_mockListener);
 
-	EXPECT_CALL(*m_mockListener, OnGameOver).Times(::testing::AtLeast(0));
-	EXPECT_CALL(*m_mockListener, OnMoveMade).Times(::testing::AtLeast(0));
+	EXPECT_CALL(*m_mockListener, OnMoveMade).Times(4);
+	EXPECT_CALL(*m_mockListener, OnCheck).Times(0);
+	EXPECT_CALL(*m_mockListener, OnGameOver(EGameState::Checkmate)).Times(1);
 
-	ASSERT_NE(m_mockListener, nullptr);
+	PlayFoolsMate(*m_game);
 }

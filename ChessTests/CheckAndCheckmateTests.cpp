@@ -183,15 +183,20 @@ TEST_F(CheckAndCheckmateTests, CapturingCheckingPiece)
 		{ "e1", EPieceType::King, EColor::White },
 		{ "e8", EPieceType::King, EColor::Black },
 		{ "e5", EPieceType::Rook, EColor::Black },
-		{ "d2", EPieceType::Bishop, EColor::White }
+		{ "c3", EPieceType::Bishop, EColor::White },
+		{ "a2", EPieceType::Pawn, EColor::White }
 	}), EColor::White);
 
 	EXPECT_EQ(game->GetState(), EGameState::Check);
 
-	const auto bishopMoves = game->GetPossibleMoves(At("d2"));
+	// The bishop on c3 can end the check by capturing the rook on e5.
+	const auto bishopMoves = game->GetPossibleMoves(At("c3"));
+	EXPECT_NE(std::find(bishopMoves.begin(), bishopMoves.end(), At("e5")), bishopMoves.end());
 
-	// A bishop on d2 cannot reach e5, so it cannot capture the checking rook.
-	EXPECT_TRUE(std::find(bishopMoves.begin(), bishopMoves.end(), At("e5")) == bishopMoves.end());
+	game->MakeMove(At("c3"), At("e5"));
+
+	ExpectPiece(*game, "e5", EPieceType::Bishop, EColor::White);
+	EXPECT_EQ(game->GetState(), EGameState::Playing);
 }
 
 TEST_F(CheckAndCheckmateTests, MovingIntoCheckIsIllegal)
