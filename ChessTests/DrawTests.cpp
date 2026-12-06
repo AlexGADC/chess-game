@@ -2,12 +2,10 @@
 
 #include "GameTestHelpers.h"
 
-// Test group for draw conditions (fifty-move rule, repetition, stalemate, insufficient material)
 class DrawTests : public ::testing::Test
 {
 };
 
-// Test stalemate: no legal moves and not in check
 TEST_F(DrawTests, StalemateIsADraw)
 {
 	auto game = MakeGame(MakeStalemateInOneBoard(), EColor::White);
@@ -19,7 +17,6 @@ TEST_F(DrawTests, StalemateIsADraw)
 	EXPECT_TRUE(game->IsGameOver());
 }
 
-// Test insufficient material: King vs King
 TEST_F(DrawTests, InsufficientMaterialKingVsKing)
 {
 	auto game = MakeGame(MakeBoard({
@@ -36,7 +33,6 @@ TEST_F(DrawTests, InsufficientMaterialKingVsKing)
 	EXPECT_TRUE(board.HasInsufficientMaterial());
 }
 
-// Test insufficient material: King + Knight vs King
 TEST_F(DrawTests, InsufficientMaterialKingKnightVsKing)
 {
 	const auto board = MakeBoard({
@@ -48,7 +44,6 @@ TEST_F(DrawTests, InsufficientMaterialKingKnightVsKing)
 	EXPECT_TRUE(board.HasInsufficientMaterial());
 }
 
-// Test insufficient material: King + Bishop vs King
 TEST_F(DrawTests, InsufficientMaterialKingBishopVsKing)
 {
 	const auto board = MakeBoard({
@@ -60,7 +55,6 @@ TEST_F(DrawTests, InsufficientMaterialKingBishopVsKing)
 	EXPECT_TRUE(board.HasInsufficientMaterial());
 }
 
-// Test sufficient material: King + Queen vs King can checkmate
 TEST_F(DrawTests, SufficientMaterialKingQueenVsKing)
 {
 	const auto board = MakeBoard({
@@ -72,7 +66,6 @@ TEST_F(DrawTests, SufficientMaterialKingQueenVsKing)
 	EXPECT_FALSE(board.HasInsufficientMaterial());
 }
 
-// Test sufficient material: King + Rook vs King can checkmate
 TEST_F(DrawTests, SufficientMaterialKingRookVsKing)
 {
 	const auto board = MakeBoard({
@@ -84,7 +77,6 @@ TEST_F(DrawTests, SufficientMaterialKingRookVsKing)
 	EXPECT_FALSE(board.HasInsufficientMaterial());
 }
 
-// Test sufficient material: Any pawn means sufficient material
 TEST_F(DrawTests, SufficientMaterialKingPawnVsKing)
 {
 	const auto board = MakeBoard({
@@ -96,7 +88,6 @@ TEST_F(DrawTests, SufficientMaterialKingPawnVsKing)
 	EXPECT_FALSE(board.HasInsufficientMaterial());
 }
 
-// Test sufficient material: Two knights vs king is not checkmate but game continues
 TEST_F(DrawTests, TwoKnightsVsKingNoImmediateCheckmate)
 {
 	const auto board = MakeBoard({
@@ -111,7 +102,6 @@ TEST_F(DrawTests, TwoKnightsVsKingNoImmediateCheckmate)
 	EXPECT_FALSE(board.HasInsufficientMaterial());
 }
 
-// Test position key is the same for identical positions
 TEST_F(DrawTests, PositionKeyConsistency)
 {
 	const auto board1 = MakeBoard({
@@ -129,7 +119,6 @@ TEST_F(DrawTests, PositionKeyConsistency)
 	EXPECT_EQ(board1.GetPositionKey(), board2.GetPositionKey());
 }
 
-// Test position key is different after a move
 TEST_F(DrawTests, PositionKeyChangesAfterMove)
 {
 	auto board1 = MakeBoard({
@@ -147,7 +136,6 @@ TEST_F(DrawTests, PositionKeyChangesAfterMove)
 	EXPECT_NE(key1, key2);
 }
 
-// Test position key uniqueness for different positions
 TEST_F(DrawTests, PositionKeyUniquenessForDifferentPositions)
 {
 	auto board1 = MakeBoard({
@@ -168,7 +156,6 @@ TEST_F(DrawTests, PositionKeyUniquenessForDifferentPositions)
 	EXPECT_NE(key1, key2);
 }
 
-// Test that capture resets fifty-move counter
 TEST_F(DrawTests, CaptureResetsFiftyMoveCounter)
 {
 	auto game = MakeGame(MakeBoard({
@@ -186,7 +173,6 @@ TEST_F(DrawTests, CaptureResetsFiftyMoveCounter)
 	EXPECT_EQ(game->GetState(), EGameState::Playing);
 }
 
-// Test draw from dead position: two kings only
 TEST_F(DrawTests, DeadPositionTwoKings)
 {
 	auto board = MakeBoard({
@@ -197,7 +183,6 @@ TEST_F(DrawTests, DeadPositionTwoKings)
 	EXPECT_TRUE(board.HasInsufficientMaterial());
 }
 
-// Test en passant doesn't create draw
 TEST_F(DrawTests, EnPassantDoesntCreateDraw)
 {
 	auto game = MakeGame(MakeBoard({
@@ -207,14 +192,9 @@ TEST_F(DrawTests, EnPassantDoesntCreateDraw)
 		{ "d4", EPieceType::Pawn, EColor::Black }
 	}), EColor::Black);
 
-	// Black pawn moves from d2 to d4 (double move)
-	// This doesn't cause a draw
-	// En passant is a capture type move
-
 	EXPECT_FALSE(game->IsGameOver());
 }
 
-// Test stalemate in position with pieces
 TEST_F(DrawTests, StalemateWithMultiplePieces)
 {
 	auto game = MakeGame(MakeBoard({
@@ -235,7 +215,6 @@ TEST_F(DrawTests, StalemateWithMultiplePieces)
 	}
 }
 
-// Test that draw state is terminal
 TEST_F(DrawTests, DrawIsTerminalGameState)
 {
 	auto game = MakeGame(MakeStalemateInOneBoard(), EColor::White);
@@ -249,7 +228,6 @@ TEST_F(DrawTests, DrawIsTerminalGameState)
 	ASSERT_ANY_THROW(game->MakeMove(At("a1"), At("a2")));
 }
 
-// Test insufficient material with only kings and knights
 TEST_F(DrawTests, KingAndTwoKnightsVsKing)
 {
 	const auto board = MakeBoard({

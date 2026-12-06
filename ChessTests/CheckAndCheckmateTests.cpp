@@ -2,12 +2,10 @@
 
 #include "GameTestHelpers.h"
 
-// Test group for check and checkmate scenarios
 class CheckAndCheckmateTests : public ::testing::Test
 {
 };
 
-// Test basic check detection
 TEST_F(CheckAndCheckmateTests, BasicCheckDetection)
 {
 	auto game = MakeGame(MakeBoard({
@@ -19,7 +17,6 @@ TEST_F(CheckAndCheckmateTests, BasicCheckDetection)
 	EXPECT_EQ(game->GetState(), EGameState::Check);
 }
 
-// Test that not in check when king is safe
 TEST_F(CheckAndCheckmateTests, NoCheckWhenSafe)
 {
 	auto game = MakeGame(MakeBoard({
@@ -31,7 +28,6 @@ TEST_F(CheckAndCheckmateTests, NoCheckWhenSafe)
 	EXPECT_NE(game->GetState(), EGameState::Check);
 }
 
-// Test fool's mate (shortest checkmate)
 TEST_F(CheckAndCheckmateTests, FoolsMate)
 {
 	auto game = IGame::Produce();
@@ -46,7 +42,6 @@ TEST_F(CheckAndCheckmateTests, FoolsMate)
 	EXPECT_TRUE(game->IsGameOver());
 }
 
-// Test checkmate with rook
 TEST_F(CheckAndCheckmateTests, CheckmateWithRook)
 {
 	auto game = MakeGame(MakeBoard({
@@ -62,7 +57,6 @@ TEST_F(CheckAndCheckmateTests, CheckmateWithRook)
 	}
 }
 
-// Test back rank mate setup
 TEST_F(CheckAndCheckmateTests, BackRankMate)
 {
 	auto game = MakeGame(MakeBoard({
@@ -76,7 +70,6 @@ TEST_F(CheckAndCheckmateTests, BackRankMate)
 	EXPECT_EQ(game->GetState(), EGameState::Check);
 }
 
-// Test scholar's mate
 TEST_F(CheckAndCheckmateTests, SchollarsMate)
 {
 	auto game = IGame::Produce();
@@ -106,7 +99,6 @@ TEST_F(CheckAndCheckmateTests, SchollarsMate)
 	}
 }
 
-// Test that check blocks other game actions
 TEST_F(CheckAndCheckmateTests, CheckBlocksRegularGameplay)
 {
 	auto game = MakeGame(MakeBoard({
@@ -122,7 +114,6 @@ TEST_F(CheckAndCheckmateTests, CheckBlocksRegularGameplay)
 	EXPECT_GT(legalMoves.size(), 0);
 }
 
-// Test stalemate (not checkmate, but game over)
 TEST_F(CheckAndCheckmateTests, StalemateDetection)
 {
 	auto game = MakeGame(MakeStalemateInOneBoard(), EColor::White);
@@ -135,7 +126,6 @@ TEST_F(CheckAndCheckmateTests, StalemateDetection)
 	EXPECT_FALSE(game->GetPossibleMoves(At("h8")).empty() == false); // No legal moves
 }
 
-// Test double check
 TEST_F(CheckAndCheckmateTests, DoubleCheck)
 {
 	auto game = MakeGame(MakeBoard({
@@ -152,7 +142,6 @@ TEST_F(CheckAndCheckmateTests, DoubleCheck)
 	EXPECT_GT(moves.size(), 0);
 }
 
-// Test king cannot move into check
 TEST_F(CheckAndCheckmateTests, KingCannotMoveIntoCheck)
 {
 	auto game = MakeGame(MakeBoard({
@@ -171,7 +160,6 @@ TEST_F(CheckAndCheckmateTests, KingCannotMoveIntoCheck)
 	}
 }
 
-// Test moving to block check
 TEST_F(CheckAndCheckmateTests, MovingToBlockCheck)
 {
 	auto game = MakeGame(MakeBoard({
@@ -186,11 +174,9 @@ TEST_F(CheckAndCheckmateTests, MovingToBlockCheck)
 
 	const auto moves = game->GetPossibleMoves(At("e1"));
 
-	// White king should have some legal moves
 	EXPECT_GT(moves.size(), 0);
 }
 
-// Test capturing the checking piece
 TEST_F(CheckAndCheckmateTests, CapturingCheckingPiece)
 {
 	auto game = MakeGame(MakeBoard({
@@ -204,12 +190,10 @@ TEST_F(CheckAndCheckmateTests, CapturingCheckingPiece)
 
 	const auto bishopMoves = game->GetPossibleMoves(At("d2"));
 
-	// Bishop should be able to capture on e5
+	// A bishop on d2 cannot reach e5, so it cannot capture the checking rook.
 	EXPECT_TRUE(std::find(bishopMoves.begin(), bishopMoves.end(), At("e5")) == bishopMoves.end());
-	// Note: e5 is too far for a bishop on d2
 }
 
-// Test that moving into check is illegal
 TEST_F(CheckAndCheckmateTests, MovingIntoCheckIsIllegal)
 {
 	auto game = MakeGame(MakeBoard({
@@ -226,7 +210,6 @@ TEST_F(CheckAndCheckmateTests, MovingIntoCheckIsIllegal)
 	EXPECT_TRUE(std::find(moves.begin(), moves.end(), f1Pos) == moves.end());
 }
 
-// Test perpetual check doesn't end game
 TEST_F(CheckAndCheckmateTests, PerpetualCheckDoesntEndGame)
 {
 	auto game = IGame::Produce();
@@ -236,7 +219,6 @@ TEST_F(CheckAndCheckmateTests, PerpetualCheckDoesntEndGame)
 	EXPECT_NE(game->GetState(), EGameState::Checkmate);
 }
 
-// Test check with multiple escape squares
 TEST_F(CheckAndCheckmateTests, CheckWithMultipleEscapeSquares)
 {
 	auto game = MakeGame(MakeBoard({

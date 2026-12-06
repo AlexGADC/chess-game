@@ -1,9 +1,8 @@
 #pragma once
 
-// API from ChessLogic - only interface, no implementation details
+// The only header the UI takes from ChessLogic: the public API (rule 2).
 #include "ChessLogicAPI.h"
 
-// UI components
 #include "BoardView.h"
 #include "Button.h"
 #include "GameOverOverlay.h"
