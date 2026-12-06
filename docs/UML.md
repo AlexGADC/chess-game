@@ -15,18 +15,18 @@ flowchart LR
 
     subgraph system["Chess Game"]
         direction TB
-        startGame(["Start a new game"])
-        makeMove(["Make a move"])
-        selectPiece(["Select a piece and<br/>see its legal moves"])
-        promotePawn(["Promote a pawn"])
-        seeState(["See the game state<br/>(turn, check, checkmate,<br/>stalemate, draw)"])
-        seeHistory(["See the move history"])
-        gameOverChoice(["Play again or return<br/>to the menu"])
-        restartGame(["Restart the game (F5)"])
-        chooseTheme(["Choose a theme"])
-        backToMenu(["Return to the main menu"])
-        toggleFullscreen(["Toggle fullscreen (F11)"])
-        exitApp(["Exit the application"])
+        startGame(["Player starts a new game"])
+        makeMove(["Player makes a move"])
+        selectPiece(["Player selects a piece<br/>and sees its legal moves"])
+        promotePawn(["Player promotes a pawn"])
+        seeState(["Player sees the game state<br/>(turn, check, checkmate,<br/>stalemate, draw)"])
+        seeHistory(["Player sees the move history"])
+        gameOverChoice(["Player plays again or<br/>returns to the menu"])
+        restartGame(["Player restarts the game (F5)"])
+        chooseTheme(["Player chooses a theme"])
+        backToMenu(["Player returns to the main menu"])
+        toggleFullscreen(["Player toggles fullscreen (F11)"])
+        exitApp(["Player exits the application"])
     end
 
     player --- startGame
@@ -44,17 +44,19 @@ flowchart LR
     gameOverChoice -. "&lt;&lt;extend&gt;&gt;<br/>checkmate, stalemate or draw" .-> makeMove
 ```
 
+Numele cazurilor de utilizare sunt de forma **subiect + predicat** (cine face si ce face).
+
 | Use case | Ce face sistemul |
 |---|---|
-| Start a new game | Meniul "Play" porneste o partida noua; albul muta primul. |
-| Make a move | Jucatorul la mutare alege piesa si destinatia. O mutare ilegala e refuzata cu un mesaj, fara sa schimbe nimic. Dupa mutare, tura trece la celalalt jucator. |
-| Select a piece | Se afiseaza doar mutarile legale ale piesei (cele care nu-si lasa propriul rege in sah). |
-| Promote a pawn | Cand un pion ajunge pe ultimul rand, jucatorul alege dama, tura, nebunul sau calul (click sau Q/R/B/N). Tura trece abia dupa alegere. |
-| See the game state | Bara de jos arata cine muta, sah, mat (cu castigatorul), pat sau remiza (material insuficient, repetitie de 3 ori, regula celor 50 de mutari). |
-| See the move history | Panoul din dreapta listeaza mutarile partidei si cat a durat fiecare; se deruleaza cu rotita mouse-ului. |
-| Play again or return to the menu | Cand partida se termina, peste tabla apare un panou cu rezultatul si butoanele "Play again" si "Main menu". |
-| Choose a theme | Din Settings > Themes sau cu tasta T: Minecraft, Classic Wood, Cyber Neon sau Ocean (culorile tablei si piesele). |
-| Restart / Return / Fullscreen / Exit | Comenzi ale interfetei. |
+| Player starts a new game | Meniul "Play" porneste o partida noua; albul muta primul. |
+| Player makes a move | Jucatorul la mutare alege piesa si destinatia. O mutare ilegala e refuzata cu un mesaj, fara sa schimbe nimic. Dupa mutare, tura trece la celalalt jucator. |
+| Player selects a piece and sees its legal moves | Se afiseaza doar mutarile legale ale piesei (cele care nu-si lasa propriul rege in sah). |
+| Player promotes a pawn | Cand un pion ajunge pe ultimul rand, jucatorul alege dama, tura, nebunul sau calul (click sau Q/R/B/N). Tura trece abia dupa alegere. |
+| Player sees the game state | Bara de jos arata cine muta, sah, mat (cu castigatorul), pat sau remiza (material insuficient, repetitie de 3 ori, regula celor 50 de mutari). |
+| Player sees the move history | Panoul din dreapta listeaza mutarile partidei si cat a durat fiecare; se deruleaza cu rotita mouse-ului. |
+| Player plays again or returns to the menu | Cand partida se termina, peste tabla apare un panou cu rezultatul si butoanele "Play again" si "Main menu". |
+| Player chooses a theme | Din Settings > Themes sau cu tasta T: Minecraft, Classic Wood, Cyber Neon sau Ocean (culorile tablei si piesele). |
+| Player restarts the game / returns to the main menu / toggles fullscreen / exits the application | Comenzi ale interfetei. |
 
 ## 2. Class diagram
 
